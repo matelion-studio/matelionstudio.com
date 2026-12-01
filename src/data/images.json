@@ -1,0 +1,110 @@
+{
+ "crvenica-home-desktop-en": [
+  1440,
+  900
+ ],
+ "crvenica-home-desktop-hr": [
+  1440,
+  900
+ ],
+ "crvenica-home-mobile-hr": [
+  780,
+  1688
+ ],
+ "crvenica-oil-desktop": [
+  1440,
+  1341
+ ],
+ "crvenica-order-desktop": [
+  1440,
+  1468
+ ],
+ "crvenica-order-mobile": [
+  780,
+  1688
+ ],
+ "crvenica-pricing-mobile-en": [
+  780,
+  1688
+ ],
+ "rent-fleet-desktop-en": [
+  1440,
+  900
+ ],
+ "rent-fleet-desktop-hr": [
+  1440,
+  900
+ ],
+ "rent-home-desktop-de": [
+  1440,
+  900
+ ],
+ "rent-home-desktop-en": [
+  1440,
+  900
+ ],
+ "rent-home-desktop-hr": [
+  1440,
+  900
+ ],
+ "rent-home-mobile-de": [
+  780,
+  1688
+ ],
+ "rent-home-mobile-en": [
+  780,
+  1688
+ ],
+ "rent-home-mobile-hr": [
+  780,
+  1688
+ ],
+ "villa-apartment-desktop": [
+  1440,
+  900
+ ],
+ "villa-apartment-mobile-hr": [
+  780,
+  1688
+ ],
+ "villa-calendar-desktop": [
+  1440,
+  1453
+ ],
+ "villa-calendar-mobile": [
+  780,
+  1688
+ ],
+ "villa-home-desktop-en": [
+  1440,
+  900
+ ],
+ "villa-home-desktop-hr": [
+  1440,
+  900
+ ],
+ "villa-home-mobile-en": [
+  780,
+  1688
+ ],
+ "barber-home-desktop": [
+  1440,
+  900
+ ],
+ "barber-prices-desktop": [
+  1440,
+  900
+ ],
+ "barber-book-desktop": [
+  1440,
+  900
+ ],
+ "barber-home-mobile": [
+  780,
+  1688
+ ],
+ "barber-prices-mobile": [
+  780,
+  1688
+ ]
+}

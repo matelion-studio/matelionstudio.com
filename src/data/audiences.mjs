@@ -1,0 +1,176 @@
+// The three kinds of business the studio works for most.
+// Each one is a card on the home page and its own landing page in both languages
+// (good for local search: "web stranice za apartmane", "web stranica za OPG"...).
+// project: the case study shown as an example. package: the usual starting point.
+
+export const AUDIENCES = [
+  {
+    key: 'forHolidayHomes',
+    slug: { en: 'websites-for-holiday-homes', hr: 'web-stranice-za-apartmane-i-vile' },
+    glyph: 'house',
+    project: 'villa',
+    package: 'premium',
+    who: { en: 'Vacation rentals', hr: 'Kuće za odmor i vile' },
+    promise: { en: 'More bookings, straight to you', hr: 'Više rezervacija, izravno kod vas' },
+    text: {
+      en: 'Photo galleries, an availability calendar with seasonal prices, and inquiries that land in your inbox. Guests who already know you book direct, with no platform in the middle.',
+      hr: 'Galerije fotografija, kalendar dostupnosti sa sezonskim cijenama i upiti koji stižu ravno u vaš sandučić. Na rezervaciju od 2.000 € platforma s PDV-om uzme oko 375 €. Kod izravne rezervacije taj iznos ostaje vama.',
+    },
+    ticks: [
+      { en: 'Calendar with seasonal prices', hr: 'Kalendar sa sezonskim cijenama' },
+      { en: 'In your guests’ languages', hr: 'Na jezicima vaših gostiju' },
+      { en: 'Enquiries by email, no fees', hr: 'Upiti e-poštom, bez provizije' },
+    ],
+    link: { en: 'Websites for holiday homes', hr: 'Web stranice za apartmane i vile' },
+    footer: { en: 'Holiday homes and villas', hr: 'Apartmani i vile' },
+    title: { en: 'Websites for holiday homes and villas in Istria', hr: 'Web stranice za apartmane i vile u Istri' },
+    lead: {
+      en: 'Your own site, in your guests’ languages, with photos that sell the place, a calendar with your seasonal prices and enquiries that come straight to you.',
+      hr: 'Vlastita stranica na jezicima vaših gostiju, s fotografijama koje prodaju smještaj, kalendarom s vašim sezonskim cijenama i upitima koji stižu izravno vama.',
+    },
+    description: {
+      en: 'Fast websites for holiday apartments and villas in Istria: availability calendar with seasonal prices, galleries and direct enquiries in your guests’ languages. Fixed prices.',
+      hr: 'Brze web stranice za apartmane i vile u Istri: kalendar dostupnosti sa sezonskim cijenama, galerije i izravni upiti na jezicima vaših gostiju. Fiksne cijene.',
+    },
+    features: [
+      { en: ['A calendar with your prices', 'Guests pick their dates and see the price per night, the season and the total. Booked nights and each season’s minimum stay are respected.'],
+        hr: ['Kalendar s vašim cijenama', 'Gost odabere datume i vidi cijenu po noći, sezonu i ukupan iznos. Zauzete noći i minimalni boravak za svaku sezonu se poštuju.'] },
+      { en: ['Every guest in their language', 'German, Italian, English and Croatian, each with its own date and price format, and a switch that remembers the guest’s choice.'],
+        hr: ['Svaki gost na svom jeziku', 'Njemački, talijanski, engleski i hrvatski, svaki sa svojim zapisom datuma i cijena, i prekidač koji pamti odabir gosta.'] },
+      { en: ['Photos that load fast', 'Galleries that work with a finger, a mouse or a keyboard, with every photo sized for the screen, so the page stays quick on holiday Wi-Fi.'],
+        hr: ['Fotografije koje se brzo učitavaju', 'Galerije koje rade prstom, mišem i tipkovnicom, sa svakom fotografijom u veličini za ekran, pa stranica ostaje brza i na Wi-Fiju u apartmanu.'] },
+      { en: ['Enquiries without commission', 'Enquiries arrive in your inbox with the dates and the guest’s language. No platform fee on guests who find you directly.'],
+        hr: ['Upiti bez provizije', 'Upiti stižu u vaš sandučić s datumima i jezikom gosta. Nema provizije platforme za goste koji vas pronađu izravno.'] },
+      { en: ['Prices you change yourself', 'Prices, seasons and booked dates sit in one settings file with clear notes, so a new season does not need a developer.'],
+        hr: ['Cijene mijenjate sami', 'Cijene, sezone i zauzeti datumi nalaze se u jednoj datoteci s jasnim napomenama, pa za novu sezonu ne trebate programera.'] },
+      { en: ['Found on Google', 'Page titles, descriptions and structured data in every language, plus help setting up your Google Business Profile.'],
+        hr: ['Vidljivi na Googleu', 'Naslovi, opisi i strukturirani podaci na svakom jeziku te pomoć s postavljanjem Google profila tvrtke.'] },
+    ],
+    packageNote: {
+      en: '',
+      hr: 'Jedan apartman najčešće počinje paketom Start, od {{start}}. Kuća s više jedinica uzima Business, od {{business}}. Vila s gostima iz više zemalja uzima paket Premium, od {{premium}}.',
+    },
+    // Croatian page only: what the platform costs.
+    commission: true,
+    faq: [
+      { q: { en: 'Does this replace Booking.com or Airbnb?', hr: 'Zamjenjuje li ovo Booking.com ili Airbnb?' },
+        a: { en: 'It doesn’t have to. Most hosts keep the platforms and use their own site for returning guests and direct enquiries, which carry no commission.', hr: 'Ne mora. Većina domaćina zadrži platforme, a vlastitu stranicu koristi za goste koji se vraćaju i za izravne upite, na koje nema provizije.' } },
+      { q: { en: 'Can guests pay online?', hr: 'Mogu li gosti platiti online?' },
+        a: { en: 'The standard setup takes enquiries: you confirm and take payment the way you do now. Online payment can be added as a custom option.', hr: 'Osnovna verzija prima upite: vi potvrđujete rezervaciju i naplaćujete kao i dosad. Online plaćanje može se dodati kao posebna opcija.' } },
+      { q: { en: 'Which languages do I need?', hr: 'Koji jezici su mi potrebni?' },
+        a: { en: 'The languages your guests write in. In Istria that is most often German, English, Italian and Croatian. Premium includes up to four.', hr: 'Jezici na kojima vam gosti pišu. U Istri su to najčešće njemački, engleski, talijanski i hrvatski. Paket Premium uključuje do četiri jezika.' } },
+    ],
+  },
+  {
+    key: 'forProducers',
+    slug: { en: 'websites-for-producers', hr: 'web-stranice-za-proizvodace' },
+    glyph: 'amphora',
+    project: 'crvenica',
+    package: 'premium',
+    who: { en: 'Producers and makers', hr: 'Proizvođači' },
+    promise: { en: 'Your story first, then the order', hr: 'Prvo vaša priča, a onda narudžba' },
+    text: {
+      en: 'Olive oil, wine, honey or cheese: a site that explains what makes yours different and turns interest into orders, with wording that respects EU labelling rules.',
+      hr: 'Maslinovo ulje, vino, med ili sir: stranica koja objašnjava po čemu je vaš proizvod drukčiji i pretvara interes u narudžbe, uz tekstove usklađene s pravilima EU o označavanju.',
+    },
+    ticks: [
+      { en: 'Order form that adds up the total', hr: 'Narudžba koja sama zbraja iznos' },
+      { en: 'Price per litre or per bottle', hr: 'Cijena po litri ili po boci' },
+      { en: 'Careful product claims', hr: 'Pažljive tvrdnje o proizvodu' },
+    ],
+    link: { en: 'Websites for producers', hr: 'Web stranice za proizvođače' },
+    footer: { en: 'Producers', hr: 'Proizvođači' },
+    title: { en: 'Websites for olive oil, wine and food producers', hr: 'Web stranice za proizvođače ulja, vina i hrane' },
+    lead: {
+      en: 'A site that tells the story of your grove, vineyard or kitchen, shows prices clearly and takes orders without a monthly webshop fee.',
+      hr: 'Stranica koja priča priču vašeg maslinika, vinograda ili kuhinje, jasno pokazuje cijene i prima narudžbe bez mjesečne pretplate na webshop.',
+    },
+    description: {
+      en: 'Websites for olive oil, wine and food producers in Istria: your story, clear prices and an order form without a monthly webshop fee. Fixed prices.',
+      hr: 'Web stranice za OPG-ove i proizvođače maslinova ulja, vina i hrane u Istri: vaša priča, jasne cijene i narudžbe bez mjesečne pretplate. Fiksne cijene.',
+    },
+    features: [
+      { en: ['An order form that adds up', 'Customers choose products and quantities, delivery or pickup, and see the total before they send. You get the order by email.'],
+        hr: ['Narudžba koja sama zbraja', 'Kupac odabere proizvode i količine, dostavu ili preuzimanje i vidi ukupan iznos prije slanja. Narudžba vam stiže e-poštom.'] },
+      { en: ['Prices people can compare', 'Price per bottle and per litre, sizes side by side, and delivery costs stated up front.'],
+        hr: ['Cijene koje se lako uspoređuju', 'Cijena po boci i po litri, pakiranja jedno uz drugo i troškovi dostave navedeni unaprijed.'] },
+      { en: ['Your story, told properly', 'The land, the harvest and the people behind the product, in plain words, with photos or illustrations.'],
+        hr: ['Vaša priča, ispričana kako treba', 'Zemlja, berba i ljudi iza proizvoda, jednostavnim riječima, uz fotografije ili ilustracije.'] },
+      { en: ['Careful wording', 'Texts written with EU labelling rules in mind, so words like “organic” appear only when you are certified.'],
+        hr: ['Pažljivo odabrane riječi', 'Tekstovi pisani u skladu s pravilima EU o označavanju, pa se riječi poput „ekološki” pojavljuju samo ako imate certifikat.'] },
+      { en: ['For customers abroad', 'English, German or Italian versions for visitors who tasted your product on holiday and want to order it at home.'],
+        hr: ['Za kupce iz inozemstva', 'Engleska, njemačka ili talijanska verzija za goste koji su vaš proizvod probali na odmoru i žele ga naručiti kod kuće.'] },
+      { en: ['No monthly fees', 'Static pages with no shop subscription and no plugins. Hosting is free on most services; you pay only for the domain.'],
+        hr: ['Bez mjesečnih troškova', 'Statične stranice bez pretplate na webshop i bez dodataka. Hosting je na većini servisa besplatan, plaćate samo domenu.'] },
+    ],
+    packageNote: {
+      en: '',
+      hr: 'Priča, cjenik i obrazac za upit stanu u paket Business, od {{business}}. Narudžba koja sama zbraja iznos je u paketu Premium, od {{premium}}. Webshop s plaćanjem dobiva posebnu ponudu, najčešće od {{customFrom}}.',
+    },
+    faq: [
+      { q: { en: 'Do I need a webshop with card payments?', hr: 'Trebam li webshop s plaćanjem karticom?' },
+        a: { en: 'Not to start. Many small producers take orders by form, phone or WhatsApp and are paid on delivery or by bank transfer. Card payment can be added later as a custom option.', hr: 'Za početak ne. Mnogi mali proizvođači primaju narudžbe obrascem, telefonom ili WhatsAppom, a naplaćuju pouzećem ili uplatom na račun. Plaćanje karticom može se kasnije dodati kao posebna opcija.' } },
+      { q: { en: 'Can I show lab results and awards?', hr: 'Mogu li prikazati laboratorijske nalaze i nagrade?' },
+        a: { en: 'Yes. Lab values can be shown as simple bars with a short explanation, next to awards and harvest dates.', hr: 'Da. Laboratorijske vrijednosti mogu se prikazati kao jednostavni stupci s kratkim objašnjenjem, uz nagrade i datume berbe.' } },
+      { q: { en: 'What if I don’t have good photos?', hr: 'Što ako nemam dobre fotografije?' },
+        a: { en: 'We plan photos or illustrations before the build starts. The Crvenica concept uses illustrations instead of photos.', hr: 'Fotografije ili ilustracije planiramo prije početka izrade. Koncept Crvenica umjesto fotografija koristi ilustracije.' } },
+    ],
+  },
+  {
+    key: 'forLocal',
+    slug: { en: 'websites-for-local-businesses', hr: 'web-stranice-za-lokalne-tvrtke' },
+    glyph: 'pin',
+    project: 'barber',
+    package: 'business',
+    who: { en: 'Local services', hr: 'Lokalne usluge' },
+    promise: { en: 'Found nearby, called in one tap', hr: 'Lako vas je pronaći i nazvati' },
+    text: {
+      en: 'Restaurants, trades, clinics and rentals: a clear offer, fast pages and the structure Google needs, so people nearby find you and get in touch.',
+      hr: 'Restorani, obrtnici, ordinacije i najmovi: jasna ponuda, brze stranice i struktura koju Google treba, kako bi vas ljudi u blizini pronašli i javili vam se.',
+    },
+    ticks: [
+      { en: 'Opening hours and map', hr: 'Radno vrijeme i karta' },
+      { en: 'Call and message buttons', hr: 'Gumbi za poziv i poruku' },
+      { en: 'Google Business Profile help', hr: 'Pomoć oko Google profila tvrtke' },
+    ],
+    link: { en: 'Websites for local businesses', hr: 'Web stranice za lokalne tvrtke' },
+    footer: { en: 'Local businesses', hr: 'Lokalne tvrtke' },
+    title: { en: 'Websites for local businesses in Pula and Istria', hr: 'Web stranice za lokalne tvrtke u Puli i Istri' },
+    lead: {
+      en: 'Restaurants, trades, clinics, rentals and shops: a fast site that answers the questions people ask before they call, and helps them find you on Google.',
+      hr: 'Restorani, obrtnici, ordinacije, najmovi i trgovine: brza stranica koja odgovara na pitanja koja ljudi postavljaju prije poziva i pomaže im da vas pronađu na Googleu.',
+    },
+    description: {
+      en: 'Websites for restaurants, trades, clinics and rentals in Pula and Istria: fast pages, call buttons, opening hours and Google Business Profile help. Fixed prices.',
+      hr: 'Web stranice za restorane, obrtnike, ordinacije i najmove u Puli i Istri: brze stranice, gumbi za poziv, radno vrijeme i pomoć oko Google profila. Fiksne cijene.',
+    },
+    features: [
+      { en: ['Call or message in one tap', 'Phone, WhatsApp and directions buttons placed where a thumb reaches them.'],
+        hr: ['Poziv ili poruka jednim dodirom', 'Gumbi za poziv, WhatsApp i upute do vas, ondje gdje ih palac lako dohvati.'] },
+      { en: ['Opening hours and a map', 'Hours, address and parking shown clearly, and kept in step with your Google Business Profile.'],
+        hr: ['Radno vrijeme i karta', 'Radno vrijeme, adresa i parking jasno prikazani i usklađeni s vašim Google profilom tvrtke.'] },
+      { en: ['A clear offer with prices', 'Services, menus or price lists that read well on a phone, in the languages your customers speak.'],
+        hr: ['Jasna ponuda s cijenama', 'Usluge, jelovnici ili cjenici koji se lako čitaju na mobitelu, na jezicima vaših kupaca.'] },
+      { en: ['Found nearby', 'Structured data and page titles that tell Google what you do and where, plus setting up your Google Business Profile.'],
+        hr: ['Pronađeni u blizini', 'Strukturirani podaci i naslovi stranica koji Googleu govore čime se bavite i gdje, uz postavljanje Google profila tvrtke.'] },
+      { en: ['Fast on mobile data', 'Light pages that open quickly on a phone signal, for people searching on the go.'],
+        hr: ['Brzo i na mobilnom signalu', 'Lagane stranice koje se brzo otvaraju na mobilnom internetu, za ljude koji traže u pokretu.'] },
+      { en: ['Easy to keep current', 'Hours, prices and seasonal notes in one settings file, or one message to me.'],
+        hr: ['Lako ih je ažurirati', 'Radno vrijeme, cijene i sezonske napomene u jednoj datoteci s postavkama ili jednom porukom meni.'] },
+    ],
+    packageNote: {
+      en: '',
+      hr: 'Jedna ponuda stane u paket Start, od {{start}}. Većini lokalnih tvrtki s nekoliko usluga odgovara Business, od {{business}}.',
+    },
+    faq: [
+      { q: { en: 'I have a Google Business Profile. Do I still need a website?', hr: 'Imam Google profil tvrtke. Treba li mi i web stranica?' },
+        a: { en: 'The profile helps people find you; the website answers their questions: prices, menus, photos and the full list of services. They work best linked together.', hr: 'Profil pomaže da vas ljudi pronađu, a stranica odgovara na njihova pitanja: cijene, jelovnik, fotografije i sve usluge. Najbolje rade kad su povezani.' } },
+      { q: { en: 'How quickly can a small site be online?', hr: 'Koliko brzo mala stranica može biti online?' },
+        a: { en: 'A one-page site takes about two weeks. Most of that time is waiting for texts and photos.', hr: 'Jednostranični web traje oko dva tjedna. Većinu tog vremena čekaju se tekstovi i fotografije.' } },
+      { q: { en: 'Can you update the site for me later?', hr: 'Možete li mi kasnije ažurirati stranicu?' },
+        a: { en: 'Yes. Small fixes in the first 30 days are free. After that you ask when you need a change, or we agree on a small monthly plan.', hr: 'Da. Sitni ispravci u prvih 30 dana su besplatni. Nakon toga izmjene tražite kad vam zatrebaju ili dogovorimo mali mjesečni paket održavanja.' } },
+    ],
+  },
+];
+
+export const audienceByKey = Object.fromEntries(AUDIENCES.map((a) => [a.key, a]));

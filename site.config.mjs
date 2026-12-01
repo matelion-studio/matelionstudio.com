@@ -1,0 +1,89 @@
+// =============================================================================
+// MATELION STUDIO · SITE SETTINGS
+// The one file to edit for contact details, prices and availability.
+// After changing anything here, run:  node build.mjs
+// Lines marked  >>> CONFIRM  are suggestions that need your decision before launch.
+// =============================================================================
+
+export default {
+  name: 'Matelion Studio',
+
+  // Founder name as it appears on the site.
+  founder: 'Matteo',
+  // Portrait for the studio pages, e.g. 'img/matteo.jpg' inside src/assets.
+  // Until it is set, the lion stands in. A real photo builds more trust. >>> CONFIRM
+  founderPhoto: '',
+
+  // While true, every page carries <meta name="robots" content="noindex"> so search
+  // engines ignore the draft. Set to false on launch day.
+  draft: false,
+
+  // Final address of the site, with a trailing slash. Used for canonical links,
+  // the sitemap and social previews.                                   >>> CONFIRM
+  siteUrl: 'https://matelionstudio.com/',
+
+  // 'html'  = links end in .html (works when opening files locally, GitHub Pages, Netlify)
+  // 'clean' = links without .html (Cloudflare Pages, Netlify with pretty URLs)
+  linkStyle: 'clean',   // Cloudflare Pages serves /work for work.html. To preview from disk, use 'html'.
+
+  // Contact details. Empty values are hidden everywhere on the site.
+  // Company that serves the site, named in the privacy notice.
+  host: { en: 'Cloudflare Pages (Cloudflare, Inc.)', hr: 'Cloudflare Pages (Cloudflare, Inc.)' },
+
+  email: 'hello@matelionstudio.com',       // Google Workspace alias of matteo@matelionstudio.com
+  phone: '+385 98 917 5577',              // shown with a call link
+  whatsapp: '',                            // digits only with country code, e.g. '385912345678'
+  city: { en: 'Pula, Istria, Croatia', hr: 'Pula, Istra, Hrvatska' },
+
+  // Optional line in the hero, menu and contact page, e.g.
+  // { en: 'Next free slot: February', hr: 'Sljedeći slobodan termin: veljača' }.
+  // null hides it everywhere.
+  availability: null,
+  replyTime: { en: 'Reply within one working day', hr: 'Odgovor u roku od jednog radnog dana' },
+
+  // Contact form delivery. Create a free key at https://web3forms.com (the key is meant
+  // to be public). Without a key the form opens the visitor's email app with the
+  // message ready, so no enquiry is lost.
+  web3formsKey: '',
+
+  // Prices from the playbook (Nov 2026). The Croatian site shows these "from" prices in
+  // euro. The English site shows no table, only "Projects start at" usdFrom.
+  prices: {
+    start: 590,
+    business: 1190,
+    premium: 1990,
+    customFrom: 2900,
+    usdFrom: 990,
+  },
+  // Monthly care plans in euro, one price for the whole EU.
+  care: { basic: 29, growth: 59, partner: 119 },
+  // Add-ons in euro.
+  addons: { language: 150, page: 80, copy: 50, gbp: 90 },
+  // Founding offer: number of founding-price places still free (first five clients).
+  // Shown on the Croatian site only while it is a number. Keep it true: null hides it.
+  foundingSpotsLeft: null,
+  // Link to a booking page for the free 20-minute call (Cal.com, Calendly, Google
+  // Calendar booking page...). Empty hides the "Book a time" links.
+  bookingUrl: '',
+  // Paušalni obrt is outside the VAT system, so prices are final.
+  vatNote: true,
+
+  // Legal details required on a business website (Zakon o elektroničkoj trgovini).
+  // Fill in after the obrt is registered.                                >>> CONFIRM
+  legal: {
+    // Copy these from the rješenje and obrtnica, character by character.
+    tradeName: 'Matelion Studio, obrt za razvoj web stranica, vl. Matteo Pajković',
+    owner: '',        // already part of the trade name
+    address: 'Ulica Kamenjak 7, 52100 Pula',
+    oib: '',          // not required while the obrt is outside VAT (ZET, Article 6)
+    register: '99426404',  // matični broj obrta, Obrtni registar
+  },
+
+  // Profiles shown in the footer. Leave empty to hide.
+  social: {
+    github: '',          // the old repositories were removed
+    facebook: '',
+    linkedin: '',
+    instagram: '',
+  },
+};
