@@ -1,6 +1,6 @@
 # Matelion Studio
 
-> Matelion Studio is a one-person web design and development studio in Pula, Istria, Croatia, run by Matteo. It builds fast, multilingual websites for holiday homes and villas, olive oil, wine and food producers, and local service businesses, in Croatia, the rest of the EU and the United States. Every site is designed and hand-coded (no page builders), costs a fixed price agreed in writing, and belongs to the client: domain, hosting, code and content are in the client's name.
+> Matelion Studio is an independent web design and development studio in Pula, Istria, Croatia, run by Matteo. It builds fast, multilingual websites for holiday homes and villas, olive oil, wine and food producers, and local service businesses, in Croatia, the rest of the EU and the United States. Every site is custom-built (no page builders or templates), costs a fixed price agreed in writing, and belongs to the client: domain, hosting, code and content are in the client's name.
 
 ## Key facts
 
@@ -84,7 +84,7 @@ I set up the domain and hosting in your name, so you own both. A site built like
 
 ### Why not WordPress?
 
-For most small businesses a hand-coded site loads faster, needs no plugin updates and has no required monthly costs. If you publish news every day, I will tell you whether a content system suits you better.
+For most small businesses a custom-built site loads faster, needs no plugin updates and has no required monthly costs. If you publish news every day, I will tell you whether a content system suits you better.
 
 ### Do you work with clients outside Croatia?
 

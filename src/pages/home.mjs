@@ -37,13 +37,13 @@ export default function home(ctx) {
     },
     {
       n: 2, title: t('Design', 'Dizajn'),
-      text: t('I design the key pages with your real texts and photos, for phones and desktops. Nothing is coded before you say yes.', 'Dizajniram ključne stranice s vašim pravim tekstovima i fotografijama, za mobitel i računalo. Ništa se ne programira prije vašeg „da”.'),
+      text: t('I design the key pages with your real texts and photos, for phones and desktops. Nothing is built before you say yes.', 'Dizajniram ključne stranice s vašim pravim tekstovima i fotografijama, za mobitel i računalo. Ništa se ne programira prije vašeg „da”.'),
       get: ctx.pick(GUARANTEE),
       getLabel: t('Guarantee', 'Jamstvo'),
     },
     {
       n: 3, title: t('Build', 'Izrada'),
-      text: t('Hand-coded in every language you need, then tested on real phones, tablets and desktops.', 'Ručno programirano na svim jezicima koji vam trebaju, pa testirano na stvarnim mobitelima, tabletima i računalima.'),
+      text: t('Built in every language you need, then tested on real phones, tablets and desktops.', 'Izrađeno na svim jezicima koji vam trebaju, pa testirano na stvarnim mobitelima, tabletima i računalima.'),
       get: t('A private preview link to try everything before launch.', 'Privatnu poveznicu za probu svega prije objave.'),
     },
     {
@@ -66,7 +66,7 @@ export default function home(ctx) {
         <span class="hero__title-text"><span class="line">${t('Websites', 'Web stranice')}</span> <span class="line">${t('built to lead.', 'koje vode.')}</span></span>
         ${bigBracket('r')}
       </h1>
-      <p class="hero__lead">${t('Fast websites in the languages your guests and customers speak, for vacation rentals, producers and local businesses. Designed and hand-coded by one developer, at a fixed price.', `Brze web stranice na jezicima vaših gostiju i kupaca, za kuće za odmor, proizvođače i lokalne tvrtke u Istri. Dizajnirane i ručno programirane u Puli, po fiksnoj cijeni od ${ctx.euro(config.prices.start)}.`)}</p>
+      <p class="hero__lead">${t('Fast websites in the languages your guests and customers speak, for vacation rentals, producers and local businesses. Designed and built in Pula, at a fixed price.', `Brze web stranice na jezicima vaših gostiju i kupaca, za kuće za odmor, proizvođače i lokalne tvrtke u Istri. Dizajnirane i izrađene u Puli, po fiksnoj cijeni od ${ctx.euro(config.prices.start)}.`)}</p>
       <div class="hero__actions">
         ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pokrenite projekt', variant: 'cyan', size: 'lg' })}
         ${btn({ href: ctx.url('work'), label: t('See the work', 'Pogledajte radove'), variant: 'ghost', size: 'lg' })}
@@ -235,8 +235,8 @@ ${ctx.lang === 'en' ? `<section class="section why" aria-labelledby="why-title">
   <div class="wrap founder__grid">
     ${founderFigure(ctx)}
     <div class="founder__copy">
-      <h2 class="h2" id="founder-title">${config.phone ? t('One studio. One person you can call.', 'Jedan studio. Jedna osoba koju možete nazvati.') : t('One studio. One person, start to finish.', 'Jedan studio. Jedna osoba od početka do kraja.')}</h2>
-      <p class="founder__lead">${t(`I’m ${config.founder}, a front-end developer from Pula with a degree in Business Informatics. Matelion is my studio: you talk to the person who designs and codes your site, from the first call to the day it goes live.`, `Ja sam ${config.founder}, front-end developer iz Pule s diplomom iz poslovne informatike. Matelion je moj studio: razgovarate s osobom koja dizajnira i programira vašu stranicu, od prvog razgovora do dana objave.`)}</p>
+      <h2 class="h2" id="founder-title">${config.phone ? t('Directly with the developer, from the first call to launch.', 'Izravno s developerom, od prvog poziva do objave.') : t('Directly with the developer, from the first message to launch.', 'Izravno s developerom, od prve poruke do objave.')}</h2>
+      <p class="founder__lead">${t(`I’m ${config.founder}, a front-end developer from Pula with a degree in Business Informatics. Matelion is my studio: you talk to the person who designs and builds your site, from the first call to the day it goes live.`, `Ja sam ${config.founder}, front-end developer iz Pule s diplomom iz poslovne informatike. Matelion je moj studio: razgovarate s osobom koja dizajnira i izrađuje vašu stranicu, od prvog razgovora do dana objave.`)}</p>
       ${more(ctx.url('studio'), t('More about the studio', 'Više o studiju'))}
     </div>
   </div>
@@ -246,7 +246,7 @@ ${ctaBand(ctx)}`;
 
   return {
     title: t('Web design in Pula, Istria | Matelion Studio', 'Izrada web stranica u Puli i Istri | Matelion Studio'),
-    description: t('Fast, multilingual websites for holiday homes, producers and local businesses in Istria and abroad. Designed and hand-coded in Pula, with fixed prices.', 'Brze, višejezične web stranice za kuće za odmor, proizvođače i lokalne tvrtke u Istri i inozemstvu. Dizajn i izrada u Puli, uz fiksne cijene.'),
+    description: t('Fast, multilingual websites for holiday homes, producers and local businesses in Croatia and abroad. Designed and built in Pula, with fixed prices.', 'Brze, višejezične web stranice za kuće za odmor, proizvođače i lokalne tvrtke u Hrvatskoj i inozemstvu. Dizajn i izrada u Puli, uz fiksne cijene.'),
     body,
     bodyClass: 'page-home',
   };

@@ -116,7 +116,7 @@ function footer(ctx) {
   <div class="site-footer__main wrap">
     <div class="site-footer__brand">
       <a class="brand" href="${ctx.url('home')}" aria-label="${ctx.t('Matelion Studio, home page', 'Matelion Studio, početna stranica')}">${logo({ variant: 'reversed', size: 44 })}</a>
-      <p class="site-footer__line">${ctx.t('Websites built to lead. Designed and hand-coded in Pula, Istria.', 'Web stranice koje vode. Dizajnirane i ručno programirane u Puli.')}</p>
+      <p class="site-footer__line">${ctx.t('Websites built to lead. Designed and built in Pula, Croatia.', 'Web stranice koje vode. Dizajnirane i izrađene u Puli.')}</p>
       ${availability(ctx)}
     </div>
     <nav class="site-footer__col" aria-label="${ctx.t('Footer', 'Podnožje')}">

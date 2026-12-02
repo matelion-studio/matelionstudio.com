@@ -82,7 +82,7 @@ export const ADDONS = [
 
 export const INCLUDED = [
   { icon: 'layers', en: 'A design made for your business, not a template', hr: 'Dizajn napravljen za vaš posao, ne predložak' },
-  { icon: 'gauge', en: 'Hand-coded pages that load fast on a phone signal', hr: 'Ručno programirane stranice koje se brzo učitavaju i na mobilnom signalu' },
+  { icon: 'gauge', en: 'Pages that load fast, even on a phone signal', hr: 'Stranice koje se brzo učitavaju i na mobilnom signalu' },
   { icon: 'check', en: 'Built and tested against WCAG 2.2 AA: contrast, keyboard, screen readers', hr: 'Izrađeno i testirano prema WCAG 2.2 AA: kontrast, tipkovnica, čitači ekrana' },
   { icon: 'website', en: 'Tested on phones, tablets and desktops, in every language', hr: 'Testirano na mobitelima, tabletima i računalima, na svakom jeziku' },
   { icon: 'shield', en: 'No cookies or trackers, unless you ask for analytics', hr: 'Bez kolačića i praćenja, osim ako ne želite analitiku' },
@@ -139,8 +139,8 @@ export const FAQ = [
   {
     q: { en: 'Why not WordPress?', hr: 'Zašto ne WordPress?' },
     a: {
-      en: 'For most small businesses a hand-coded site loads faster, needs no plugin updates and has no required monthly costs. If you publish news every day, I will tell you whether a content system suits you better.',
-      hr: 'Za većinu malih tvrtki ručno programirana stranica brže se učitava, ne traži ažuriranje dodataka i nema obveznih mjesečnih troškova. Ako objavljujete vijesti svaki dan, reći ću vam odgovara li vam više sustav za upravljanje sadržajem.',
+      en: 'For most small businesses a custom-built site loads faster, needs no plugin updates and has no required monthly costs. If you publish news every day, I will tell you whether a content system suits you better.',
+      hr: 'Za većinu malih tvrtki stranica izrađena po mjeri brže se učitava, ne traži ažuriranje dodataka i nema obveznih mjesečnih troškova. Ako objavljujete vijesti svaki dan, reći ću vam odgovara li vam više sustav za upravljanje sadržajem.',
     },
   },
   {

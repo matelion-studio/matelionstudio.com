@@ -131,7 +131,7 @@ write('robots.txt', config.draft
   const tel = config.phone ? `\n- Phone: ${config.phone}` : '';
   write('llms.txt', `# Matelion Studio
 
-> Matelion Studio is a one-person web design and development studio in Pula, Istria, Croatia, run by ${config.founder}. It builds fast, multilingual websites for holiday homes and villas, olive oil, wine and food producers, and local service businesses, in Croatia, the rest of the EU and the United States. Every site is designed and hand-coded (no page builders), costs a fixed price agreed in writing, and belongs to the client: domain, hosting, code and content are in the client's name.
+> Matelion Studio is an independent web design and development studio in Pula, Istria, Croatia, run by ${config.founder}. It builds fast, multilingual websites for holiday homes and villas, olive oil, wine and food producers, and local service businesses, in Croatia, the rest of the EU and the United States. Every site is custom-built (no page builders or templates), costs a fixed price agreed in writing, and belongs to the client: domain, hosting, code and content are in the client's name.
 
 ## Key facts
 
