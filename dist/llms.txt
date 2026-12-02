@@ -56,7 +56,7 @@
 
 ## Work
 
-- [Villa Istra Kamenjak](https://matelionstudio.com/work/villa-istra-kamenjak): Holiday apartments, Premantura (client project). Five pages in English and Croatian, a gallery for every apartment and an availability calendar that adds up the price before the guest sends an enquiry.
+- [Villa Istra Kamenjak](https://matelionstudio.com/work/villa-istra-kamenjak): Holiday apartments, Premantura (client project). Five pages in English and German, a gallery for every apartment and an availability calendar that adds up the price before the guest sends an enquiry.
 - [Crvenica](https://matelionstudio.com/work/crvenica): Olive oil shop, Istria (concept project). A one-page shop for a family olive farm. The order form works like an invoice, and every claim about the oil follows EU rules.
 - [Ridgeback Barber Co.](https://matelionstudio.com/work/ridgeback-barber-co): Barbershop, Pittsburgh (concept project). The Start package, our smallest: one page with a clear price list, the opening hours and an appointment request in four steps.
 
