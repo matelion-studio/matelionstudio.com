@@ -47,7 +47,7 @@ export default {
   // Contact form delivery. Create a free key at https://web3forms.com (the key is meant
   // to be public). Without a key the form opens the visitor's email app with the
   // message ready, so no enquiry is lost.
-  web3formsKey: '',
+  web3formsKey: '83f2a3d0-6fb2-40c2-bbc5-2275eb05940e',
 
   // Prices from the playbook. The Croatian site shows the euro prices, the English
   // site the same packages in US dollars. Both are "from" prices.

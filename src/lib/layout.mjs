@@ -160,6 +160,7 @@ function langTip(ctx) {
 export function renderPage(ctx, { title, description, body, bodyClass = '', ogImage, jsonld }) {
   return `${head(ctx, { title, description, ogImage, jsonld })}
 <body class="${bodyClass}">
+<!--email_off-->
 <a class="skip-link" href="#main">${ctx.t('Skip to content', 'Preskoči na sadržaj')}</a>
 ${header(ctx)}
 <main id="main">
@@ -167,6 +168,7 @@ ${body}
 </main>
 ${footer(ctx)}
 ${langTip(ctx)}
+<!--email_on-->
 </body>
 </html>
 `;
