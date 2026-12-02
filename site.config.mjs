@@ -30,6 +30,9 @@ export default {
   // Company that serves the site, named in the privacy notice.
   host: { en: 'Cloudflare Pages (Cloudflare, Inc.)', hr: 'Cloudflare Pages (Cloudflare, Inc.)' },
 
+  // Search engine ownership checks (Bing Webmaster Tools).
+  verification: { bing: '2F502D8D67917F940749A6344D0D8F93' },
+
   email: 'hello@matelionstudio.com',       // Google Workspace alias of matteo@matelionstudio.com
   phone: '+385 98 917 5577',              // shown with a call link
   whatsapp: '',                            // digits only with country code, e.g. '385912345678'

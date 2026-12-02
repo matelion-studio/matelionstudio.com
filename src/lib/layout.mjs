@@ -37,7 +37,7 @@ function head(ctx, { title, description, ogImage, jsonld = [] }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="author" content="Matelion Studio">
+<meta name="author" content="Matelion Studio">${config.verification?.bing && ctx.page === 'home' ? `\n<meta name="msvalidate.01" content="${esc(config.verification.bing)}">` : ''}
 <meta name="format-detection" content="telephone=no">${robots}${alt}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matelion Studio">
