@@ -151,7 +151,7 @@ write('robots.txt', config.draft
 - Email: ${config.email}${tel}
 - Enquiry form: ${en.abs('contact')}
 - Reply within one working day.
-
+${Object.values(config.social).some(Boolean) ? `\n## Profiles\n\n${Object.entries(config.social).filter(([, v]) => v).map(([k, v]) => `- ${{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }[k]}: ${v}`).join('\n')}\n` : ''}
 ## Pages (English)
 
 ${[['home', 'Home'], ['services', 'Services and prices'], ['work', 'Work and case studies'], ...AUDIENCES.map((a) => [a.key, en.pick(a.title)]), ['usHosts', 'Websites for US vacation rental hosts'], ['usLocal', 'Websites for US local businesses'], ['studio', 'About the studio'], ['contact', 'Contact']].filter(([k]) => ROUTES[k]).map(([k, l]) => link(en, k, l)).join('\n')}

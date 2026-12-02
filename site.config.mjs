@@ -84,9 +84,10 @@ export default {
 
   // Profiles shown in the footer. Leave empty to hide.
   social: {
-    github: '',          // the old repositories were removed
-    facebook: '',
-    linkedin: '',
-    instagram: '',
+    linkedin: 'https://www.linkedin.com/company/matelionstudio/',
+    instagram: 'https://www.instagram.com/matelionstudio/',
+    facebook: 'https://www.facebook.com/profile.php?id=61597254262619',
+    x: 'https://x.com/matelionstudio',
+    github: 'https://github.com/matelion-studio',
   },
 };

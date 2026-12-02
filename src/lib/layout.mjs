@@ -106,7 +106,7 @@ function footer(ctx) {
   const year = new Date().getFullYear();
   const nav = [...NAV.map((n) => ({ key: n.key, label: ctx.t(n.en, n.hr) })), { key: 'privacy', label: ctx.t('Privacy', 'Privatnost') }];
   const social = Object.entries(config.social).filter(([, v]) => v)
-    .map(([k, v]) => `<li><a href="${v}" target="_blank" rel="noopener">${{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[k]}</a></li>`).join('');
+    .map(([k, v]) => `<li><a href="${v}" target="_blank" rel="me noopener">${{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }[k]}</a></li>`).join('');
   const phone = config.phone ? `<li><a href="tel:${config.phone.replace(/\s+/g, '')}">${config.phone}</a></li>` : '';
   const wa = config.whatsapp ? `<li><a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>` : '';
   const forLinks = AUDIENCES.map((a) => `<li><a href="${ctx.url(a.key)}">${ctx.pick(a.footer || a.who)}</a></li>`).join('')
