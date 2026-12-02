@@ -49,7 +49,7 @@ Change both, run `node build.mjs`, done. Page texts are in `src/pages/`, project
 
 **Your photo.** Put it in `src/assets/img/` (for example `matteo.jpg`, about 800×1000 px) and set `founderPhoto: 'img/matteo.jpg'` in `site.config.mjs`. Until then the lion stands in.
 
-**Prices (playbook rules).** All numbers live in `site.config.mjs`: `prices` (Start, Business, Premium, custom projects, and `usdFrom` for the English site), `care` (monthly care plans) and `addons`. The Croatian site shows euro "from" prices; the English site never shows euros, only "Projects start at $990" and a "Book a free call" button. Set `foundingSpotsLeft` to a number to show the founding offer line on the Croatian site, and back to `null` when the places are gone. Set `bookingUrl` to your booking page and every "Book a free call" button goes there.
+**Prices (playbook rules).** All numbers live in `site.config.mjs`: `prices`, `care` and `addons` in euro for the Croatian site, and `usd`, `careUsd` and `addonsUsd` in US dollars for the English site. Both show the same three packages with "from" prices. Set `foundingSpotsLeft` to a number to show the founding offer line on the Croatian site, and back to `null` when the places are gone. Set `bookingUrl` to your booking page and every "Book a free call" button goes there.
 
 **A landing page.** Each entry in `src/data/audiences.mjs` becomes a card on the home page, a link in the footer and on the services page, and its own page in English and Croatian (for example `websites-for-holiday-homes.html` and `hr/web-stranice-za-apartmane-i-vile.html`). Copy an entry to add another kind of business.
 

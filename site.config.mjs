@@ -49,19 +49,16 @@ export default {
   // message ready, so no enquiry is lost.
   web3formsKey: '',
 
-  // Prices from the playbook (Nov 2026). The Croatian site shows these "from" prices in
-  // euro. The English site shows no table, only "Projects start at" usdFrom.
-  prices: {
-    start: 590,
-    business: 1190,
-    premium: 1990,
-    customFrom: 2900,
-    usdFrom: 990,
-  },
-  // Monthly care plans in euro, one price for the whole EU.
+  // Prices from the playbook. The Croatian site shows the euro prices, the English
+  // site the same packages in US dollars. Both are "from" prices.
+  prices: { start: 590, business: 1190, premium: 1990, customFrom: 2900 },
+  usd: { start: 990, business: 1990, premium: 3490, customFrom: 5000 },
+  // Monthly care plans: euro (one price for the whole EU) and US dollars.
   care: { basic: 29, growth: 59, partner: 119 },
-  // Add-ons in euro.
+  careUsd: { basic: 59, growth: 129, partner: 249 },
+  // Add-ons: euro and US dollars.
   addons: { language: 150, page: 80, copy: 50, gbp: 90 },
+  addonsUsd: { language: 250, page: 120, copy: 90, gbp: 150 },
   // Founding offer: number of founding-price places still free (first five clients).
   // Shown on the Croatian site only while it is a number. Keep it true: null hides it.
   foundingSpotsLeft: null,

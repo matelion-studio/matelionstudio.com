@@ -139,7 +139,7 @@ write('robots.txt', config.draft
 - Languages: Croatian and English. Client websites can be in more languages (German, Italian and others).
 - Clients: holiday homes, villas and apartments; producers of olive oil, wine and food; local businesses such as restaurants, trades, clinics and barbers.
 - Prices in Croatia and the EU (euro, before any VAT; the studio is not VAT registered): ${PACKAGES.map((p) => `${p.name.en} from ${en.euro(config.prices[p.key])} (${p.kind.en.toLowerCase()})`).join('; ')}; custom projects such as web shops and web apps from ${en.euro(config.prices.customFrom)}.
-- Prices in the United States: projects start at $${en.number(config.prices.usdFrom)}.
+- Prices in US dollars (English site): ${PACKAGES.map((p) => `${p.name.en} from $${en.number(config.usd[p.key])}`).join('; ')}; custom projects from $${en.number(config.usd.customFrom)}. Care plans ${CARE.map((c) => `${c.name.en} $${config.careUsd[c.key]}`).join(', ')} a month.
 - Monthly care plans (optional): ${CARE.map((c) => `${c.name.en} ${en.euro(config.care[c.key])}`).join(', ')} a month. Paying yearly costs ten monthly prices.
 - Add-ons: ${ADDONS.map((a) => `${a.name.en} ${en.euro(config.addons[a.key])}`).join(', ')}.
 - Timeline: first version 7 days after texts and photos arrive; a one-page site in about a week, a business site in about two weeks, Premium in two to three.

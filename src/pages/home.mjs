@@ -203,9 +203,9 @@ export default function home(ctx) {
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 class="h2" id="pricing-title">${t('Fixed price, agreed in writing', 'Jasni paketi, fiksne cijene')}</h2>
-      ${ctx.lang === 'hr' ? `<div class="section-head__aside">
-        <p class="section-lead">Odaberite polazište. Nakon prvog razgovora dobivate jednu fiksnu cijenu u pisanom obliku i ona se ne mijenja.</p>
-      </div>` : ''}
+      <div class="section-head__aside">
+        <p class="section-lead">${t('Pick a starting point. After the first call you get one fixed price in writing, and it does not change.', 'Odaberite polazište. Nakon prvog razgovora dobivate jednu fiksnu cijenu u pisanom obliku i ona se ne mijenja.')}</p>
+      </div>
     </div>
     ${packagesGrid(ctx)}
     <div class="pricing__foot">
@@ -215,13 +215,13 @@ export default function home(ctx) {
   </div>
 </section>
 
-${ctx.lang === 'hr' ? `<section class="section care-home" aria-labelledby="care-title">
+<section class="section care-home" aria-labelledby="care-title">
   <div class="wrap">${carePlans(ctx)}</div>
-</section>` : `<section class="section why" aria-labelledby="care-title">
+</section>
+${ctx.lang === 'en' ? `<section class="section why" aria-labelledby="why-title">
   <div class="wrap why__grid">
-    ${carePlans(ctx, { headingLevel: 2 })}
     <div class="care-en">
-      <h2 class="h3">Accessibility</h2>
+      <h2 class="h3" id="why-title">Accessibility</h2>
       <p>Every site is built and tested against WCAG 2.2 AA: contrast, keyboard use and screen readers.</p>
     </div>
     <div class="care-en">
@@ -229,7 +229,7 @@ ${ctx.lang === 'hr' ? `<section class="section care-home" aria-labelledby="care-
       <p>You talk directly to the developer who builds your site. I am online during US mornings, the price is fixed before work starts, and the code and logins are yours.</p>
     </div>
   </div>
-</section>`}
+</section>` : ''}
 
 <section class="section founder" aria-labelledby="founder-title">
   <div class="wrap founder__grid">

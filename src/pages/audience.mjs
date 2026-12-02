@@ -1,6 +1,6 @@
 // Landing page for one kind of business (see src/data/audiences.mjs).
 import { btn } from '../lib/components.mjs';
-import { pageHero, projectCard, packagesGrid, pricingFoot, callBtn, faqList, ctaBand } from '../lib/sections.mjs';
+import { pageHero, projectCard, packagesGrid, pricingFoot, callBtn, faqList, ctaBand, pkgPrice, priceNumber, currency } from '../lib/sections.mjs';
 import { audienceByKey } from '../data/audiences.mjs';
 import { projectByKey } from '../data/projects.mjs';
 import { PACKAGES } from '../data/offer.mjs';
@@ -12,7 +12,7 @@ export default function audiencePage(key) {
     const p = projectByKey[a.project];
     const pkg = PACKAGES.find((x) => x.key === a.package);
     const faq = a.faq;
-    const note = (a.packageNote.hr || '').replace(/\{\{(\w+)\}\}/g, (_, k) => ctx.euro(config.prices[k]));
+    const note = (ctx.pick(a.packageNote) || '').replace(/\{\{(\w+)\}\}/g, (_, k) => pkgPrice(ctx, k));
 
     const body = `
 ${pageHero(ctx, {
@@ -59,7 +59,7 @@ ${a.commission && ctx.lang === 'hr' ? `<section class="section section--ink comm
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 class="h2" id="prices-title">${t('Fixed price, agreed in writing', 'Cijene')}</h2>
-      ${ctx.lang === 'hr' ? `<div class="section-head__aside"><p class="section-lead">${note}</p></div>` : ''}
+      ${note ? `<div class="section-head__aside"><p class="section-lead">${note}</p></div>` : ''}
     </div>
     ${packagesGrid(ctx)}
     <div class="pricing__foot">${pricingFoot(ctx)}</div>
@@ -89,7 +89,7 @@ ${ctaBand(ctx)}`;
           serviceType: t('Website design and development', 'Izrada web stranica'),
           areaServed: [{ '@type': 'AdministrativeArea', name: 'Istria' }, { '@type': 'City', name: 'Pula' }],
           provider: { '@type': 'ProfessionalService', '@id': config.siteUrl + '#studio', name: 'Matelion Studio', url: config.siteUrl },
-          ...(ctx.lang === 'hr' ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: String(config.prices[pkg.key]), description: pick(pkg.name) } } : { offers: { '@type': 'Offer', priceCurrency: 'USD', price: String(config.prices.usdFrom) } }),
+          offers: { '@type': 'Offer', priceCurrency: currency(ctx), price: String(priceNumber(ctx, pkg.key)), description: pick(pkg.name) },
           inLanguage: ctx.lang,
         },
         {

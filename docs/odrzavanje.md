@@ -20,7 +20,7 @@ Za build treba [Node.js](https://nodejs.org) 18 ili noviji. Nema ovisnosti, pa n
 - `src/data/offer.mjs` – paketi, tipični projekti, česta pitanja
 - `src/data/audiences.mjs` – tri vrste djelatnosti: kartice na početnoj i po jedna odredišna stranica (npr. `hr/web-stranice-za-apartmane-i-vile.html`)
 - `src/data/us-pages.mjs` – dvije engleske stranice za klijente iz SAD-a (`us/...`)
-- Cijene po playbooku: sve brojke su u `site.config.mjs` (`prices`, `care`, `addons`). Hrvatska verzija pokazuje cijene „od“ u eurima, engleska samo „Projects start at $990“. `foundingSpotsLeft` (broj ili `null`) prikazuje osnivačku ponudu, a `bookingUrl` vodi gumbe „Book a free call“ na tvoju stranicu za termine.
+- Cijene po playbooku: sve brojke su u `site.config.mjs` . Hrvatska verzija pokazuje pakete u eurima (`prices`, `care`, `addons`), engleska iste pakete u dolarima (`usd`, `careUsd`, `addonsUsd`). `foundingSpotsLeft` (broj ili `null`) prikazuje osnivačku ponudu, a `bookingUrl` vodi gumbe „Book a free call“ na tvoju stranicu za termine.
 - `src/assets/css/style.css` i `src/assets/js/main.js` – izgled i ponašanje
 - `dist/` – gotova stranica koju prenosite na hosting
 

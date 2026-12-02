@@ -44,8 +44,8 @@ export function studioEntity(ctx) {
     ],
     knowsLanguage: ['hr', 'en'],
     knowsAbout: ['Web design', 'Web development', 'Multilingual websites', 'Direct booking websites', 'Local SEO', 'Google Business Profile', 'Web accessibility', 'Website performance'],
-    priceRange: `€${config.prices.start}–€${config.prices.customFrom}+`,
-    currenciesAccepted: 'EUR',
+    priceRange: lang === 'en' ? `$${config.usd.start}–$${config.usd.customFrom}+` : `€${config.prices.start}–€${config.prices.customFrom}+`,
+    currenciesAccepted: 'EUR, USD',
     founder: { '@type': 'Person', '@id': config.siteUrl + '#founder', name: config.founder, jobTitle: 'Web developer', worksFor: { '@id': studioId(config) } },
     ...(Object.values(config.social).some(Boolean) ? { sameAs: Object.values(config.social).filter(Boolean) } : {}),
     ...(config.contactPoint !== false && (config.email || tel) ? {

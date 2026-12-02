@@ -1,5 +1,5 @@
 // English-only landing pages for US clients (playbook: "Nova stranica za SAD").
-// They show no euro prices, only "Projects start at" prices.usdFrom from site.config.mjs.
+// They show the packages in US dollars (usd in site.config.mjs), like the rest of the English site.
 import { audienceByKey } from './audiences.mjs';
 
 const WHY_CROATIA = { q: 'Why hire a studio in Croatia?', a: 'You talk directly to the developer, I am online during US mornings, and the price is fixed before work starts.' };

@@ -66,7 +66,7 @@ ${ctaBand(ctx)}`;
       body,
       bodyClass: `page-audience page-us`,
       jsonld: [
-        { '@context': 'https://schema.org', '@type': 'Service', name: a.title, description: a.description, serviceType: 'Website design and development', areaServed: { '@type': 'Country', name: 'United States' }, provider: { '@type': 'ProfessionalService', '@id': ctx.config.siteUrl + '#studio', name: 'Matelion Studio', url: ctx.config.siteUrl }, offers: { '@type': 'Offer', priceCurrency: 'USD', price: String(ctx.config.prices.usdFrom) } },
+        { '@context': 'https://schema.org', '@type': 'Service', name: a.title, description: a.description, serviceType: 'Website design and development', areaServed: { '@type': 'Country', name: 'United States' }, provider: { '@type': 'ProfessionalService', '@id': ctx.config.siteUrl + '#studio', name: 'Matelion Studio', url: ctx.config.siteUrl }, offers: { '@type': 'Offer', priceCurrency: 'USD', price: String(ctx.config.usd.start) } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       ],
     };

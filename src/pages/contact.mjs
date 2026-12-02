@@ -1,7 +1,7 @@
 // Contact page with the project form.
 import { icon } from '../lib/icons.mjs';
 import { emailCopy, availability, esc, btn } from '../lib/components.mjs';
-import { pageHero, faqList } from '../lib/sections.mjs';
+import { pageHero, faqList, pkgPrice } from '../lib/sections.mjs';
 import { PACKAGES, FAQ } from '../data/offer.mjs';
 
 export default function contact(ctx) {
@@ -80,7 +80,7 @@ ${pageHero(ctx, {
           <label for="f-package">${t('Package', 'Paket')}</label>
           <select id="f-package" name="package">
             <option value="">${t('Not sure yet', 'Još ne znam')}</option>
-            ${PACKAGES.map((p) => `<option value="${p.key}">${ctx.lang === 'hr' ? `${ctx.pick(p.name)}, od ${ctx.euro(config.prices[p.key])}` : ctx.pick(p.name)}</option>`).join('')}
+            ${PACKAGES.map((p) => `<option value="${p.key}">${ctx.pick(p.name)}, ${ctx.t('from', 'od')} ${pkgPrice(ctx, p.key)}</option>`).join('')}
             <option value="custom">${t('Web app or something bigger', 'Web aplikacija ili nešto veće')}</option>
           </select>
         </div>

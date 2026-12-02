@@ -812,21 +812,15 @@ a.lang-switch__item:hover { color: var(--white); background: rgba(255, 255, 255,
 
 /* Playbook additions: English price block, care plans, commission ------------- */
 .h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
-.price-en {
   display: grid; gap: 18px; justify-items: start; max-width: 720px; padding: clamp(28px, 4vw, 44px);
   border-radius: var(--r-lg); background: var(--ink); color: var(--on-ink);
 }
-.price-en__from { font-size: var(--fs-lead); color: var(--on-ink-muted); }
-.price-en__from strong { display: block; font-size: clamp(2.4rem, 1.9rem + 2vw, 3.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: var(--on-ink); font-variant-numeric: tabular-nums; }
-.price-en__text { color: var(--on-ink-muted); max-width: 56ch; }
-.price-en .ticks { font-size: var(--fs-small); }
-.price-en .ticks .icon { color: var(--cyan); }
 .pricing__founding { color: var(--ink); font-weight: 600; }
 .packages--care .package { gap: 12px; }
 .package--care .package__price { font-size: clamp(1.9rem, 1.6rem + 1vw, 2.5rem); }
 .care__foot { margin-top: 24px; color: var(--text-muted); font-size: var(--fs-small); max-width: 70ch; }
 .why__grid { display: grid; gap: clamp(28px, 4vw, 56px); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .why__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .care-en { display: grid; gap: 12px; align-content: start; }
 .care-en p { color: var(--text-muted); }
 .commission__inner { display: grid; gap: 18px; max-width: 760px; }

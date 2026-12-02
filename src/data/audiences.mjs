@@ -47,7 +47,7 @@ export const AUDIENCES = [
         hr: ['Vidljivi na Googleu', 'Naslovi, opisi i strukturirani podaci na svakom jeziku te pomoć s postavljanjem Google profila tvrtke.'] },
     ],
     packageNote: {
-      en: '',
+      en: 'A single apartment usually starts with Start, from {{start}}. A house with several units takes Business, from {{business}}. A villa with guests from several countries takes Premium, from {{premium}}.',
       hr: 'Jedan apartman najčešće počinje paketom Start, od {{start}}. Kuća s više jedinica uzima Business, od {{business}}. Vila s gostima iz više zemalja uzima paket Premium, od {{premium}}.',
     },
     // Croatian page only: what the platform costs.
@@ -104,7 +104,7 @@ export const AUDIENCES = [
         hr: ['Bez mjesečnih troškova', 'Statične stranice bez pretplate na webshop i bez dodataka. Hosting je na većini servisa besplatan, plaćate samo domenu.'] },
     ],
     packageNote: {
-      en: '',
+      en: 'Your story, a price list and an enquiry form fit in Business, from {{business}}. An order form that adds up the total is in Premium, from {{premium}}. A web shop with payment gets a custom quote, usually from {{customFrom}}.',
       hr: 'Priča, cjenik i obrazac za upit stanu u paket Business, od {{business}}. Narudžba koja sama zbraja iznos je u paketu Premium, od {{premium}}. Webshop s plaćanjem dobiva posebnu ponudu, najčešće od {{customFrom}}.',
     },
     faq: [
@@ -159,7 +159,7 @@ export const AUDIENCES = [
         hr: ['Lako ih je ažurirati', 'Radno vrijeme, cijene i sezonske napomene u jednoj datoteci s postavkama ili jednom porukom meni.'] },
     ],
     packageNote: {
-      en: '',
+      en: 'A single offer fits in Start, from {{start}}. Most local businesses with a few services fit Business, from {{business}}.',
       hr: 'Jedna ponuda stane u paket Start, od {{start}}. Većini lokalnih tvrtki s nekoliko usluga odgovara Business, od {{business}}.',
     },
     faq: [

@@ -1,7 +1,6 @@
 // Packages, care plans, add-ons, typical projects and FAQ (playbook, Nov 2026).
 // Prices come from site.config.mjs.
-// The Croatian site shows euro prices. The English site shows no price table, only
-// "Projects start at $990" (see the pricing rules in the playbook).
+// The Croatian site shows euro prices, the English site the same packages in US dollars.
 
 export const PACKAGES = [
   {

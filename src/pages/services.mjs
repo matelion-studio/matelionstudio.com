@@ -1,8 +1,12 @@
 // Services and prices.
 import { icon } from '../lib/icons.mjs';
-import { pageHero, packagesGrid, pricingFoot, carePlans, addonsTable, faqList, faqText, ctaBand } from '../lib/sections.mjs';
+import { pageHero, packagesGrid, pricingFoot, carePlans, addonsTable, faqList, faqText, ctaBand, priceNumber, currency } from '../lib/sections.mjs';
 import { PACKAGES, INCLUDED, EXAMPLES, FAQ } from '../data/offer.mjs';
-const examplePrice = (config, e) => config.prices[e.pkg] + e.addons.reduce((n, a) => n + config.addons[a], 0);
+const examplePrice = (ctx, e) => {
+  const c = ctx.config;
+  const n = ctx.lang === 'en' ? c.usd[e.pkg] + e.addons.reduce((s, a) => s + c.addonsUsd[a], 0) : c.prices[e.pkg] + e.addons.reduce((s, a) => s + c.addons[a], 0);
+  return ctx.lang === 'en' ? '$' + ctx.number(n) : ctx.euro(n);
+};
 import { AUDIENCES } from '../data/audiences.mjs';
 import { more } from '../lib/components.mjs';
 
@@ -59,13 +63,13 @@ ${pageHero(ctx, {
     </div>
     <div class="table-wrap" role="region" aria-labelledby="typical-title" tabindex="0">
       <table class="typical__table">
-        <thead><tr><th scope="col">${t('Project', 'Projekt')}</th><th scope="col">${t('Package', 'Paket')}</th>${ctx.lang === 'hr' ? '<th scope="col" class="num">Početna cijena</th>' : ''}</tr></thead>
+        <thead><tr><th scope="col">${t('Project', 'Projekt')}</th><th scope="col">${t('Package', 'Paket')}</th><th scope="col" class="num">${t('Starting price', 'Početna cijena')}</th></tr></thead>
         <tbody>
-          ${EXAMPLES.map((e) => { const pk = PACKAGES.find((x) => x.key === e.pkg); const pkName = ctx.pick(pk.name) + (e.addons.length ? t(' and an extra language', ' i dodatni jezik') : ''); return `<tr><td>${ctx.pick(e.what)}</td><td>${pkName}</td>${ctx.lang === 'hr' ? `<td class="num">${ctx.euro(examplePrice(config, e))}</td>` : ''}</tr>`; }).join('')}
+          ${EXAMPLES.map((e) => { const pk = PACKAGES.find((x) => x.key === e.pkg); const pkName = ctx.pick(pk.name) + (e.addons.length ? t(' and an extra language', ' i dodatni jezik') : ''); return `<tr><td>${ctx.pick(e.what)}</td><td>${pkName}</td><td class="num">${examplePrice(ctx, e)}</td></tr>`; }).join('')}
         </tbody>
       </table>
     </div>
-    ${ctx.lang === 'hr' ? `<div class="typical__copy"><h2 class="h2" id="addons-title">Dodaci</h2><p class="section-lead">Ono što ne stane u paket, po cijeni iz cjenika.</p></div>${addonsTable(ctx)}` : ''}
+    <div class="typical__copy"><h2 class="h2" id="addons-title">${t('Add-ons', 'Dodaci')}</h2><p class="section-lead">${t('Anything that does not fit in a package, at a listed price.', 'Ono što ne stane u paket, po cijeni iz cjenika.')}</p></div>${addonsTable(ctx)}
   </div>
 </section>
 
@@ -92,7 +96,7 @@ ${ctaBand(ctx)}`;
 
   return {
     title: t('Website design services and prices | Matelion Studio', 'Cijene izrade web stranica i usluge | Matelion Studio'),
-    description: t(`Websites from $${ctx.number(config.prices.usdFrom)}: multilingual sites, booking calendars, order forms, SEO and copywriting, at a fixed price agreed in writing.`, `Web stranice od ${ctx.euro(config.prices.start)}: višejezične stranice, kalendari rezervacija, narudžbe, SEO i tekstovi, uz fiksne cijene.`),
+    description: t(`Websites from $${ctx.number(config.usd.start)}: multilingual sites, booking calendars, order forms, SEO and copywriting, at a fixed price agreed in writing.`, `Web stranice od ${ctx.euro(config.prices.start)}: višejezične stranice, kalendari rezervacija, narudžbe, SEO i tekstovi, uz fiksne cijene.`),
     body,
     bodyClass: 'page-services',
     jsonld: [
@@ -101,7 +105,7 @@ ${ctaBand(ctx)}`;
         '@type': 'FAQPage',
         mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: ctx.pick(f.q), acceptedAnswer: { '@type': 'Answer', text: faqText(ctx, ctx.pick(f.a)) } })),
       },
-      ...(ctx.lang === 'en' ? [] : [{
+      ...([{
         '@context': 'https://schema.org',
         '@type': 'OfferCatalog',
         name: t('Website packages', 'Paketi web stranica'),
@@ -109,7 +113,7 @@ ${ctaBand(ctx)}`;
           '@type': 'Offer',
           name: ctx.pick(p.name),
           description: ctx.pick(p.for),
-          priceSpecification: { '@type': 'PriceSpecification', minPrice: config.prices[p.key], priceCurrency: 'EUR' },
+          priceSpecification: { '@type': 'PriceSpecification', minPrice: priceNumber(ctx, p.key), priceCurrency: currency(ctx) },
           seller: { '@id': config.siteUrl + '#studio' },
         })),
       }]),
