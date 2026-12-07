@@ -49,7 +49,7 @@ ${a.commission && ctx.lang === 'hr' ? `<section class="section section--ink comm
       <h2 class="h2" id="example-title">${t('An example', 'Primjer')}</h2>
       <div class="section-head__aside"><p class="section-lead">${p.concept
         ? t('A concept project, labelled as one: it shows what this kind of site can look like.', 'Konceptni projekt, označen kao koncept: pokazuje kako ovakva stranica može izgledati.')
-        : t('A site built for a real client, with the numbers it measured.', 'Stranica izrađena za stvarnog klijenta, s izmjerenim rezultatima.')}</p></div>
+        : t('A site built for a real client, with its measured speed and accessibility.', 'Stranica izrađena za stvarnog klijenta, s izmjerenom brzinom i pristupačnošću.')}</p></div>
     </div>
     ${projectCard(ctx, p, { size: 'large' })}
   </div>

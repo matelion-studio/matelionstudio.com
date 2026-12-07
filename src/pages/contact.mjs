@@ -23,18 +23,25 @@ export default function contact(ctx) {
     ['Just exploring', t('Just exploring', 'Samo se raspitujem')],
   ];
   const next = [
-    [t('I reply within one working day', 'Odgovaram u roku od jednog radnog dana'), t('With a few questions, or a time for a call.', 'S nekoliko pitanja ili prijedlogom termina za razgovor.')],
-    [t('We talk for 20 minutes, free', 'Razgovaramo 20 minuta, besplatno'), t('About your business, your customers and what the site has to do.', 'O vašem poslu, kupcima i tome što stranica mora raditi.')],
+    [t('I reply within one working day', 'Odgovaram u roku od jednog radnog dana'), t('In writing, with a few questions about your business, your customers and what the site has to do.', 'Pisano, s nekoliko pitanja o vašem poslu, kupcima i tome što stranica mora raditi.')],
+    [t('A short call only if you want one', 'Kratki poziv samo ako ga želite'), t('Most projects are agreed entirely in writing. If you prefer to talk, we find a time.', 'Većina projekata dogovori se pisano. Ako vam je draže razgovarati, nađemo termin.')],
     [t('You get three options with a fixed price', 'Dobivate tri opcije s fiksnom cijenom'), t('In writing, within two working days. No obligation.', 'U pisanom obliku, u roku od dva radna dana. Bez obveze.')],
   ];
   const phone = config.phone ? `<li>${icon('phone', { size: 20 })}<a href="tel:${config.phone.replace(/\s+/g, '')}">${esc(config.phone)}</a></li>` : '';
   const wa = config.whatsapp ? `<li>${icon('chat', { size: 20 })}<a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>` : '';
+  const vb = config.viber ? `<li>${icon('chat', { size: 20 })}<a href="viber://chat?number=${encodeURIComponent(config.viber)}">Viber</a></li>` : '';
+  // Quick buttons above the form: a message is often easier than a form on a phone.
+  const quick = [
+    config.whatsapp ? btn({ href: `https://wa.me/${config.whatsapp}`, label: 'WhatsApp', variant: 'cyan', iconName: 'chat', external: true }) : '',
+    config.viber ? btn({ href: `viber://chat?number=${encodeURIComponent(config.viber)}`, label: 'Viber', variant: 'ghost', iconName: 'chat' }) : '',
+    config.phone ? btn({ href: `tel:${config.phone.replace(/\s+/g, '')}`, label: t('Call ', 'Nazovite ') + esc(config.phone), variant: 'ghost', iconName: 'phone' }) : '',
+  ].filter(Boolean).join('');
 
   const body = `
 ${pageHero(ctx, {
     title: t('Start a project', 'Pokrenite projekt'),
-    lead: t('Tell me about your business and what the website should do. A few lines are enough to start.', 'Recite mi nešto o svom poslu i o tome što stranica treba raditi. Za početak je dovoljno nekoliko rečenica.'),
-    extra: availability(ctx, { className: 'availability--hero' }),
+    lead: t('Tell me about your business and what the website should do. A few lines are enough to start: use the form below, or send a message on WhatsApp or Viber.', 'Recite mi nešto o svom poslu i o tome što stranica treba raditi. Za početak je dovoljno nekoliko rečenica: ispunite obrazac ispod ili pošaljite poruku na WhatsApp ili Viber.'),
+    extra: availability(ctx, { className: 'availability--hero' }) + (quick ? `<div class="quick-contact">${quick}</div>` : ''),
     lionMark: false,
     className: 'page-hero--compact',
   })}
@@ -64,6 +71,10 @@ ${pageHero(ctx, {
           <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160">
           <p class="field__error" id="f-email-error" hidden></p>
         </div>
+      </div>
+      <div class="field">
+        <label for="f-phone">${t('Phone, WhatsApp or Viber', 'Telefon, WhatsApp ili Viber')} <span class="field__optional">${t('optional', 'nije obavezno')}</span></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
       </div>
       <div class="field">
         <label for="f-business">${t('Business or current website', 'Tvrtka ili postojeća stranica')} <span class="field__optional">${t('optional', 'nije obavezno')}</span></label>
@@ -115,10 +126,10 @@ ${pageHero(ctx, {
 
     <aside class="contact__aside">
       <div class="contact-card">
-        <h2 class="contact-card__title">${t('Prefer email?', 'Radije e-poštom?')}</h2>
+        <h2 class="contact-card__title">${t('Other ways to reach me', 'Ostali kontakti')}</h2>
         <ul class="contact-card__list">
           ${config.email ? `<li>${icon('mail', { size: 20 })}${emailCopy(ctx)}</li>` : ''}
-          ${phone}${wa}
+          ${phone}${wa}${vb}
           <li>${icon('pin', { size: 20 })}<span>${ctx.pick(config.city)}</span></li>
           <li>${icon('clock', { size: 20 })}<span>${ctx.pick(config.replyTime)}</span></li>
         </ul>
@@ -141,7 +152,7 @@ ${pageHero(ctx, {
 
   return {
     title: t('Contact and website enquiry | Matelion Studio', 'Kontakt i upit za web stranicu | Matelion Studio'),
-    description: t('Tell Matelion Studio about your website project. Reply within one working day, with next steps and a fixed price.', 'Pošaljite upit Matelion Studiju. Odgovor u roku od jednog radnog dana, s idućim koracima i fiksnom cijenom.'),
+    description: t('Tell Matelion Studio about your website project. Reply within one working day, in writing, with the next steps.', 'Pošaljite upit Matelion Studiju. Pisani odgovor u roku od jednog radnog dana, s idućim koracima.'),
     body,
     bodyClass: 'page-contact',
   };

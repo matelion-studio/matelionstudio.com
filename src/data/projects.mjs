@@ -58,8 +58,8 @@ export const PROJECTS = [
         hr: ['Jedna datoteka s postavkama', 'Cijene, sezone, minimalni boravci i zauzeti datumi nalaze se u jednoj datoteci s komentarima. Upiti stižu e-poštom na engleskom, uz napomenu na kojem je jeziku gost pisao.'] },
       { en: ['Spam protection without puzzles', 'A hidden trap field, a timing check and a short pause between messages. Guests are never asked to click traffic lights.'],
         hr: ['Zaštita od spama bez zagonetki', 'Skriveno polje-zamka, provjera vremena i kratka pauza između poruka. Gosti nikad ne moraju klikati semafore.'] },
-      { en: ['No monthly costs', 'Static files with no database and no plugins, hosted for free on GitHub Pages, Netlify or Cloudflare Pages.'],
-        hr: ['Bez mjesečnih troškova', 'Statične datoteke bez baze podataka i dodataka, besplatno na GitHub Pagesu, Netlifyju ili Cloudflare Pagesu.'] },
+      { en: ['No monthly costs', 'Static files with no database and no plugins, hosted for free on Cloudflare Pages or Netlify.'],
+        hr: ['Bez mjesečnih troškova', 'Statične datoteke bez baze podataka i dodataka, besplatno na Cloudflare Pagesu ili Netlifyju.'] },
     ],
     gallery: [
       { img: 'villa-calendar-desktop', kind: 'd', crop: true,

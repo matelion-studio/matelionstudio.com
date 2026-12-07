@@ -834,3 +834,31 @@ a.lang-switch__item:hover { color: var(--white); background: rgba(255, 255, 255,
   .site-footer__col li > a, .notfound__links a { display: inline-flex; align-items: center; min-height: 44px; }
   .logo-studio { font-size: 0.5625rem; }
 }
+
+/* 2026-12 · Hero shows real work; process without the lion story ------------- */
+@media (min-width: 960px) {
+  .hero__inner--work { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .hero__inner--work .hero__title { font-size: min(var(--fs-display), 6vw); }
+}
+.hero__art--work { display: grid; gap: 14px; justify-items: stretch; color: var(--on-ink-muted); text-decoration: none; }
+.hero__art--work .device { width: 100%; }
+.hero__art--work:hover .hero__art-caption, .hero__art--work:focus-visible .hero__art-caption { color: var(--white); }
+.hero__art-caption { font-size: var(--fs-small); font-weight: 500; text-align: center; transition: color .2s var(--ease); }
+.hero .device-phone { background: #050F24; box-shadow: 0 0 0 1px rgba(169, 184, 214, .25), var(--shadow-device); }
+@media (max-width: 959px) { .hero__art--work { display: none; } }
+
+.process--compact .steps { grid-template-columns: minmax(0, 1fr); column-gap: clamp(24px, 3vw, 40px); }
+@media (min-width: 700px) { .process--compact .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .process--compact .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.process--compact .step { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+.process--compact .process__content { max-width: none; }
+
+/* Quick contact buttons (contact page and Croatian site) */
+.quick-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.quick-contact .btn { min-height: 48px; }
+.mark-read__short { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; grid-template-columns: minmax(0, 1fr); }
+.mark-read__short .mark-read__lion { width: min(40vw, 180px); justify-self: start; }
+@media (min-width: 800px) { .mark-read__short { grid-template-columns: 200px minmax(0, 1fr); } .mark-read__short .mark-read__lion { width: 100%; } }
+.mark-read__short .mark-read__lion { grid-column: 1; grid-row: auto; }
+.mark-read__short > div:last-child { grid-column: auto; }
+@media (min-width: 800px) { .mark-read__short > div:last-child { grid-column: 2; } }

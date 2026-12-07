@@ -9,7 +9,7 @@ export default function work(ctx) {
     { icon: 'gauge', title: t('Fast on a phone signal', 'Brzo i na mobilnom signalu'), text: t('Pages are weighed in kilobytes, not megabytes, and checked on a slow simulated phone.', 'Stranice se mjere u kilobajtima, ne u megabajtima, i provjeravaju na sporom simuliranom mobitelu.') },
     { icon: 'globe', title: t('Every language, properly', 'Svaki jezik kako treba'), text: t('Each language gets its own texts, dates and prices, and visitors can switch in one tap.', 'Svaki jezik dobiva svoje tekstove, datume i cijene, a posjetitelj ga mijenja jednim dodirom.') },
     { icon: 'check', title: t('Tested before you see it', 'Testirano prije nego što vidite'), text: t('Automated checks cover forms, calendars, keyboard use and screen sizes before every launch.', 'Automatizirane provjere pokrivaju obrasce, kalendare, rad s tipkovnicom i veličine ekrana prije svake objave.') },
-    { icon: 'key', title: t('Easy for the owner', 'Jednostavno za vlasnika'), text: t('Prices, dates and contact details sit in one commented file you can edit yourself.', 'Cijene, datumi i kontakt podaci nalaze se u jednoj datoteci s komentarima koju možete sami uređivati.') },
+    { icon: 'key', title: t('Easy for the owner', 'Jednostavno za vlasnika'), text: t('Prices, dates and contact details sit in one commented file. Change them yourself, or send me a message and I do it.', 'Cijene, datumi i kontakt podaci nalaze se u jednoj datoteci s komentarima. Mijenjate ih sami ili mi pošaljete poruku pa to napravim ja.') },
   ];
   const body = `
 ${pageHero(ctx, {

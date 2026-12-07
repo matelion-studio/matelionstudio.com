@@ -125,8 +125,8 @@ export const FAQ = [
   {
     q: { en: 'Can I change prices and texts myself?', hr: 'Mogu li sam mijenjati cijene i tekstove?' },
     a: {
-      en: 'Yes. Prices, dates and short texts sit in one clearly commented file, and you get a short guide for everyday edits. For bigger changes I am one message away.',
-      hr: 'Da. Cijene, datumi i kratki tekstovi nalaze se u jednoj datoteci s jasnim komentarima, a dobivate i kratke upute za svakodnevne izmjene. Za veće promjene dovoljna je jedna poruka.',
+      en: 'You can: prices, dates and short texts sit in one clearly commented file, with a short guide. Most owners prefer to send me a message instead, and with the Growth plan I make the change for you.',
+      hr: 'Možete: cijene, datumi i kratki tekstovi nalaze se u jednoj datoteci s jasnim komentarima, uz kratke upute. Većina vlasnika radije pošalje poruku, a uz paket Rast izmjenu napravim ja.',
     },
   },
   {

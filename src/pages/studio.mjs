@@ -14,12 +14,6 @@ export default function studio(ctx) {
     { title: t('Honest by default', 'Iskreno, uvijek'), text: t('Concept work is labelled as concept work, there are no invented reviews, and if a project is not a good fit, you will hear it from me first.', 'Konceptni radovi označeni su kao koncepti, nema izmišljenih recenzija, a ako projekt nije dobar izbor za vas, prvo ćete to čuti od mene.') },
   ];
   const tools = ['HTML', 'CSS', 'JavaScript', 'Vue', 'Node.js', 'Git', 'Playwright', 'Lighthouse', 'Netlify', 'Cloudflare Pages', 'GitHub Pages'];
-  const notes = [
-    { pos: 'tl', title: t('Built to lead', 'Stvoren da vodi'), text: t('A lion leads its pride. That is the studio’s promise too: websites built to lead your visitors to one step, getting in touch.', 'Lav predvodi svoj čopor. To je i obećanje studija: web stranice koje posjetitelje vode do jednog koraka, a to je upit.') },
-    { pos: 'tr', title: t('Fourteen facets', 'Četrnaest ploha'), text: t('Seven on each side, each one placed on purpose. Websites get built the same way.', 'Sedam sa svake strane, svaka postavljena s razlogom. Na isti način nastaju i web stranice.') },
-    { pos: 'bl', title: t('Three blues and white', 'Tri plave i bijela'), text: t('Ink, royal and cyan, with white for the face. The palette never gets louder than that.', 'Tamnoplava, kraljevska plava i cijan, s bijelim licem. Paleta nikad ne postaje glasnija od toga.') },
-    { pos: 'br', title: t('A mane made of code', 'Griva od koda'), text: t('The two sides of the mane form a &lt; and a &gt;, the first and last characters of every HTML tag.', 'Dvije strane grive čine &lt; i &gt;, prvi i zadnji znak svake HTML oznake.') },
-  ];
 
   const body = `
 ${pageHero(ctx, {
@@ -35,21 +29,18 @@ ${pageHero(ctx, {
       <p class="founder__lead">${t('I live and work in Pula. I studied Business Informatics at Juraj Dobrila University of Pula, so I think about a website as part of a business. I see it as the core marketing tool: the place where customers find you, get to know you and decide to get in touch.', 'Živim i radim u Puli. Studirao sam poslovnu informatiku na Sveučilištu Jurja Dobrile u Puli, pa web stranicu promatram kao dio posla. Smatram je osnovnim alatom u marketingu: to je mjesto gdje vas kupci pronalaze, upoznaju i odlučuju vam se javiti.')}</p>
       <p>${t('I build every site to fit your business, with a focus on speed, your customers’ languages and good visibility on Google.', 'Svaku stranicu izrađujem po mjeri vašeg posla, s naglaskom na brzinu, jezike vaših kupaca i dobru vidljivost na Googleu.')}</p>
       <p>${t('For you, that means a few things. The same person runs your project from start to finish, so nothing gets lost in a hand-off. You get answers quickly, with no one in between. And you know the price up front, in writing.', 'Za vas to znači nekoliko stvari. Vaš projekt od početka do kraja vodi ista osoba, pa se ništa ne izgubi u prijenosu. Odgovor dobivate brzo i bez posrednika. Cijenu znate unaprijed, u pisanom obliku.')}</p>
-      ${config.social.github ? `<p>${t(`The code of my projects is public on <a href="${config.social.github}" target="_blank" rel="noopener">GitHub</a>, so you can see how I work before we talk.`, `Kod mojih projekata javno je dostupan na <a href="${config.social.github}" target="_blank" rel="noopener">GitHubu</a>, pa prije razgovora možete vidjeti kako radim.`)}</p>` : ''}
+      ${config.social.github ? `<p>${t(`The code of the Villa Istra Kamenjak site and of this website is public on <a href="${config.social.github}" target="_blank" rel="noopener">GitHub</a>, so you can see how I work before you write.`, `Kod stranice Villa Istra Kamenjak i ove stranice javno je dostupan na <a href="${config.social.github}" target="_blank" rel="noopener">GitHubu</a>, pa prije upita možete vidjeti kako radim.`)}</p>` : ''}
       <p>${t('I work in English and Croatian. Happy to meet in person around Pula, and on a video call anywhere else.', 'Radim na hrvatskom i engleskom. Rado se nađem uživo u okolici Pule, a s ostalima na videopozivu.')}</p>
     </div>
   </div>
 </section>
 
-<section class="section section--mist mark-read" aria-labelledby="mark-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" id="mark-title">${t('How to read the lion', 'Kako čitati lava')}</h2>
-      <p class="section-lead">${t('Every part of the mark means something. That is how I approach a website too.', 'Svaki dio znaka nešto znači. Tako pristupam i web stranicama.')}</p>
-    </div>
-    <div class="mark-read__stage">
-      <div class="mark-read__lion">${lion({ variant: 'color', label: t('The Matelion lion', 'Matelionov lav') })}</div>
-      ${notes.map((n) => `<div class="mark-note mark-note--${n.pos}"><h3 class="mark-note__title">${n.title}</h3><p>${n.text}</p></div>`).join('')}
+<section class="section section--mist mark-read mark-read--short" aria-labelledby="mark-title">
+  <div class="wrap mark-read__short">
+    <div class="mark-read__lion">${lion({ variant: 'color', label: t('The Matelion lion', 'Matelionov lav') })}</div>
+    <div>
+      <h2 class="h2" id="mark-title">${t('Why a lion', 'Zašto lav')}</h2>
+      <p class="section-lead">${t('A lion leads, and a good website leads its visitors to one step: getting in touch. Look closely and the mane is a &lt; and a &gt;, the first and last characters of every HTML tag.', 'Lav predvodi, a dobra stranica vodi posjetitelja do jednog koraka: upita. Pogledajte grivu izbliza: čine je &lt; i &gt;, prvi i zadnji znak svake HTML oznake.')}</p>
     </div>
   </div>
 </section>

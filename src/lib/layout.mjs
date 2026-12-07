@@ -109,6 +109,7 @@ function footer(ctx) {
     .map(([k, v]) => `<li><a href="${v}" target="_blank" rel="me noopener">${{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }[k]}</a></li>`).join('');
   const phone = config.phone ? `<li><a href="tel:${config.phone.replace(/\s+/g, '')}">${config.phone}</a></li>` : '';
   const wa = config.whatsapp ? `<li><a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>` : '';
+  const vb = config.viber ? `<li><a href="viber://chat?number=${encodeURIComponent(config.viber)}">Viber</a></li>` : '';
   const forLinks = AUDIENCES.map((a) => `<li><a href="${ctx.url(a.key)}">${ctx.pick(a.footer || a.who)}</a></li>`).join('')
     + (ctx.lang === 'en' ? `<li><a href="${ctx.url('usHosts')}">US vacation rental hosts</a></li><li><a href="${ctx.url('usLocal')}">US local businesses</a></li>` : '');
   return `<footer class="site-footer">
@@ -131,7 +132,7 @@ function footer(ctx) {
       <h2 class="site-footer__title">${ctx.t('Contact', 'Kontakt')}</h2>
       <ul>
         <li>${emailCopy(ctx, { className: 'email-copy--footer' })}</li>
-        ${phone}${wa}
+        ${phone}${wa}${vb}
         <li>${ctx.pick(config.city)}</li>
         ${social}
       </ul>
@@ -139,7 +140,7 @@ function footer(ctx) {
   </div>
   <div class="wrap"><div class="site-footer__legal">
     <p>© ${year} ${legalLine(ctx)}</p>
-    <p>${ctx.t('This site sets no cookies and uses no trackers.', 'Ova stranica ne postavlja kolačiće i ne koristi alate za praćenje.')} <a href="${ctx.url('privacy')}">${ctx.t('Privacy', 'Privatnost')}</a></p>
+    <p>${config.cloudflareAnalytics ? ctx.t('This site sets no cookies. It counts visits anonymously, without tracking you.', 'Ova stranica ne postavlja kolačiće. Posjete broji anonimno, bez praćenja pojedinaca.') : ctx.t('This site sets no cookies and uses no trackers.', 'Ova stranica ne postavlja kolačiće i ne koristi alate za praćenje.')} <a href="${ctx.url('privacy')}">${ctx.t('Privacy', 'Privatnost')}</a></p>
   </div></div>
 </footer>`;
 }

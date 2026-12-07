@@ -9,7 +9,7 @@ export function ctaBand(ctx, { title, text } = {}) {
   return `<section class="cta-band" aria-labelledby="cta-title">
   <div class="cta-band__inner wrap">
     <h2 class="cta-band__title" id="cta-title">${title || ctx.t('Have a project in mind?', 'Imate projekt na umu?')}</h2>
-    <p class="cta-band__text">${text || ctx.t('Send a few lines about your business. You get a reply within one working day, with the next steps and a fixed price.', 'Pošaljite nekoliko rečenica o svom poslu. Odgovor stiže u roku od jednog radnog dana, s idućim koracima i fiksnom cijenom.')}</p>
+    <p class="cta-band__text">${text || ctx.t('Send a few lines about your business. You get a written reply within one working day, with a few questions and the next steps.', 'Pošaljite nekoliko rečenica o svom poslu. Pisani odgovor stiže u roku od jednog radnog dana, s nekoliko pitanja i idućim koracima.')}</p>
     <div class="cta-band__actions">
       ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pokrenite projekt', variant: 'cyan', size: 'lg' })}
       ${ctx.config.email ? `<div class="cta-band__mail"><span class="cta-band__or">${ctx.t('or write to', 'ili pišite na')}</span>${emailCopy(ctx, { className: 'email-copy--ink' })}</div>` : ''}
@@ -32,13 +32,13 @@ export function projectCard(ctx, p, { size = 'small', headingLevel = 3 } = {}) {
 </article>`;
 }
 
-// Where "Book a free call" goes: the booking page if there is one, else the contact form.
+// Where "Send an enquiry" goes: the booking page if there is one, else the contact form.
 export function callHref(ctx, hash = '') {
   return ctx.config.bookingUrl || ctx.url('contact', ctx.lang, hash);
 }
 export function callBtn(ctx, { variant = 'cyan', size = 'lg', hash = '' } = {}) {
   const ext = Boolean(ctx.config.bookingUrl);
-  return btn({ href: callHref(ctx, hash), label: ctx.t('Book a free call', 'Dogovorite besplatan razgovor'), variant, size, external: ext });
+  return btn({ href: callHref(ctx, hash), label: ctx.t('Send an enquiry', 'Pošaljite upit'), variant, size, external: ext });
 }
 
 // Prices in the page's currency: euro on the Croatian site, US dollars on the English one.

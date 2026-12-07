@@ -35,7 +35,8 @@ export default {
 
   email: 'hello@matelionstudio.com',       // Google Workspace alias of matteo@matelionstudio.com
   phone: '+385 98 917 5577',              // shown with a call link
-  whatsapp: '',                            // digits only with country code, e.g. '385912345678'
+  whatsapp: '385989175577',                // digits only with country code, e.g. '385912345678'
+  viber: '+385989175577',                  // number with + and country code; empty hides the Viber link
   city: { en: 'Pula, Istria, Croatia', hr: 'Pula, Istra, Hrvatska' },
 
   // Optional line in the hero, menu and contact page, e.g.
@@ -65,6 +66,10 @@ export default {
   // Link to a booking page for the free 20-minute call (Cal.com, Calendly, Google
   // Calendar booking page...). Empty hides the "Book a time" links.
   bookingUrl: '',
+  // Cloudflare Web Analytics: no cookies, anonymous visit counts. Turn it on in the
+  // Cloudflare dashboard (Workers & Pages > project > Metrics > Web Analytics); this
+  // switch only opens the security policy for the beacon and updates the privacy text.
+  cloudflareAnalytics: true,
   // Paušalni obrt is outside the VAT system, so prices are final.
   vatNote: true,
 

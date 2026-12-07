@@ -379,6 +379,7 @@
       var data = {
         name: val('#f-name'),
         email: val('#f-email'),
+        phone: val('#f-phone'),
         business: val('#f-business'),
         needs: needs.join(', '),
         package: pkgSelect ? pkgSelect.options[pkgSelect.selectedIndex].text : '',
@@ -413,8 +414,8 @@
         // and the labels they picked, not the internal values.
         var hr = form.getAttribute('data-lang') === 'hr';
         var L = hr
-          ? { name: 'Ime', email: 'E-pošta', business: 'Tvrtka ili objekt', needs: 'Treba mi', pkg: 'Paket', time: 'Rok', reply: 'Odgovor na jeziku' }
-          : { name: 'Name', email: 'Email', business: 'Business', needs: 'Needs', pkg: 'Package', time: 'Timeline', reply: 'Reply in' };
+          ? { name: 'Ime', email: 'E-pošta', phone: 'Telefon', business: 'Tvrtka ili objekt', needs: 'Treba mi', pkg: 'Paket', time: 'Rok', reply: 'Odgovor na jeziku' }
+          : { name: 'Name', email: 'Email', phone: 'Phone', business: 'Business', needs: 'Needs', pkg: 'Package', time: 'Timeline', reply: 'Reply in' };
         var shown = function (sel) { var el = form.querySelector(sel); return el && el.selectedIndex > -1 ? el.options[el.selectedIndex].text : ''; };
         var needText = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) {
           var l = c.closest('label'); return l ? l.textContent.trim() : c.value;
@@ -423,6 +424,7 @@
         var lines = [
           L.name + ': ' + data.name,
           L.email + ': ' + data.email,
+          data.phone ? L.phone + ': ' + data.phone : '',
           data.business ? L.business + ': ' + data.business : '',
           needText ? L.needs + ': ' + needText : '',
           L.pkg + ': ' + data.package,

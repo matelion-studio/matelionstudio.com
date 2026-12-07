@@ -193,8 +193,11 @@ write('assets/site.webmanifest', JSON.stringify({
 // 7. Security and caching headers for Netlify / Cloudflare Pages.
 const scriptHash = createHash('sha256').update(HEAD_SCRIPT).digest('base64');
 const formHost = config.web3formsKey ? ' https://api.web3forms.com' : '';
+// Cloudflare Web Analytics beacon (script) and where it reports (connect).
+const cfScript = config.cloudflareAnalytics ? ' https://static.cloudflareinsights.com' : '';
+const cfConnect = config.cloudflareAnalytics ? ' https://cloudflareinsights.com' : '';
 write('_headers', `/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-${scriptHash}'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${formHost}; form-action 'self'${formHost}; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-${scriptHash}'${cfScript}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${formHost}${cfConnect}; form-action 'self'${formHost}; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

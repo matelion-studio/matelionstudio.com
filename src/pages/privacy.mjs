@@ -14,7 +14,10 @@ export default function privacy(ctx) {
       `<p>${t('This website belongs to', 'Ova stranica pripada obrtu')}: ${legalLine(ctx)}.</p>
        <p>${t('For anything about your personal data, write to', 'Za sve u vezi s vašim osobnim podacima pišite na')} <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>.</p>`],
     [t('What this site collects', 'Što ova stranica prikuplja'),
-      `<p>${t('Nothing, unless you get in touch. The site sets no cookies, runs no analytics and loads nothing from other companies’ servers: fonts and images come from this site itself.', 'Ništa, osim ako mi se ne javite. Stranica ne postavlja kolačiće, ne koristi analitiku i ne učitava ništa sa servera drugih tvrtki: fontovi i slike dolaze sa same stranice.')}</p>
+      `<p>${config.cloudflareAnalytics
+        ? t('No personal data, unless you get in touch. The site sets no cookies, and fonts and images come from this site itself.', 'Nikakve osobne podatke, osim ako mi se ne javite. Stranica ne postavlja kolačiće, a fontovi i slike dolaze sa same stranice.')
+        : t('Nothing, unless you get in touch. The site sets no cookies, runs no analytics and loads nothing from other companies’ servers: fonts and images come from this site itself.', 'Ništa, osim ako mi se ne javite. Stranica ne postavlja kolačiće, ne koristi analitiku i ne učitava ništa sa servera drugih tvrtki: fontovi i slike dolaze sa same stranice.')}</p>
+       ${config.cloudflareAnalytics ? `<p>${t('To see how many people visit and which pages they read, the site uses Cloudflare Web Analytics. It sets no cookies, does not use fingerprinting and does not follow you across sites; it records only anonymous page views, load times and the type of device. The basis is legitimate interest in keeping the site useful (GDPR, Article 6(1)(f)).', 'Kako bih znao koliko ljudi posjećuje stranicu i koje stranice čitaju, koristim Cloudflare Web Analytics. Ne postavlja kolačiće, ne koristi otisak preglednika i ne prati vas po drugim stranicama; bilježi samo anonimne preglede stranica, vrijeme učitavanja i vrstu uređaja. Osnova je legitimni interes da stranica bude korisna (GDPR, članak 6. stavak 1. točka (f)).')}</p>` : ''}
        <p>${t('If you close the language tip, your browser remembers that in its local storage. It never leaves your device.', 'Ako zatvorite prijedlog jezika, vaš preglednik to pamti u svojoj lokalnoj pohrani. Taj podatak nikad ne napušta vaš uređaj.')}</p>`],
     [t('When you contact me', 'Kada mi se javite'),
       `<p>${t('When you send the contact form or an email, I receive your name, your email address, the details you choose to give and your message. I use them only to reply and to prepare an offer, which is a step you ask for before a possible contract (GDPR, Article 6(1)(b)).', 'Kada pošaljete obrazac ili e-poruku, primam vaše ime, adresu e-pošte, podatke koje sami navedete i poruku. Koristim ih samo za odgovor i pripremu ponude, što je korak koji tražite prije mogućeg ugovora (GDPR, članak 6. stavak 1. točka (b)).')}</p>
@@ -32,20 +35,20 @@ export default function privacy(ctx) {
   const body = `
 ${pageHero(ctx, {
     title: t('Privacy', 'Privatnost'),
-    lead: t('Short version: no cookies, no trackers, and your messages are used only to reply to you.', 'Ukratko: bez kolačića, bez praćenja, a vaše poruke koriste se samo za odgovor.'),
+    lead: t('Short version: no cookies, no tracking of individuals, and your messages are used only to reply to you.', 'Ukratko: bez kolačića, bez praćenja pojedinaca, a vaše poruke koriste se samo za odgovor.'),
     lionMark: false,
     className: 'page-hero--compact',
   })}
 <section class="section legal">
   <div class="wrap legal__inner">
-    <p class="legal__date">${t('Last updated: 30 November 2026', 'Zadnja izmjena: 30. studenoga 2026.')}</p>
+    <p class="legal__date">${t('Last updated: 7 December 2026', 'Zadnja izmjena: 7. prosinca 2026.')}</p>
     ${sections.map(([h, b]) => `<section class="legal__section"><h2 class="legal__title">${h}</h2>${b}</section>`).join('')}
   </div>
 </section>`;
 
   return {
     title: t('Privacy | Matelion Studio', 'Privatnost | Matelion Studio'),
-    description: t('How Matelion Studio handles personal data: no cookies, no trackers, and messages used only to reply.', 'Kako Matelion Studio postupa s osobnim podacima: bez kolačića, bez praćenja, poruke samo za odgovor.'),
+    description: t('How Matelion Studio handles personal data: no cookies, anonymous visit counts, and messages used only to reply.', 'Kako Matelion Studio postupa s osobnim podacima: bez kolačića, anonimna statistika posjeta, poruke samo za odgovor.'),
     body,
     bodyClass: 'page-privacy',
   };

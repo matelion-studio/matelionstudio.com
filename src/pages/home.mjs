@@ -1,5 +1,5 @@
 // Home page.
-import { lion, processLion } from '../lib/lion.mjs';
+import { lion } from '../lib/lion.mjs';
 import { icon, glyph, bracket } from '../lib/icons.mjs';
 import { btn, more, availability, deviceShot } from '../lib/components.mjs';
 import { ctaBand, projectCard, packagesGrid, pricingFoot, carePlans, callBtn } from '../lib/sections.mjs';
@@ -31,8 +31,8 @@ export default function home(ctx) {
 
   const steps = [
     {
-      n: 1, title: t('Talk', 'Razgovor'),
-      text: t('A free 20-minute call about your business, your guests or customers, and what the site has to do.', 'Besplatan razgovor od 20 minuta o vašem poslu, gostima ili kupcima i o tome što stranica mora raditi.'),
+      n: 1, title: t('Enquiry', 'Upit'),
+      text: t('You send a few lines about your business. I reply in writing with a few questions about your guests or customers and what the site has to do. A short call only if you prefer one.', 'Pošaljete nekoliko rečenica o svom poslu. Odgovaram pisano, s nekoliko pitanja o vašim gostima ili kupcima i o tome što stranica mora raditi. Kratki poziv samo ako vam je draži.'),
       get: t('Three options with a fixed price, within two working days.', 'Tri opcije s fiksnom cijenom, u roku od dva radna dana.'),
     },
     {
@@ -52,13 +52,21 @@ export default function home(ctx) {
       get: t('The code, the logins and a short guide for everyday edits.', 'Kod, pristupne podatke i kratke upute za svakodnevne izmjene.'),
     },
   ];
-  const stageNames = [t('Points', 'Točke'), t('Lines', 'Linije'), t('Facets', 'Plohe'), t('Live', 'Uživo')];
 
+
+  const whyMe = [
+    [t('A fixed price, in writing', 'Fiksna cijena, pisano'), t('You get the price in writing before any work starts. It does not change unless you add something new.', 'Cijenu dobivate pisano prije početka rada. Ne mijenja se, osim ako sami ne dodate nešto novo.')],
+    [t('Everything in writing', 'Sve pisano'), t('A written reply within one working day. Questions, scope and price come in writing, so you can decide in your own time.', 'Pisani odgovor u roku od jednog radnog dana. Pitanja, opseg i cijenu dobivate pisano, pa odlučujete kad vama odgovara.')],
+    [t('First version in 7 days', 'Prva verzija za 7 dana'), t('Counted from the day I receive your texts and photos. Most sites go live within two weeks.', 'Računajući od dana kad dobijem tekstove i fotografije. Većina stranica ide uživo za dva tjedna.')],
+    [t('A calendar that does the maths', 'Kalendar koji sam izračuna cijenu'), t('Guests pick their dates and see the price of the stay before they write, so you get fewer questions and better enquiries.', 'Gost odabere datume i vidi cijenu boravka prije nego što vam piše, pa dobivate manje pitanja i bolje upite.')],
+    [t('Fast on every phone', 'Brzo na svakom mobitelu'), t(`The Villa Istra Kamenjak home page weighs 233 KB; the median home page on mobile weighs 2.56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). It loads quickly even on a weak signal.`, `Početna Ville Istra Kamenjak teži 233 KB, a prosječna početna stranica na mobitelu 2,56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). Učitava se brzo i na slabom signalu.`)],
+    [t('Everything in your name', 'Sve glasi na vas'), t('Domain, hosting, code and logins are yours. The monthly plan is optional and you can cancel it at any time.', 'Domena, hosting, kod i pristupni podaci su vaši. Mjesečni paket nije obavezan i otkazujete ga kad želite.')],
+  ];
 
   const body = `
 <section class="hero" data-hero aria-labelledby="hero-title">
   <canvas class="hero__field" data-facet-field aria-hidden="true"></canvas>
-  <div class="hero__inner wrap">
+  <div class="hero__inner hero__inner--work wrap">
     <div class="hero__copy">
       <p class="hero__kicker">${t('Web studio in Pula, Croatia', 'Web studio iz Pule u Istri')}</p>
       <h1 class="hero__title" id="hero-title">
@@ -76,9 +84,10 @@ export default function home(ctx) {
         <p class="hero__reply">${icon('clock', { size: 18 })}${ctx.pick(config.replyTime)}</p>
       </div>
     </div>
-    <div class="hero__art" data-lion-stage>
-      ${lion({ variant: 'reversed', animate: true, label: t('The Matelion lion, a low-poly lion head in blue and cyan', 'Matelionov lav, glava lava od plavih i cijan ploha') })}
-    </div>
+    <a class="hero__art hero__art--work" href="${ctx.url('villa')}" aria-label="${t('Villa Istra Kamenjak, a website built for a real client: read the case study', 'Villa Istra Kamenjak, stranica izrađena za stvarnog klijenta: pročitajte studiju slučaja')}">
+      ${deviceShot(ctx, villa, { size: 'hero' })}
+      <span class="hero__art-caption">${t('Villa Istra Kamenjak · built for a real client', 'Villa Istra Kamenjak · izrađeno za stvarnog klijenta')}</span>
+    </a>
   </div>
 </section>
 
@@ -100,7 +109,7 @@ export default function home(ctx) {
         <h3 class="feature-project__title"><a class="stretched" href="${ctx.url('villa')}">${villa.name}</a></h3>
         <p class="feature-project__text">${ctx.pick(villa.short)}</p>
         <dl class="facts">
-          <div><dt>${t('Languages', 'Jezici')}</dt><dd>${t('English, Croatian', 'engleski, hrvatski')}</dd></div>
+          <div><dt>${t('Languages', 'Jezici')}</dt><dd>${t('English, German', 'engleski, njemački')}</dd></div>
           <div><dt>${t('Accessibility', 'Pristupačnost')}</dt><dd>100 / 100</dd></div>
           <div><dt>${t('Home page', 'Početna')}</dt><dd>233 KB</dd></div>
         </dl>
@@ -117,7 +126,7 @@ export default function home(ctx) {
 <section class="section audiences" aria-labelledby="aud-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="h2" id="aud-title">${t('For the people who keep Istria running', 'Za ljude koji pokreću Istru')}</h2>
+      <h2 class="h2" id="aud-title">${t('For businesses that live on guests and customers', 'Za poslove koji žive od gostiju i kupaca')}</h2>
       <p class="section-lead">${t('Most of my work is for three kinds of business. If yours is something else, the same principles apply.', 'Najviše radim za tri vrste djelatnosti. Ako se bavite nečim drugim, vrijede ista načela.')}</p>
     </div>
     <div class="audiences__grid">
@@ -156,21 +165,14 @@ export default function home(ctx) {
   </div>
 </section>
 
-<section class="section section--ink process" aria-labelledby="process-title" data-process>
-  <div class="wrap process__grid">
-    <div class="process__visual" aria-hidden="true">
-      <div class="process__sticky">
-        ${processLion({ stage: 4, className: 'plion--big' })}
-        <ol class="stage-bar">${stageNames.map((s, i) => `<li data-stage-dot="${i + 1}">${s}</li>`).join('')}</ol>
-      </div>
-    </div>
+<section class="section section--ink process process--compact" aria-labelledby="process-title">
+  <div class="wrap">
     <div class="process__content">
-      <h2 class="h2" id="process-title">${t('Built facet by facet', 'Plohu po plohu')}</h2>
-      <p class="section-lead">${t('The lion on this page is made of fourteen facets. Your website is built the same way: one deliberate piece at a time, with your approval at every step.', 'Lav na ovoj stranici sastavljen je od četrnaest ploha. Vaša stranica nastaje na isti način: dio po dio, uz vaše odobrenje u svakom koraku.')}</p>
+      <h2 class="h2" id="process-title">${t('How it works, in four steps', 'Kako radim, u četiri koraka')}</h2>
+      <p class="section-lead">${t('Every step comes in writing, and nothing moves on without your approval.', 'Svaki korak dobivate pisano i ništa ne ide dalje bez vašeg odobrenja.')}</p>
       <ol class="steps">
         ${steps.map((s) => `
-        <li class="step" data-step="${s.n}">
-          <div class="step__mini" aria-hidden="true">${processLion({ stage: s.n, className: 'plion--mini' })}</div>
+        <li class="step">
           <div class="step__body">
             <h3 class="step__title"><span class="step__num">${s.n}</span>${s.title}</h3>
             <p>${s.text}</p>
@@ -183,19 +185,15 @@ export default function home(ctx) {
   </div>
 </section>
 
-<section class="section measure" aria-labelledby="measure-title" data-measure>
-  <div class="wrap measure__grid">
-    <div class="measure__copy">
-      <h2 class="h2" id="measure-title">${t('Measured on this page', 'Izmjereno na ovoj stranici')}</h2>
-      <p class="section-lead">${t('Your browser took these measurements a moment ago. Every site I build is checked the same way before launch: speed, accessibility, every screen size and every language.', 'Ova mjerenja maloprije je napravio vaš preglednik. Svaka stranica koju izradim provjerava se na isti način prije objave: brzina, pristupačnost, sve veličine ekrana i svi jezici.')}</p>
-      <p class="measure__compare">${t('For comparison, the median home page on mobile weighs 2.56 MB.', 'Za usporedbu, medijan početne stranice na mobitelu teži 2,56 MB.')} <a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive Web Almanac 2025</a></p>
+<section class="section why-me" aria-labelledby="why-me-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 class="h2" id="why-me-title">${t('What you get with me', 'Što dobivate kod mene')}</h2>
+      <div class="section-head__aside"><p class="section-lead">${t('In every package, with no small print.', 'U svakom paketu, bez sitnih slova.')}</p></div>
     </div>
-    <dl class="readout">
-      <div class="readout__item"><dt>${t('Page loaded in', 'Stranica učitana za')}</dt><dd data-metric="load">${t('about 1 s', 'oko 1 s')}</dd></div>
-      <div class="readout__item"><dt>${t('Data transferred', 'Preneseno podataka')}</dt><dd data-metric="weight">${'{{HOME_WEIGHT}}'}</dd></div>
-      <div class="readout__item"><dt>${t('Files requested', 'Zatraženih datoteka')}</dt><dd data-metric="requests">${'{{HOME_REQUESTS}}'}</dd></div>
-      <div class="readout__item"><dt>${t('Cookies set', 'Postavljenih kolačića')}</dt><dd data-metric="cookies">0</dd></div>
-    </dl>
+    <ul class="features">
+      ${whyMe.map(([h, x]) => `<li class="feature"><h3 class="feature__title">${h}</h3><p>${x}</p></li>`).join('')}
+    </ul>
   </div>
 </section>
 
@@ -204,7 +202,7 @@ export default function home(ctx) {
     <div class="section-head section-head--split">
       <h2 class="h2" id="pricing-title">${t('Fixed price, agreed in writing', 'Jasni paketi, fiksne cijene')}</h2>
       <div class="section-head__aside">
-        <p class="section-lead">${t('Pick a starting point. After the first call you get one fixed price in writing, and it does not change.', 'Odaberite polazište. Nakon prvog razgovora dobivate jednu fiksnu cijenu u pisanom obliku i ona se ne mijenja.')}</p>
+        <p class="section-lead">${t('Pick a starting point. After your enquiry and a few questions, you get one fixed price in writing, and it does not change.', 'Odaberite polazište. Nakon vašeg upita i nekoliko pitanja dobivate jednu fiksnu cijenu u pisanom obliku i ona se ne mijenja.')}</p>
       </div>
     </div>
     ${packagesGrid(ctx)}

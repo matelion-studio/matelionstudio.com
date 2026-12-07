@@ -29,7 +29,7 @@ ${pageHero(ctx, {
 <section class="section section--ink commission" aria-labelledby="how-title">
   <div class="wrap commission__inner">
     <h2 class="h2" id="how-title">How it works</h2>
-    <p class="section-lead">A free 20-minute call, a fixed price in writing, and a first version in 7 days. Nothing is coded before you say yes.</p>
+    <p class="section-lead">A short written brief, a fixed price in writing, and a first version in 7 days. A call only if you want one. Nothing is coded before you say yes.</p>
     <p>If the first design draft isn’t right for you, I make a second one at no charge. If the second isn’t right either, I refund your deposit in full.</p>
   </div>
 </section>
@@ -38,7 +38,7 @@ ${pageHero(ctx, {
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 class="h2" id="example-title">An example</h2>
-      <div class="section-head__aside"><p class="section-lead">${p.concept ? 'A concept project, labelled as one: it shows what this kind of site can look like.' : 'A site built for a real client, with the numbers it measured.'}</p></div>
+      <div class="section-head__aside"><p class="section-lead">${p.concept ? 'A concept project, labelled as one: it shows what this kind of site can look like.' : 'A site built for a real client, with its measured speed and accessibility.'}</p></div>
     </div>
     ${projectCard(ctx, p, { size: 'large' })}
   </div>
