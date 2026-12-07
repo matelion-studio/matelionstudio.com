@@ -44,7 +44,7 @@ export const PACKAGES = [
       { en: 'Up to eight pages', hr: 'Do osam stranica' },
       { en: 'Up to four languages', hr: 'Do četiri jezika' },
       // Booked dates come in from Booking and Airbnb through their iCal links (Cloudflare Worker).
-      { en: 'Availability calendar linked to Booking and Airbnb, or an order form that adds up the total', hr: 'Kalendar dostupnosti povezan s Bookingom i Airbnbom ili narudžba koja sama zbraja iznos' },
+      { en: 'Availability calendar (can be linked to Booking and Airbnb on request), or an order form that adds up the total', hr: 'Kalendar dostupnosti (na upit povezan s Bookingom i Airbnbom) ili narudžba koja sama zbraja iznos' },
       { en: 'I write the texts', hr: 'Tekstove pišem ja' },
       { en: 'Structured data for Google', hr: 'Strukturirani podaci za Google' },
     ],
