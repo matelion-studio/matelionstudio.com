@@ -43,8 +43,8 @@ export const PACKAGES = [
     includes: [
       { en: 'Up to eight pages', hr: 'Do osam stranica' },
       { en: 'Up to four languages', hr: 'Do četiri jezika' },
-      // Promise calendar sync with Booking and Airbnb only once it works on a real project.
-      { en: 'Availability calendar, or an order form that adds up the total', hr: 'Kalendar dostupnosti ili narudžba koja sama zbraja iznos' },
+      // Booked dates come in from Booking and Airbnb through their iCal links (Cloudflare Worker).
+      { en: 'Availability calendar linked to Booking and Airbnb, or an order form that adds up the total', hr: 'Kalendar dostupnosti povezan s Bookingom i Airbnbom ili narudžba koja sama zbraja iznos' },
       { en: 'I write the texts', hr: 'Tekstove pišem ja' },
       { en: 'Structured data for Google', hr: 'Strukturirani podaci za Google' },
     ],

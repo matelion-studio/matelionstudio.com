@@ -6,7 +6,7 @@ import { founderFigure } from './home.mjs';
 export default function studio(ctx) {
   const { t, config } = ctx;
   const principles = [
-    { title: t('You talk to the person doing the work', 'Razgovarate s osobom koja radi posao'), text: t('No account managers and no hand-offs. The person on the first call is the person who builds your site.', 'Nema posrednika ni predaje projekta drugome. Osoba s kojom razgovarate prvi put ista je ona koja izrađuje vašu stranicu.') },
+    { title: t('You talk to the person doing the work', 'Razgovarate s osobom koja radi posao'), text: t('No account managers and no hand-offs. The person who answers your first message is the person who builds your site.', 'Nema posrednika ni predaje projekta drugome. Osoba s kojom razgovarate prvi put ista je ona koja izrađuje vašu stranicu.') },
     { title: t('Speed is part of the design', 'Brzina je dio dizajna'), text: t('Every image, font and script has to earn its kilobytes. Fast pages keep visitors and help with search rankings.', 'Svaka slika, font i skripta moraju zaslužiti svoje kilobajte. Brze stranice zadržavaju posjetitelje i pomažu na tražilicama.') },
     { title: t('Every language, properly', 'Svaki jezik kako treba'), text: t('More than translated words: each language gets its own dates, prices, page titles and search settings.', 'Više od prevedenih riječi: svaki jezik dobiva svoje datume, cijene, naslove stranica i postavke za tražilice.') },
     { title: t('Plain words', 'Jednostavne riječi'), text: t('Explanations without jargon, and websites written so your customers understand them at a glance.', 'Objašnjenja bez žargona i stranice napisane tako da ih vaši kupci razumiju na prvi pogled.') },
@@ -18,7 +18,7 @@ export default function studio(ctx) {
   const body = `
 ${pageHero(ctx, {
     title: t('A web studio in Pula', 'Web studio iz Pule'),
-    lead: t('Matelion Studio designs and builds websites for businesses in Croatia and abroad. From the first call to launch, you work directly with the developer who builds your site.', 'Matelion Studio dizajnira i izrađuje web stranice za tvrtke u Hrvatskoj i inozemstvu. Od prvog razgovora do objave radite izravno s developerom koji gradi vašu stranicu.'),
+    lead: t('Matelion Studio designs and builds websites for businesses in Croatia and abroad. From the first message to launch, you work directly with the developer who builds your site.', 'Matelion Studio dizajnira i izrađuje web stranice za tvrtke u Hrvatskoj i inozemstvu. Od prve poruke do objave radite izravno s developerom koji gradi vašu stranicu.'),
   })}
 
 <section class="section founder founder--page" aria-labelledby="story-title">

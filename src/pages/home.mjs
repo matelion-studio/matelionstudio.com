@@ -58,7 +58,7 @@ export default function home(ctx) {
     [t('A fixed price, in writing', 'Fiksna cijena, pisano'), t('You get the price in writing before any work starts. It does not change unless you add something new.', 'Cijenu dobivate pisano prije početka rada. Ne mijenja se, osim ako sami ne dodate nešto novo.')],
     [t('Everything in writing', 'Sve pisano'), t('A written reply within one working day. Questions, scope and price come in writing, so you can decide in your own time.', 'Pisani odgovor u roku od jednog radnog dana. Pitanja, opseg i cijenu dobivate pisano, pa odlučujete kad vama odgovara.')],
     [t('First version in 7 days', 'Prva verzija za 7 dana'), t('Counted from the day I receive your texts and photos. Most sites go live within two weeks.', 'Računajući od dana kad dobijem tekstove i fotografije. Većina stranica ide uživo za dva tjedna.')],
-    [t('A calendar that does the maths', 'Kalendar koji sam izračuna cijenu'), t('Guests pick their dates and see the price of the stay before they write, so you get fewer questions and better enquiries.', 'Gost odabere datume i vidi cijenu boravka prije nego što vam piše, pa dobivate manje pitanja i bolje upite.')],
+    [t('A calendar that does the maths', 'Kalendar koji sam izračuna cijenu'), t('Guests pick their dates and see the price of the stay before they write. Dates booked on Booking and Airbnb are blocked on their own.', 'Gost odabere datume i vidi cijenu boravka prije nego što vam piše. Termini zauzeti na Bookingu i Airbnbu sami se blokiraju.')],
     [t('Fast on every phone', 'Brzo na svakom mobitelu'), t(`The Villa Istra Kamenjak home page weighs 233 KB; the median home page on mobile weighs 2.56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). It loads quickly even on a weak signal.`, `Početna Ville Istra Kamenjak teži 233 KB, a prosječna početna stranica na mobitelu 2,56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). Učitava se brzo i na slabom signalu.`)],
     [t('Everything in your name', 'Sve glasi na vas'), t('Domain, hosting, code and logins are yours. The monthly plan is optional and you can cancel it at any time.', 'Domena, hosting, kod i pristupni podaci su vaši. Mjesečni paket nije obavezan i otkazujete ga kad želite.')],
   ];
@@ -71,10 +71,10 @@ export default function home(ctx) {
       <p class="hero__kicker">${t('Web studio in Pula, Croatia', 'Web studio iz Pule u Istri')}</p>
       <h1 class="hero__title" id="hero-title">
         ${bigBracket('l')}
-        <span class="hero__title-text"><span class="line">${t('Websites', 'Web stranice')}</span> <span class="line">${t('built to lead.', 'koje vode.')}</span></span>
+        <span class="hero__title-text"><span class="line">${t('More direct bookings,', 'Više izravnih rezervacija,')}</span> <span class="line">${t('less commission to platforms.', 'manje provizije platformama.')}</span></span>
         ${bigBracket('r')}
       </h1>
-      <p class="hero__lead">${t('Fast websites in the languages your guests and customers speak, for vacation rentals, producers and local businesses. Designed and built in Pula, at a fixed price.', `Brze web stranice na jezicima vaših gostiju i kupaca, za kuće za odmor, proizvođače i lokalne tvrtke u Istri. Dizajnirane i izrađene u Puli, po fiksnoj cijeni od ${ctx.euro(config.prices.start)}.`)}</p>
+      <p class="hero__lead">${t(`Fast websites for holiday homes, villas, producers and small businesses in Croatia and abroad. From $${ctx.number(config.usd.start)}, first version in 7 days.`, `Brze web stranice za apartmane, vile, OPG-ove i male tvrtke u Hrvatskoj i inozemstvu. Od ${ctx.euro(config.prices.start)}, prva verzija za 7 dana.`)}</p>
       <div class="hero__actions">
         ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pokrenite projekt', variant: 'cyan', size: 'lg' })}
         ${btn({ href: ctx.url('work'), label: t('See the work', 'Pogledajte radove'), variant: 'ghost', size: 'lg' })}
@@ -230,11 +230,10 @@ ${ctx.lang === 'en' ? `<section class="section why" aria-labelledby="why-title">
 </section>` : ''}
 
 <section class="section founder" aria-labelledby="founder-title">
-  <div class="wrap founder__grid">
-    ${founderFigure(ctx)}
+  <div class="wrap founder__grid founder__grid--solo">
     <div class="founder__copy">
-      <h2 class="h2" id="founder-title">${config.phone ? t('Directly with the developer, from the first call to launch.', 'Izravno s developerom, od prvog poziva do objave.') : t('Directly with the developer, from the first message to launch.', 'Izravno s developerom, od prve poruke do objave.')}</h2>
-      <p class="founder__lead">${t(`I’m ${config.founder}, a front-end developer from Pula with a degree in Business Informatics. Matelion is my studio: you talk to the person who designs and builds your site, from the first call to the day it goes live.`, `Ja sam ${config.founder}, front-end developer iz Pule s diplomom iz poslovne informatike. Matelion je moj studio: razgovarate s osobom koja dizajnira i izrađuje vašu stranicu, od prvog razgovora do dana objave.`)}</p>
+      <h2 class="h2" id="founder-title">${t('One person, from the first message to launch.', 'Jedna osoba, od prve poruke do objave.')}</h2>
+      <p class="founder__lead">${t(`Matelion is a one-developer studio in Pula. I design and build every site myself, so nothing gets lost in a hand-off, and we agree everything in writing: by email, WhatsApp or Viber, whichever suits you.`, `Matelion je studio jednog developera iz Pule. Svaku stranicu dizajniram i izrađujem sam, pa se ništa ne izgubi u prijenosu, a sve dogovaramo pisano: e-poštom, WhatsAppom ili Viberom, kako vama odgovara.`)}</p>
       ${more(ctx.url('studio'), t('More about the studio', 'Više o studiju'))}
     </div>
   </div>

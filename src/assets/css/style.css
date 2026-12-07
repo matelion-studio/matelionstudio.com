@@ -838,7 +838,7 @@ a.lang-switch__item:hover { color: var(--white); background: rgba(255, 255, 255,
 /* 2026-12 · Hero shows real work; process without the lion story ------------- */
 @media (min-width: 960px) {
   .hero__inner--work { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
-  .hero__inner--work .hero__title { font-size: min(var(--fs-display), 6vw); }
+  .hero__inner--work .hero__title { font-size: min(var(--fs-display), 4.3vw); }
 }
 .hero__art--work { display: grid; gap: 14px; justify-items: stretch; color: var(--on-ink-muted); text-decoration: none; }
 .hero__art--work .device { width: 100%; }

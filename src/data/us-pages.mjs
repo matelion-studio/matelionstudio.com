@@ -18,7 +18,7 @@ export const US_PAGES = [
       ['An availability calendar', 'Guests pick their dates and see the nightly rate, the season and the total. Booked nights and minimum stays are respected.'],
       ['Inquiries without platform fees', 'Inquiries arrive in your inbox with the dates and the guest’s details. No platform fee on guests who book with you directly.'],
       ['Photos that load fast', 'Galleries that work with a finger, a mouse or a keyboard, with every photo sized for the screen.'],
-      ['Rates and dates kept up to date', 'I update your rates, seasons and booked dates as part of the Growth plan: you send a message, you never touch code.'],
+      ['Booked dates from Airbnb and Booking.com', 'Dates booked on Airbnb and Booking.com appear in your calendar on their own, through the platforms’ calendar links, refreshed every few hours. Rates and seasons I update for you in the Growth plan.'],
       ['Found on Google', 'Page titles, descriptions and structured data, plus help setting up your Google Business Profile.'],
       ['Built for every guest', 'Built and tested against WCAG 2.2 AA: contrast, keyboard use and screen readers.'],
     ],
