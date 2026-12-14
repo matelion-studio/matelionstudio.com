@@ -139,7 +139,7 @@ export const FAQ = [
   {
     q: { en: 'Why not WordPress?', hr: 'Zašto ne WordPress?' },
     a: {
-      en: 'For most small businesses a custom-built site loads faster, needs no plugin updates and has no required monthly costs. If you publish news every day, I will tell you whether a content system suits you better.',
+      en: 'For most small businesses a custom-built site loads faster and needs no plugin updates. With pay once, there are no required monthly costs. The $0 upfront option is paid monthly for at least 12 months. If you publish news every day, I will tell you whether a content system suits you better.',
       hr: 'Za većinu malih tvrtki stranica izrađena po mjeri brže se učitava, ne traži ažuriranje dodataka i nema obveznih mjesečnih troškova. Ako objavljujete vijesti svaki dan, reći ću vam odgovara li vam više sustav za upravljanje sadržajem.',
     },
   },
@@ -153,7 +153,7 @@ export const FAQ = [
   {
     q: { en: 'How does payment work?', hr: 'Kako se plaća?' },
     a: {
-      en: 'Half before we start and half before launch. The price is agreed in writing before any work begins, and it does not change unless you add something new.',
+      en: 'With pay once, you pay half before we start and half before launch. With $0 upfront, you pay a fixed monthly amount instead. The price is agreed in writing before any work begins, and it does not change unless you add something new.',
       hr: 'Pola prije početka, pola prije objave. Cijena se dogovara u pisanom obliku prije početka rada i ne mijenja se, osim ako ne dodate nešto novo.',
     },
   },
@@ -165,3 +165,80 @@ export const FAQ = [
     },
   },
 ];
+
+// English site only. The same three packages, paid monthly. Do not render this
+// on the Croatian site: those pages must stay unchanged.
+export const UPFRONT = {
+  title: 'Prefer $0 upfront?',
+  intro: 'The same three packages, paid monthly instead of upfront. Hosting and website care are included, with a 12-month minimum contract.',
+  cards: [
+    {
+      key: 'start',
+      name: 'Start',
+      kind: 'One-page website',
+      for: 'For a trade, a single offer or one apartment',
+      includes: [
+        'Everything in the Start package',
+        'Hosting included',
+        'Website care: Basic plan included',
+      ],
+      button: 'Ask about Start, $0 upfront',
+    },
+    {
+      key: 'business',
+      featured: true,
+      name: 'Business',
+      kind: 'Website up to 5 pages',
+      for: 'For hosts with several units, producers and local businesses',
+      includes: [
+        'Everything in the Business package',
+        'Hosting included',
+        'Website care: Growth plan included',
+      ],
+      button: 'Ask about Business, $0 upfront',
+    },
+    {
+      key: 'premium',
+      name: 'Premium',
+      kind: 'Website up to 8 pages',
+      for: 'For villas and holiday homes with guests from several countries',
+      includes: [
+        'Everything in the Premium package',
+        'Hosting included',
+        'Website care: Growth plan included',
+      ],
+      button: 'Ask about Premium, $0 upfront',
+    },
+  ],
+  comparisonTitle: 'Pay once or $0 upfront',
+  comparison: [
+    'With pay once, you pay a fixed price and the site is yours from launch. Care is optional.',
+    'With $0 upfront, you pay nothing upfront, then a monthly amount for at least 12 months, with hosting and care included. After 12 paid months, the site is yours.',
+  ],
+  howTitle: 'How it works',
+  how: [
+    '12-month minimum. The monthly price is fixed in writing before we start.',
+    'If you leave before month 12, you pay only the unpaid part of the build cost for the remaining months, not the care fees.',
+    'The domain is yours from day one.',
+    'After 12 paid months, the website is yours, with no buyout fee. You can then keep the care plan at the regular price or cancel it.',
+    'Prices are final. The business is not VAT-registered, so no VAT is added.',
+  ],
+  faq: [
+    {
+      q: 'What does $0 upfront mean?',
+      a: 'You pay nothing upfront, just a fixed monthly amount: $149 for Start, $299 for Business or $429 for Premium. Hosting and care are included, and the minimum term is 12 months.',
+    },
+    {
+      q: 'What happens if I cancel before 12 months?',
+      a: 'You pay only the unpaid part of the build cost for the remaining months, not the care fees. The exact terms are in your contract before we start.',
+    },
+    {
+      q: 'Who owns the domain and the website?',
+      a: 'The domain is yours from day one. After 12 paid months, the website, code and design are yours, with no buyout fee. You can then keep the care plan at the regular price or cancel it.',
+    },
+    {
+      q: 'Can I still pay once?',
+      a: 'Yes. Pay once (Start from $990, Business from $1,990, Premium from $3,490) and the site is yours from launch, with optional monthly care. Both options are available for every package.',
+    },
+  ],
+};
