@@ -2,7 +2,7 @@
 import { lion } from '../lib/lion.mjs';
 import { icon, glyph, bracket } from '../lib/icons.mjs';
 import { btn, more, availability, deviceShot } from '../lib/components.mjs';
-import { ctaBand, projectCard, packagesGrid, pricingFoot, carePlans, callBtn } from '../lib/sections.mjs';
+import { ctaBand, projectCard, packagesGrid, pricingFoot, carePlans, callBtn, upfrontHome } from '../lib/sections.mjs';
 import { GUARANTEE } from '../data/offer.mjs';
 import { projectByKey } from '../data/projects.mjs';
 import { AUDIENCES } from '../data/audiences.mjs';
@@ -216,7 +216,7 @@ export default function home(ctx) {
 <section class="section care-home" aria-labelledby="care-title">
   <div class="wrap">${carePlans(ctx)}</div>
 </section>
-${ctx.lang === 'en' ? `<section class="section why" aria-labelledby="why-title">
+${ctx.lang === 'en' ? `${upfrontHome(ctx)}<section class="section why" aria-labelledby="why-title">
   <div class="wrap why__grid">
     <div class="care-en">
       <h2 class="h3" id="why-title">Accessibility</h2>

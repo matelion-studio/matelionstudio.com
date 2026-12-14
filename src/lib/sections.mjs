@@ -2,7 +2,7 @@
 import { icon, bracket } from './icons.mjs';
 import { lion } from './lion.mjs';
 import { btn, more, deviceShot, conceptTag, emailCopy, esc } from './components.mjs';
-import { PACKAGES, CARE, ADDONS, FAQ } from '../data/offer.mjs';
+import { PACKAGES, CARE, ADDONS, FAQ, UPFRONT } from '../data/offer.mjs';
 
 // Closing call to action (Ink band that flows into the footer).
 export function ctaBand(ctx, { title, text } = {}) {
@@ -83,7 +83,7 @@ export function carePlans(ctx, { headingLevel = 2, id = 'care-title' } = {}) {
   return `<div class="care">
   <div class="section-head section-head--split">
     <${h} class="h2" id="${id}">${t('Website care', 'Briga o stranici')}</${h}>
-    <div class="section-head__aside"><p class="section-lead">${t('The site is yours and works without a monthly plan. Take one if you want someone to look after it for you.', 'Stranica je vaša i radi i bez mjesečnog paketa. Paket uzimate ako želite da o njoj netko brine umjesto vas.')}</p></div>
+    <div class="section-head__aside"><p class="section-lead">${t('With pay once, the site is yours from launch and works without a monthly plan. With $0 upfront, it becomes yours after 12 paid months. Take one if you want someone to look after it for you.', 'Stranica je vaša i radi i bez mjesečnog paketa. Paket uzimate ako želite da o njoj netko brine umjesto vas.')}</p></div>
   </div>
   <div class="packages packages--care">${CARE.map((c) => `
     <article class="package package--care${c.featured ? ' package--featured' : ''}">
@@ -107,6 +107,61 @@ export function addonsTable(ctx) {
     <tbody>${ADDONS.map((a) => `<tr><td>${ctx.pick(a.name)}</td><td class="num">${addonPrice(ctx, a.key)}</td></tr>`).join('')}</tbody>
   </table>
 </div>`;
+}
+
+// English-only "$0 upfront" cards. Same markup as the pay-once packages.
+function upfrontCards(ctx) {
+  return `<div class="packages">${UPFRONT.cards.map((p) => `
+  <article class="package${p.featured ? ' package--featured' : ''}">
+    <div class="package__head">
+      <h3 class="package__name">${p.name}</h3>
+      ${p.featured ? `<span class="tag tag--cyan">${ctx.t('Recommended', 'Preporuka')}</span>` : ''}
+    </div>
+    <p class="package__kind">${p.kind}</p>
+    <p class="package__price">$${ctx.number(ctx.config.usdMonthly[p.key])} <span class="package__from">${ctx.t('a month', 'mjesečno')}</span></p>
+    <p class="package__for">${p.for}</p>
+    <ul class="ticks">${p.includes.map((i) => `<li>${icon('check', { size: 18 })}<span>${i}</span></li>`).join('')}</ul>
+    <div class="package__time">${btn({ href: ctx.url('contact', ctx.lang, 'package-' + p.key), label: p.button, variant: p.featured ? 'cyan' : 'outline' })}</div>
+  </article>`).join('')}
+</div>`;
+}
+
+// Compact block for the home page: heading, intro and the three cards.
+export function upfrontHome(ctx) {
+  if (ctx.lang !== 'en') return '';
+  return `<section class="section section--mist" aria-labelledby="upfront-title" id="upfront">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="upfront-title">${UPFRONT.title}</h2>
+      <p class="section-lead">${UPFRONT.intro}</p>
+    </div>
+    ${upfrontCards(ctx)}
+  </div>
+</section>\n`;
+}
+
+// Full block for /services, inserted directly under the packages.
+// For Croatian pages this returns only the newline that already separated the two sections.
+export function upfrontServices(ctx) {
+  if (ctx.lang !== 'en') return '\n\n';
+  return `\n\n<section class="section" aria-labelledby="upfront-title" id="upfront">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 class="h2" id="upfront-title">${UPFRONT.title}</h2>
+      <div class="section-head__aside"><p class="section-lead">${UPFRONT.intro}</p></div>
+    </div>
+    ${upfrontCards(ctx)}
+    <div class="section-head for-links">
+      <h3 class="h3">${UPFRONT.comparisonTitle}</h3>
+      ${UPFRONT.comparison.map((p) => `<p class="section-lead">${p}</p>`).join('\n      ')}
+    </div>
+    <div class="section-head">
+      <h3 class="h3">${UPFRONT.howTitle}</h3>
+      <ul class="ticks">${UPFRONT.how.map((item) => `<li>${icon('check', { size: 18 })}<span>${item}</span></li>`).join('')}</ul>
+    </div>
+    ${faqList(ctx, UPFRONT.faq)}
+  </div>
+</section>\n`;
 }
 
 export function vatNote(ctx) {

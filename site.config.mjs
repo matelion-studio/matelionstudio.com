@@ -54,6 +54,9 @@ export default {
   // site the same packages in US dollars. Both are "from" prices.
   prices: { start: 590, business: 1190, premium: 1990, customFrom: 2900 },
   usd: { start: 990, business: 1990, premium: 3490, customFrom: 5000 },
+  // English site only. Monthly price for the $0 upfront option (12-month minimum,
+  // hosting and website care included). Not shown on the Croatian site.
+  usdMonthly: { start: 149, business: 299, premium: 429 },
   // Monthly care plans: euro (one price for the whole EU) and US dollars.
   care: { basic: 29, growth: 59, partner: 119 },
   careUsd: { basic: 59, growth: 129, partner: 249 },

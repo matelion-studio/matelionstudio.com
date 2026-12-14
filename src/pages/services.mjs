@@ -1,7 +1,7 @@
 // Services and prices.
 import { icon } from '../lib/icons.mjs';
-import { pageHero, packagesGrid, pricingFoot, carePlans, addonsTable, faqList, faqText, ctaBand, priceNumber, currency } from '../lib/sections.mjs';
-import { PACKAGES, INCLUDED, EXAMPLES, FAQ } from '../data/offer.mjs';
+import { pageHero, packagesGrid, pricingFoot, carePlans, addonsTable, faqList, faqText, ctaBand, priceNumber, currency, upfrontServices } from '../lib/sections.mjs';
+import { PACKAGES, INCLUDED, EXAMPLES, FAQ, UPFRONT } from '../data/offer.mjs';
 const examplePrice = (ctx, e) => {
   const c = ctx.config;
   const n = ctx.lang === 'en' ? c.usd[e.pkg] + e.addons.reduce((s, a) => s + c.addonsUsd[a], 0) : c.prices[e.pkg] + e.addons.reduce((s, a) => s + c.addons[a], 0);
@@ -49,9 +49,7 @@ ${pageHero(ctx, {
     ${packagesGrid(ctx)}
     <div class="pricing__foot">${pricingFoot(ctx)}</div>
   </div>
-</section>
-
-<section class="section" aria-labelledby="care-title" id="care">
+</section>${upfrontServices(ctx)}<section class="section" aria-labelledby="care-title" id="care">
   <div class="wrap">${carePlans(ctx)}</div>
 </section>
 
@@ -117,6 +115,25 @@ ${ctaBand(ctx)}`;
           seller: { '@id': config.siteUrl + '#studio' },
         })),
       }]),
+      ...(ctx.lang === 'en' ? [{
+        '@context': 'https://schema.org',
+        '@type': 'OfferCatalog',
+        name: '$0 upfront',
+        itemListElement: UPFRONT.cards.map((p) => ({
+          '@type': 'Offer',
+          name: `${p.name}, $0 upfront`,
+          description: p.for,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: config.usdMonthly[p.key],
+            priceCurrency: 'USD',
+            unitText: 'month',
+            referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+            billingDuration: { '@type': 'QuantitativeValue', minValue: 12, unitCode: 'MON' },
+          },
+          seller: { '@id': config.siteUrl + '#studio' },
+        })),
+      }] : []),
     ],
   };
 }
