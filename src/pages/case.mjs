@@ -1,7 +1,7 @@
 // Case study template, one page per project.
 import { icon, bracket } from '../lib/icons.mjs';
 import { btn, deviceShot, shotImg, conceptTag, esc } from '../lib/components.mjs';
-import { ctaBand } from '../lib/sections.mjs';
+import { ctaBand, ctaBandOther } from '../lib/sections.mjs';
 import { PROJECTS, projectByKey } from '../data/projects.mjs';
 
 export default function caseStudy(key) {
@@ -93,7 +93,7 @@ ${p.quote ? `<section class="section quote-band" aria-label="${t('What the clien
   </a>
 </nav>
 
-${ctaBand(ctx, { title: t('Want something like this for your business?', 'Želite nešto slično za svoj posao?') })}`;
+${p.concept ? ctaBandOther(ctx, { title: t('Want something like this for your business?', 'Želite nešto slično za svoj posao?') }) : ctaBand(ctx, { title: t('Want a site like this for your house?', 'Želite ovakvu stranicu za svoju kuću?') })}`;
 
     return {
       title: `${p.name} | ${t('Work', 'Radovi')} | Matelion Studio`,

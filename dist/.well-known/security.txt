@@ -1,4 +1,4 @@
 Contact: mailto:hello@matelionstudio.com
-Expires: 2027-12-07T19:43:03Z
+Expires: 2027-12-20T22:57:04Z
 Preferred-Languages: en, hr
 Canonical: https://matelionstudio.com/.well-known/security.txt

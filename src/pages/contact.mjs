@@ -1,31 +1,32 @@
 // Contact page with the project form.
 import { icon } from '../lib/icons.mjs';
 import { emailCopy, availability, esc, btn } from '../lib/components.mjs';
-import { pageHero, faqList, pkgPrice } from '../lib/sections.mjs';
-import { PACKAGES, FAQ } from '../data/offer.mjs';
+import { pageHero, faqList, pkgPrice, villaPrice, pilotActive } from '../lib/sections.mjs';
+import { PACKAGES, FAQ, VILLA_DIRECT } from '../data/offer.mjs';
 
 export default function contact(ctx) {
   const { t, config } = ctx;
   const needs = [
-    ['Website', t('Website', 'Web stranica')],
-    ['Multilingual site', t('Several languages', 'Više jezika')],
-    ['Booking calendar', t('Booking calendar', 'Kalendar rezervacija')],
-    ['Order form or shop', t('Order form or shop', 'Narudžbe ili webshop')],
-    ['SEO and Google', t('Search and Google', 'Tražilice i Google')],
-    ['Copywriting or translation', t('Texts or translation', 'Tekstovi ili prijevod')],
-    ['Web app', t('Web app', 'Web aplikacija')],
+    ['Website for a holiday home', t('Site for a holiday home', 'Stranica za kuću za odmor')],
+    ['An example of my house', t('An example of my house', 'Primjer moje kuće')],
+    ['Calendar linked to Booking or Airbnb', t('Calendar linked to Booking or Airbnb', 'Kalendar povezan s Bookingom ili Airbnbom')],
+    ['QR guest guide', t('QR guest guide', 'QR vodič za goste')],
+    ['Google profile', t('Google profile', 'Google profil')],
+    ['Care for an existing site', t('Care for my existing site', 'Briga o postojećoj stranici')],
+    ['Other kind of business', t('Other kind of business', 'Druga djelatnost')],
     ['Not sure yet', t('Not sure yet', 'Još ne znam')],
   ];
   const timeline = [
     ['As soon as possible', t('As soon as possible', 'Što prije')],
     ['In 1 to 2 months', t('In 1 to 2 months', 'Za 1 do 2 mjeseca')],
     ['Before next season', t('Before next season', 'Prije iduće sezone')],
+    ['Before 31 May', t('Live before 31 May', 'Uživo prije 31. svibnja')],
     ['Just exploring', t('Just exploring', 'Samo se raspitujem')],
   ];
   const next = [
-    [t('I reply within one working day', 'Odgovaram u roku od jednog radnog dana'), t('In writing, with a few questions about your business, your customers and what the site has to do.', 'Pisano, s nekoliko pitanja o vašem poslu, kupcima i tome što stranica mora raditi.')],
-    [t('A short call only if you want one', 'Kratki poziv samo ako ga želite'), t('Most projects are agreed entirely in writing. If you prefer to talk, we find a time.', 'Većina projekata dogovori se pisano. Ako vam je draže razgovarati, nađemo termin.')],
-    [t('You get three options with a fixed price', 'Dobivate tri opcije s fiksnom cijenom'), t('In writing, within two working days. No obligation.', 'U pisanom obliku, u roku od dva radna dana. Bez obveze.')],
+    [t('I reply within one working day', 'Odgovaram u roku od jednog radnog dana'), t('With a few questions about your house and last season: who your guests are and how they find you.', 'S nekoliko pitanja o kući i prošloj sezoni: tko su vam gosti i kako vas pronalaze.')],
+    [t('An example of your own house', 'Primjer vaše kuće'), t('If a site makes sense for you, I make an example from your public listing. Free and private, deleted if you are not interested.', 'Ako stranica ima smisla za vas, napravim primjer prema vašem javnom oglasu. Besplatno i privatno, brišem ga ako vas ne zanima.')],
+    [t('A visit and one offer', 'Posjet i jedna ponuda'), t('At your house, with a fixed price, a date and the terms in writing. You decide in your own time.', 'U vašoj kući, s fiksnom cijenom, datumom i uvjetima u pisanom obliku. Odlučujete kad vama odgovara.')],
   ];
   const phone = config.phone ? `<li>${icon('phone', { size: 20 })}<a href="tel:${config.phone.replace(/\s+/g, '')}">${esc(config.phone)}</a></li>` : '';
   const wa = config.whatsapp ? `<li>${icon('chat', { size: 20 })}<a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>` : '';
@@ -39,8 +40,8 @@ export default function contact(ctx) {
 
   const body = `
 ${pageHero(ctx, {
-    title: t('Start a project', 'Pokrenite projekt'),
-    lead: t('Tell me about your business and what the website should do. A few lines are enough to start: use the form below, or send a message on WhatsApp or Viber.', 'Recite mi nešto o svom poslu i o tome što stranica treba raditi. Za početak je dovoljno nekoliko rečenica: ispunite obrazac ispod ili pošaljite poruku na WhatsApp ili Viber.'),
+    title: t('Ask about your house', 'Pitajte za svoju kuću'),
+    lead: t('The name of your house or a link to its listing is enough to start. Use the form below, call, or send a message on WhatsApp or Viber.', 'Za početak je dovoljno ime kuće ili poveznica na oglas. Ispunite obrazac ispod, nazovite ili pošaljite poruku na WhatsApp ili Viber.'),
     extra: availability(ctx, { className: 'availability--hero' }) + (quick ? `<div class="quick-contact">${quick}</div>` : ''),
     lionMark: false,
     className: 'page-hero--compact',
@@ -58,8 +59,8 @@ ${pageHero(ctx, {
       data-msg-mailto="${t(`Your email app should now open with the message ready to send. If it does not, write to ${esc(config.email)}.`, `Sada bi se trebala otvoriti vaša aplikacija za e-poštu s pripremljenom porukom. Ako se ne otvori, pišite na ${esc(config.email)}.`)}"
       data-msg-error="${t('The message could not be sent. Please try again in a minute, or write to the email address on this page.', 'Poruka nije poslana. Pokušajte ponovno za minutu ili pišite na adresu e-pošte s ove stranice.')}"
       data-msg-wait="${t('Please wait a few seconds before sending again.', 'Pričekajte nekoliko sekundi prije ponovnog slanja.')}">
-      <span class="anchor" id="package-start"></span><span class="anchor" id="package-business"></span><span class="anchor" id="package-premium"></span>
-      <h2 class="form__title">${t('Project details', 'Podaci o projektu')}</h2>
+      <span class="anchor" id="package-villa"></span><span class="anchor" id="package-start"></span><span class="anchor" id="package-business"></span>
+      <h2 class="form__title">${t('About your house', 'O vašoj kući')}</h2>
       <div class="form__row">
         <div class="field">
           <label for="f-name">${t('Your name', 'Ime i prezime')}</label>
@@ -77,7 +78,7 @@ ${pageHero(ctx, {
         <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
       </div>
       <div class="field">
-        <label for="f-business">${t('Business or current website', 'Tvrtka ili postojeća stranica')} <span class="field__optional">${t('optional', 'nije obavezno')}</span></label>
+        <label for="f-business">${t('House name, listing or current website', 'Ime kuće, oglas ili postojeća stranica')} <span class="field__optional">${t('optional', 'nije obavezno')}</span></label>
         <input id="f-business" name="business" type="text" autocomplete="organization" maxlength="200">
       </div>
       <fieldset class="field">
@@ -88,11 +89,11 @@ ${pageHero(ctx, {
       </fieldset>
       <div class="form__row">
         <div class="field">
-          <label for="f-package">${t('Package', 'Paket')}</label>
+          <label for="f-package">${t('Offer', 'Ponuda')}</label>
           <select id="f-package" name="package">
             <option value="">${t('Not sure yet', 'Još ne znam')}</option>
-            ${PACKAGES.map((p) => `<option value="${p.key}">${ctx.pick(p.name)}, ${ctx.t('from', 'od')} ${pkgPrice(ctx, p.key)}</option>`).join('')}
-            <option value="custom">${t('Web app or something bigger', 'Web aplikacija ili nešto veće')}</option>
+            <option value="villa">${VILLA_DIRECT.name}, ${villaPrice(ctx)}${pilotActive(config) ? t(' (pilot)', ' (pilot)') : ''}</option>
+            ${PACKAGES.map((p) => `<option value="${p.key}">${ctx.t('Other business', 'Druga djelatnost')}: ${ctx.pick(p.name)}, ${ctx.t('from', 'od')} ${pkgPrice(ctx, p.key)}</option>`).join('')}
           </select>
         </div>
         <div class="field">
@@ -103,9 +104,9 @@ ${pageHero(ctx, {
         </div>
       </div>
       <div class="field">
-        <label for="f-message">${t('About the project', 'O projektu')}</label>
-        <textarea id="f-message" name="message" rows="6" required maxlength="4000" aria-describedby="f-message-hint" placeholder="${t('For example: four apartments in Medulin, guests mostly from Germany, we want bookings without Booking.com.', 'Na primjer: četiri apartmana u Medulinu, gosti uglavnom iz Njemačke, želimo rezervacije bez Bookinga.')}"></textarea>
-        <p class="field__hint" id="f-message-hint">${t('What you do, who your customers are and what the site should achieve.', 'Čime se bavite, tko su vam kupci i što stranica treba postići.')}</p>
+        <label for="f-message">${t('About the house', 'O kući')}</label>
+        <textarea id="f-message" name="message" rows="6" required maxlength="4000" aria-describedby="f-message-hint" placeholder="${t('For example: a house with three apartments in Medulin, on Booking and Airbnb, many German guests who come back.', 'Na primjer: kuća s tri apartmana u Medulinu, na Bookingu i Airbnbu, puno gostiju iz Njemačke koji se vraćaju.')}"></textarea>
+        <p class="field__hint" id="f-message-hint">${t('Where the house is, how many units, where guests book now and what you would like the site to do.', 'Gdje je kuća, koliko jedinica, gdje gosti sada rezerviraju i što biste htjeli da stranica radi.')}</p>
         <p class="field__error" id="f-message-error" hidden></p>
       </div>
       <fieldset class="field field--inline">
@@ -146,13 +147,13 @@ ${pageHero(ctx, {
 <section class="section section--mist" aria-labelledby="cfaq-title">
   <div class="wrap faq-layout">
     <div class="faq-layout__head"><h2 class="h2" id="cfaq-title">${t('Before you write', 'Prije nego što pišete')}</h2></div>
-    ${faqList(ctx, [FAQ[0], FAQ[1], FAQ[2], FAQ[7]])}
+    ${faqList(ctx, [FAQ[0], FAQ[1], FAQ[2], FAQ[3]])}
   </div>
 </section>`;
 
   return {
-    title: t('Contact and website enquiry | Matelion Studio', 'Kontakt i upit za web stranicu | Matelion Studio'),
-    description: t('Tell Matelion Studio about your website project. Reply within one working day, in writing, with the next steps.', 'Pošaljite upit Matelion Studiju. Pisani odgovor u roku od jednog radnog dana, s idućim koracima.'),
+    title: t('Ask about a website for your holiday home | Matelion Studio', 'Upit za stranicu vaše kuće za odmor | Matelion Studio'),
+    description: t('Send the name of your holiday home or a link to its listing. Reply within one working day, and an example of your own site if it makes sense.', 'Pošaljite ime kuće za odmor ili poveznicu na oglas. Odgovor u roku od jednog radnog dana i primjer vaše stranice ako ima smisla.'),
     body,
     bodyClass: 'page-contact',
   };

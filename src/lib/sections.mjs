@@ -2,20 +2,28 @@
 import { icon, bracket } from './icons.mjs';
 import { lion } from './lion.mjs';
 import { btn, more, deviceShot, conceptTag, emailCopy, esc } from './components.mjs';
-import { PACKAGES, CARE, ADDONS, FAQ, UPFRONT } from '../data/offer.mjs';
+import { PACKAGES, FAQ, VILLA_DIRECT, CARE_YEAR } from '../data/offer.mjs';
 
 // Closing call to action (Ink band that flows into the footer).
 export function ctaBand(ctx, { title, text } = {}) {
   return `<section class="cta-band" aria-labelledby="cta-title">
   <div class="cta-band__inner wrap">
-    <h2 class="cta-band__title" id="cta-title">${title || ctx.t('Have a project in mind?', 'Imate projekt na umu?')}</h2>
-    <p class="cta-band__text">${text || ctx.t('Send a few lines about your business. You get a written reply within one working day, with a few questions and the next steps.', 'Pošaljite nekoliko rečenica o svom poslu. Pisani odgovor stiže u roku od jednog radnog dana, s nekoliko pitanja i idućim koracima.')}</p>
+    <h2 class="cta-band__title" id="cta-title">${title || ctx.t('Do you run a holiday home around Pula?', 'Vodite kuću za odmor oko Pule?')}</h2>
+    <p class="cta-band__text">${text || ctx.t('Send the name of your house or a link to its listing. I reply within one working day, and if it makes sense, I make an example of your own site, free and private.', 'Pošaljite ime kuće ili poveznicu na oglas. Odgovaram u roku od jednog radnog dana, a ako ima smisla, napravim primjer vaše stranice, besplatno i privatno.')}</p>
     <div class="cta-band__actions">
-      ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pokrenite projekt', variant: 'cyan', size: 'lg' })}
+      ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pošaljite upit', variant: 'cyan', size: 'lg' })}
       ${ctx.config.email ? `<div class="cta-band__mail"><span class="cta-band__or">${ctx.t('or write to', 'ili pišite na')}</span>${emailCopy(ctx, { className: 'email-copy--ink' })}</div>` : ''}
     </div>
   </div>
 </section>`;
+}
+
+// Closing call to action for other kinds of business (producers, local businesses, concepts).
+export function ctaBandOther(ctx, { title } = {}) {
+  return ctaBand(ctx, {
+    title: title || ctx.t('Have a project in mind?', 'Imate projekt na umu?'),
+    text: ctx.t('Send a few lines about your business. You get a written reply within one working day, with a few questions and the next steps.', 'Pošaljite nekoliko rečenica o svom poslu. Pisani odgovor stiže u roku od jednog radnog dana, s nekoliko pitanja i idućim koracima.'),
+  });
 }
 
 // Project card used on the home and work pages.
@@ -41,127 +49,90 @@ export function callBtn(ctx, { variant = 'cyan', size = 'lg', hash = '' } = {}) 
   return btn({ href: callHref(ctx, hash), label: ctx.t('Send an enquiry', 'Pošaljite upit'), variant, size, external: ext });
 }
 
-// Prices in the page's currency: euro on the Croatian site, US dollars on the English one.
-const usd = (ctx, n) => '$' + ctx.number(n);
-export const pkgPrice = (ctx, key) => (ctx.lang === 'en' ? usd(ctx, ctx.config.usd[key]) : ctx.euro(ctx.config.prices[key]));
-export const carePrice = (ctx, key) => (ctx.lang === 'en' ? usd(ctx, ctx.config.careUsd[key]) : ctx.euro(ctx.config.care[key]));
-export const addonPrice = (ctx, key) => (ctx.lang === 'en' ? usd(ctx, ctx.config.addonsUsd[key]) : ctx.euro(ctx.config.addons[key]));
-export const priceNumber = (ctx, key) => (ctx.lang === 'en' ? ctx.config.usd[key] : ctx.config.prices[key]);
-export const currency = (ctx) => (ctx.lang === 'en' ? 'USD' : 'EUR');
+// Prices: euro in both languages.
+export const pkgPrice = (ctx, key) => ctx.euro(ctx.config.prices[key]);
+export const currency = () => 'EUR';
 
-// The three packages with "from" prices, in the page's currency.
+// The pilot price shows while places are left and the deadline has not passed.
+// The date is checked at build time, so rebuild after 30 April 2027.
+export function pilotActive(config, today = new Date()) {
+  const v = config.villaDirect;
+  if (!v || !Number.isInteger(v.pilotSpotsLeft) || v.pilotSpotsLeft < 1) return false;
+  return today.toISOString().slice(0, 10) <= v.pilotUntil;
+}
+export function pilotDate(ctx) {
+  const [y, m, d] = ctx.config.villaDirect.pilotUntil.split('-').map(Number);
+  return ctx.lang === 'hr' ? `${d}. ${m}. ${y}.` : new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+// The price a house pays today: the pilot price while it runs, else the list price.
+export const villaPriceNumber = (config) => (pilotActive(config) ? config.villaDirect.pilot : config.villaDirect.list);
+export const villaPrice = (ctx) => ctx.euro(villaPriceNumber(ctx.config));
+
+// One sentence with the pilot rule, or '' when the pilot has ended.
+export function pilotRule(ctx) {
+  if (!pilotActive(ctx.config)) return '';
+  const v = ctx.config.villaDirect;
+  return ctx.t(
+    `Pilot price ${ctx.euro(v.pilot)} for deposits paid by ${pilotDate(ctx)}, for at most ${v.pilotSpots} houses. Places left: ${v.pilotSpotsLeft}.`,
+    `Pilot cijena ${ctx.euro(v.pilot)} za predujmove uplaćene do ${pilotDate(ctx)}, za najviše ${v.pilotSpots} kuća. Slobodnih mjesta: ${v.pilotSpotsLeft}.`,
+  );
+}
+
+// The Villa Direct card (Ink), with the first year of care beside it.
+export function villaOffer(ctx, { headingLevel = 3 } = {}) {
+  const h = `h${headingLevel}`;
+  const t = ctx.t;
+  const v = ctx.config.villaDirect;
+  const pilot = pilotActive(ctx.config);
+  return `<div class="offer">
+  <article class="package package--featured" id="villa-direct">
+    <div class="package__head">
+      <${h} class="package__name">${VILLA_DIRECT.name}</${h}>
+      ${pilot ? `<span class="tag tag--cyan">${t('Pilot', 'Pilot')}</span>` : ''}
+    </div>
+    <p class="package__kind">${ctx.pick(VILLA_DIRECT.kind)}</p>
+    <p class="package__price">${villaPrice(ctx)}${pilot ? ` <span class="package__was"><span class="sr-only">${t('instead of', 'umjesto')} </span>${ctx.euro(v.list)}</span>` : ''}</p>
+    ${pilot ? `<p class="package__rule">${t(`For deposits paid by <strong>${pilotDate(ctx)}</strong>, at most ${v.pilotSpots} houses. Places left: <strong>${v.pilotSpotsLeft}</strong>. The offer and the invoice show ${ctx.euro(v.list)} and the pilot reduction.`, `Za predujmove uplaćene do <strong>${pilotDate(ctx)}</strong>, najviše ${v.pilotSpots} kuća. Slobodnih mjesta: <strong>${v.pilotSpotsLeft}</strong>. Na ponudi i računu piše ${ctx.euro(v.list)} i popust za pilot.`)}</p>` : ''}
+    <p class="package__for">${ctx.pick(VILLA_DIRECT.for)}</p>
+    <ul class="ticks">${VILLA_DIRECT.includes.map((i) => `<li>${icon('check', { size: 18 })}<span>${ctx.pick(i)}</span></li>`).join('')}</ul>
+    <p class="package__time">${icon('clock', { size: 18 })}<span>${t('First version in 10 working days, live within 30', 'Prva verzija za 10 radnih dana, objava unutar 30')}</span></p>
+    ${btn({ href: ctx.url('contact', ctx.lang, 'package-villa'), label: t('Ask for an example of your house', 'Zatražite primjer svoje kuće'), variant: 'cyan' })}
+  </article>
+  ${careYear(ctx)}
+</div>`;
+}
+
+// The first year of care, and what it costs after that.
+export function careYear(ctx) {
+  const t = ctx.t;
+  const v = ctx.config.villaDirect;
+  return `<div class="care-year">
+    <h3 class="care-year__title">${t('The first year of care, included', 'Prva godina brige, uključena')}</h3>
+    <dl class="care-year__list">${CARE_YEAR.map((c) => `<div><dt>${ctx.pick(c.when)}</dt><dd>${ctx.pick(c.what)}</dd></div>`).join('')}</dl>
+    <p class="care-year__renew">${t(`After the first year you choose: full care at ${ctx.euro(v.renewFull)} a year, lean care at ${ctx.euro(v.renewLean)} a year (the site keeps running, one price update a year, faults fixed), or a clean handover of every account.`, `Nakon prve godine birate: punu brigu za ${ctx.euro(v.renewFull)} godišnje, osnovnu brigu za ${ctx.euro(v.renewLean)} godišnje (stranica radi, jedno ažuriranje cijena godišnje, kvarovi se popravljaju) ili urednu predaju svih računa.`)}</p>
+  </div>`;
+}
+
+// Text under the offer: what is not included, the fourth language, payment, VAT.
+export function pricingFoot(ctx) {
+  const v = ctx.config.villaDirect;
+  return `<p>${ctx.pick(VILLA_DIRECT.excluded)} ${ctx.t(`A fourth language is ${ctx.euro(v.extraLanguage)}.`, `Četvrti jezik stoji ${ctx.euro(v.extraLanguage)}.`)}</p>
+<p>${ctx.t('Half before work starts, half before launch.', 'Pola prije početka rada, pola prije objave.')} ${vatNote(ctx)}</p>`;
+}
+
+// Two starting points for other kinds of business (producers, local businesses).
 export function packagesGrid(ctx, { headingLevel = 3 } = {}) {
   const h = `h${headingLevel}`;
-  return `<div class="packages">${PACKAGES.map((p) => `
-  <article class="package${p.featured ? ' package--featured' : ''}">
-    <div class="package__head">
-      <${h} class="package__name">${ctx.pick(p.name)}</${h}>
-      ${p.featured ? `<span class="tag tag--cyan">${ctx.t('Recommended', 'Preporuka')}</span>` : ''}
-    </div>
+  return `<div class="packages packages--two">${PACKAGES.map((p) => `
+  <article class="package">
+    <div class="package__head"><${h} class="package__name">${ctx.pick(p.name)}</${h}></div>
     <p class="package__kind">${ctx.pick(p.kind)}</p>
     <p class="package__price"><span class="package__from">${ctx.t('from', 'od')}</span> ${pkgPrice(ctx, p.key)}</p>
     <p class="package__for">${ctx.pick(p.for)}</p>
     <ul class="ticks">${p.includes.map((i) => `<li>${icon('check', { size: 18 })}<span>${ctx.pick(i)}</span></li>`).join('')}</ul>
-    <p class="package__time">${icon('clock', { size: 18 })}<span>${ctx.pick(p.time)}</span></p>
-    ${btn({ href: ctx.url('contact', ctx.lang, 'package-' + p.key), label: ctx.t('Ask about ' + ctx.pick(p.name), 'Upit za paket ' + ctx.pick(p.name)), variant: p.featured ? 'cyan' : 'outline' })}
+    ${btn({ href: ctx.url('contact', ctx.lang, 'package-' + p.key), label: ctx.t('Ask about ' + ctx.pick(p.name), 'Upit za paket ' + ctx.pick(p.name)), variant: 'outline' })}
   </article>`).join('')}
 </div>`;
-}
-
-// Text under the packages: VAT, custom projects, founding offer (Croatian site).
-export function pricingFoot(ctx) {
-  const { config } = ctx;
-  const spots = ctx.lang === 'hr' && Number.isInteger(config.foundingSpotsLeft) && config.foundingSpotsLeft > 0
-    ? `<p class="pricing__founding">Osnivačka ponuda: prvih pet klijenata dobiva nižu cijenu u zamjenu za recenziju i studiju slučaja. Slobodna mjesta: ${config.foundingSpotsLeft}.</p>` : '';
-  return `<p>${vatNote(ctx)} ${ctx.t(`Bookings with payment, web shops and web apps get a custom quote, usually from ${pkgPrice(ctx, 'customFrom')}.`, `Rezervacije s plaćanjem, webshop i web aplikacije dobivaju posebnu ponudu, najčešće od ${pkgPrice(ctx, 'customFrom')}.`)}</p>${spots}`;
-}
-
-// Monthly care plans with prices in the page's currency.
-export function carePlans(ctx, { headingLevel = 2, id = 'care-title' } = {}) {
-  const h = `h${headingLevel}`;
-  const t = ctx.t;
-  return `<div class="care">
-  <div class="section-head section-head--split">
-    <${h} class="h2" id="${id}">${t('Website care', 'Briga o stranici')}</${h}>
-    <div class="section-head__aside"><p class="section-lead">${t('With pay once, the site is yours from launch and works without a monthly plan. With $0 upfront, it becomes yours after 12 paid months. Take one if you want someone to look after it for you.', 'Stranica je vaša i radi i bez mjesečnog paketa. Paket uzimate ako želite da o njoj netko brine umjesto vas.')}</p></div>
-  </div>
-  <div class="packages packages--care">${CARE.map((c) => `
-    <article class="package package--care${c.featured ? ' package--featured' : ''}">
-      <div class="package__head">
-        <h3 class="package__name">${ctx.pick(c.name)}</h3>
-        ${c.featured ? `<span class="tag tag--cyan">${t('Recommended', 'Preporuka')}</span>` : ''}
-      </div>
-      <p class="package__price">${carePrice(ctx, c.key)} <span class="package__from">${t('a month', 'mjesečno')}</span></p>
-      <p class="package__for">${ctx.pick(c.includes)}</p>
-    </article>`).join('')}
-  </div>
-  <p class="care__foot">${t('With Business and Premium, the first month of Growth is free. Paying yearly costs ten monthly prices. Cancel anytime.', 'Uz pakete Business i Premium prvi je mjesec paketa Rast bez naplate. Godišnje plaćanje stoji deset mjesečnih cijena. Otkazati možete bilo kada.')}</p>
-</div>`;
-}
-
-// Add-ons with prices in the page's currency.
-export function addonsTable(ctx) {
-  return `<div class="table-wrap" role="region" aria-labelledby="addons-title" tabindex="0">
-  <table class="typical__table">
-    <thead><tr><th scope="col">${ctx.t('Add-on', 'Dodatak')}</th><th scope="col" class="num">${ctx.t('Price', 'Cijena')}</th></tr></thead>
-    <tbody>${ADDONS.map((a) => `<tr><td>${ctx.pick(a.name)}</td><td class="num">${addonPrice(ctx, a.key)}</td></tr>`).join('')}</tbody>
-  </table>
-</div>`;
-}
-
-// English-only "$0 upfront" cards. Same markup as the pay-once packages.
-function upfrontCards(ctx) {
-  return `<div class="packages">${UPFRONT.cards.map((p) => `
-  <article class="package${p.featured ? ' package--featured' : ''}">
-    <div class="package__head">
-      <h3 class="package__name">${p.name}</h3>
-      ${p.featured ? `<span class="tag tag--cyan">${ctx.t('Recommended', 'Preporuka')}</span>` : ''}
-    </div>
-    <p class="package__kind">${p.kind}</p>
-    <p class="package__price">$${ctx.number(ctx.config.usdMonthly[p.key])} <span class="package__from">${ctx.t('a month', 'mjesečno')}</span></p>
-    <p class="package__for">${p.for}</p>
-    <ul class="ticks">${p.includes.map((i) => `<li>${icon('check', { size: 18 })}<span>${i}</span></li>`).join('')}</ul>
-    <div class="package__time">${btn({ href: ctx.url('contact', ctx.lang, 'package-' + p.key), label: p.button, variant: p.featured ? 'cyan' : 'outline' })}</div>
-  </article>`).join('')}
-</div>`;
-}
-
-// Compact block for the home page: heading, intro and the three cards.
-export function upfrontHome(ctx) {
-  if (ctx.lang !== 'en') return '';
-  return `<section class="section section--mist" aria-labelledby="upfront-title" id="upfront">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" id="upfront-title">${UPFRONT.title}</h2>
-      <p class="section-lead">${UPFRONT.intro}</p>
-    </div>
-    ${upfrontCards(ctx)}
-  </div>
-</section>\n`;
-}
-
-// Full block for /services, inserted directly under the packages.
-// For Croatian pages this returns only the newline that already separated the two sections.
-export function upfrontServices(ctx) {
-  if (ctx.lang !== 'en') return '\n\n';
-  return `\n\n<section class="section" aria-labelledby="upfront-title" id="upfront">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <h2 class="h2" id="upfront-title">${UPFRONT.title}</h2>
-      <div class="section-head__aside"><p class="section-lead">${UPFRONT.intro}</p></div>
-    </div>
-    ${upfrontCards(ctx)}
-    <div class="section-head for-links">
-      <h3 class="h3">${UPFRONT.comparisonTitle}</h3>
-      ${UPFRONT.comparison.map((p) => `<p class="section-lead">${p}</p>`).join('\n      ')}
-    </div>
-    <div class="section-head">
-      <h3 class="h3">${UPFRONT.howTitle}</h3>
-      <ul class="ticks">${UPFRONT.how.map((item) => `<li>${icon('check', { size: 18 })}<span>${item}</span></li>`).join('')}</ul>
-    </div>
-    ${faqList(ctx, UPFRONT.faq)}
-  </div>
-</section>\n`;
 }
 
 export function vatNote(ctx) {
@@ -169,7 +140,16 @@ export function vatNote(ctx) {
   return ctx.t('Prices are final: the business is not VAT-registered, so no VAT is added.', 'Cijene su konačne: obrt nije u sustavu PDV-a, pa se PDV ne obračunava.');
 }
 
-export const faqText = (ctx, s) => s.replace('{{CARE_BASIC}}', carePrice(ctx, 'basic'));
+export const faqText = (ctx, s) => {
+  const v = ctx.config.villaDirect;
+  const rule = pilotRule(ctx);
+  return s
+    .replace('{{PILOT_RULE}}', rule ? ' ' + rule : '')
+    .replace('{{LIST}}', ctx.euro(v.list))
+    .replace('{{RENEW_FULL}}', ctx.euro(v.renewFull))
+    .replace('{{RENEW_LEAN}}', ctx.euro(v.renewLean))
+    .replace('{{LANG}}', ctx.euro(v.extraLanguage));
+};
 
 // FAQ as native disclosure widgets (work without JavaScript).
 export function faqList(ctx, items = FAQ) {

@@ -329,7 +329,7 @@
 
     var pkgSelect = form.querySelector('#f-package');
     var applyHash = function () {
-      var m = (window.location.hash || '').match(/^#package-(start|business|premium)$/);
+      var m = (window.location.hash || '').match(/^#package-(villa|start|business)$/);
       if (m && pkgSelect) pkgSelect.value = m[1];
     };
     applyHash();

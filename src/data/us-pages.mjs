@@ -4,7 +4,12 @@ import { audienceByKey } from './audiences.mjs';
 
 const WHY_CROATIA = { q: 'Why hire a studio in Croatia?', a: 'You talk directly to the developer, I am online during US mornings, and the price is fixed before work starts.' };
 
-export const US_PAGES = [
+// Parked (playbook V2, December 2026: the US market is parked). Not built while
+// US_PAGES is empty; the old addresses redirect (see _redirects in build.mjs).
+// To bring them back: export const US_PAGES = PARKED_US_PAGES;
+export const US_PAGES = [];
+
+export const PARKED_US_PAGES = [
   {
     key: 'usHosts',
     file: 'us/vacation-rental-websites.html',

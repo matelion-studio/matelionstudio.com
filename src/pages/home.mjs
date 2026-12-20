@@ -2,10 +2,9 @@
 import { lion } from '../lib/lion.mjs';
 import { icon, glyph, bracket } from '../lib/icons.mjs';
 import { btn, more, availability, deviceShot } from '../lib/components.mjs';
-import { ctaBand, projectCard, packagesGrid, pricingFoot, carePlans, callBtn, upfrontHome } from '../lib/sections.mjs';
-import { GUARANTEE } from '../data/offer.mjs';
+import { ctaBand, projectCard, villaOffer, pricingFoot, pilotActive } from '../lib/sections.mjs';
+import { STEPS } from '../data/offer.mjs';
 import { projectByKey } from '../data/projects.mjs';
-import { AUDIENCES } from '../data/audiences.mjs';
 
 // Server-rendered first state of the language demo (the script takes over on click).
 const DEMO = {
@@ -29,38 +28,14 @@ export default function home(ctx) {
   const demo = demoState(ctx.lang);
   const villa = projectByKey.villa;
 
-  const steps = [
-    {
-      n: 1, title: t('Enquiry', 'Upit'),
-      text: t('You send a few lines about your business. I reply in writing with a few questions about your guests or customers and what the site has to do. A short call only if you prefer one.', 'Pošaljete nekoliko rečenica o svom poslu. Odgovaram pisano, s nekoliko pitanja o vašim gostima ili kupcima i o tome što stranica mora raditi. Kratki poziv samo ako vam je draži.'),
-      get: t('Three options with a fixed price, within two working days.', 'Tri opcije s fiksnom cijenom, u roku od dva radna dana.'),
-    },
-    {
-      n: 2, title: t('Design', 'Dizajn'),
-      text: t('I design the key pages with your real texts and photos, for phones and desktops. Nothing is built before you say yes.', 'Dizajniram ključne stranice s vašim pravim tekstovima i fotografijama, za mobitel i računalo. Ništa se ne programira prije vašeg „da”.'),
-      get: ctx.pick(GUARANTEE),
-      getLabel: t('Guarantee', 'Jamstvo'),
-    },
-    {
-      n: 3, title: t('Build', 'Izrada'),
-      text: t('Built in every language you need, then tested on real phones, tablets and desktops.', 'Izrađeno na svim jezicima koji vam trebaju, pa testirano na stvarnim mobitelima, tabletima i računalima.'),
-      get: t('A private preview link to try everything before launch.', 'Privatnu poveznicu za probu svega prije objave.'),
-    },
-    {
-      n: 4, title: t('Launch', 'Objava'),
-      text: t('Domain, hosting and Google set up in your name, and the site goes live.', 'Domena, hosting i Google postavljaju se na vaše ime, a stranica ide uživo.'),
-      get: t('The code, the logins and a short guide for everyday edits.', 'Kod, pristupne podatke i kratke upute za svakodnevne izmjene.'),
-    },
-  ];
-
-
+  const v = config.villaDirect;
   const whyMe = [
-    [t('A fixed price, in writing', 'Fiksna cijena, pisano'), t('You get the price in writing before any work starts. It does not change unless you add something new.', 'Cijenu dobivate pisano prije početka rada. Ne mijenja se, osim ako sami ne dodate nešto novo.')],
-    [t('Everything in writing', 'Sve pisano'), t('A written reply within one working day. Questions, scope and price come in writing, so you can decide in your own time.', 'Pisani odgovor u roku od jednog radnog dana. Pitanja, opseg i cijenu dobivate pisano, pa odlučujete kad vama odgovara.')],
-    [t('First version in 7 days', 'Prva verzija za 7 dana'), t('Counted from the day I receive your texts and photos. Most sites go live within two weeks.', 'Računajući od dana kad dobijem tekstove i fotografije. Većina stranica ide uživo za dva tjedna.')],
-    [t('A calendar that does the maths', 'Kalendar koji sam izračuna cijenu'), t('With Business and Premium, guests pick their dates and see the price of the stay before they write, so you get fewer questions and better enquiries.', 'U paketima Business i Premium gost odabere datume i vidi cijenu boravka prije nego što vam piše, pa dobivate manje pitanja i bolje upite.')],
-    [t('Fast on every phone', 'Brzo na svakom mobitelu'), t(`The Villa Istra Kamenjak home page weighs 233 KB; the median home page on mobile weighs 2.56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). It loads quickly even on a weak signal.`, `Početna Ville Istra Kamenjak teži 233 KB, a prosječna početna stranica na mobitelu 2,56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). Učitava se brzo i na slabom signalu.`)],
-    [t('Everything in your name', 'Sve glasi na vas'), t('Domain, hosting, code and logins are yours. The monthly plan is optional and you can cancel it at any time.', 'Domena, hosting, kod i pristupni podaci su vaši. Mjesečni paket nije obavezan i otkazujete ga kad želite.')],
+    [t('Someone local, at your house', 'Netko lokalni, u vašoj kući'), t('I live and work in Pula. The example, the offer and the handover all happen at your house, with you.', 'Živim i radim u Puli. Primjer, ponudu i predaju donosim u vašu kuću, s vama.')],
+    [t('Your own house first, then the money', 'Prvo vaša kuća, onda novac'), t('Before you pay anything, you see an example of your own site, made from your public listing.', 'Prije nego što išta platite, vidite primjer svoje stranice, napravljen prema vašem javnom oglasu.')],
+    [t('A fixed price and a date, in writing', 'Fiksna cijena i datum, pisano'), t('First version within 10 working days of complete content, live within 30 days. Half before work starts, half before launch.', 'Prva verzija u 10 radnih dana od kompletnog sadržaja, objava unutar 30 dana. Pola prije početka rada, pola prije objave.')],
+    [t('The first season with you', 'Prva sezona uz vas'), t('Prices before the season, a calendar check and the counted inquiries every month from May to October, and a season report in October.', 'Cijene prije sezone, provjera kalendara i izbrojeni upiti svaki mjesec od svibnja do listopada te izvještaj o sezoni u listopadu.')],
+    [t('Fast on every phone', 'Brzo na svakom mobitelu'), t(`The Villa Istra Kamenjak home page weighs 233 KB; the median home page on mobile weighs 2.56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). It loads quickly even on holiday Wi-Fi.`, `Početna Ville Istra Kamenjak teži 233 KB, a prosječna početna stranica na mobitelu 2,56 MB (<a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">HTTP Archive 2025</a>). Učitava se brzo i na Wi-Fiju u apartmanu.`)],
+    [t('Everything in your name', 'Sve glasi na vas'), t('Domain, hosting account and code are yours from the start. After the first year you choose care or a clean handover.', 'Domena, račun za hosting i kod su vaši od početka. Nakon prve godine birate brigu ili urednu predaju.')],
   ];
 
   const body = `
@@ -68,16 +43,16 @@ export default function home(ctx) {
   <canvas class="hero__field" data-facet-field aria-hidden="true"></canvas>
   <div class="hero__inner hero__inner--work wrap">
     <div class="hero__copy">
-      <p class="hero__kicker">${t('Web studio in Pula, Croatia', 'Web studio iz Pule u Istri')}</p>
+      <p class="hero__kicker">${t('Websites for holiday homes around Pula', 'Web stranice za kuće za odmor oko Pule')}</p>
       <h1 class="hero__title" id="hero-title">
         ${bigBracket('l')}
-        <span class="hero__title-text"><span class="line">${t('More direct bookings,', 'Više izravnih rezervacija,')}</span> <span class="line">${t('less commission to platforms.', 'manje provizije platformama.')}</span></span>
+        <span class="hero__title-text"><span class="line">${t('Your holiday home’s', 'Vlastita stranica')}</span> <span class="line">${t('own website.', 'vaše kuće za odmor.')}</span></span>
         ${bigBracket('r')}
       </h1>
-      <p class="hero__lead">${t(`Fast websites for holiday homes, villas, producers and small businesses in Croatia and abroad. From $${ctx.number(config.usd.start)}, first version in 7 days.`, `Brze web stranice za apartmane, vile, OPG-ove i male tvrtke u Hrvatskoj i inozemstvu. Od ${ctx.euro(config.prices.start)}, prva verzija za 7 dana.`)}</p>
+      <p class="hero__lead">${t('I show you an example of your own house first. Then I build its site in Croatian, English and German on your own domain, and look after it through the first season.', 'Prvo vam pokažem primjer stranice vaše kuće. Zatim je izradim na hrvatskom, engleskom i njemačkom, na vašoj domeni, i brinem o njoj kroz prvu sezonu.')} ${pilotActive(config) ? t(`Pilot price ${ctx.euro(v.pilot)} for the first ${v.pilotSpots} houses.`, `Pilot cijena ${ctx.euro(v.pilot)} za prvih ${v.pilotSpots} kuća.`) : t(`${ctx.euro(v.list)}, with the first year of care.`, `${ctx.euro(v.list)}, s prvom godinom brige.`)}</p>
       <div class="hero__actions">
-        ${ctx.lang === 'en' ? callBtn(ctx) : btn({ href: ctx.url('contact'), label: 'Pokrenite projekt', variant: 'cyan', size: 'lg' })}
-        ${btn({ href: ctx.url('work'), label: t('See the work', 'Pogledajte radove'), variant: 'ghost', size: 'lg' })}
+        ${btn({ href: ctx.url('contact', ctx.lang, 'package-villa'), label: t('Ask for an example of your house', 'Zatražite primjer svoje kuće'), variant: 'cyan', size: 'lg' })}
+        ${btn({ href: ctx.url('services'), label: t('See the offer', 'Pogledajte ponudu'), variant: 'ghost', size: 'lg' })}
       </div>
       <div class="hero__meta">
         ${availability(ctx)}
@@ -123,28 +98,71 @@ export default function home(ctx) {
   </div>
 </section>
 
-<section class="section audiences" aria-labelledby="aud-title">
+<section class="section section--ink process process--compact" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" id="aud-title">${t('For businesses that live on guests and customers', 'Za poslove koji žive od gostiju i kupaca')}</h2>
-      <p class="section-lead">${t('Most of my work is for three kinds of business. If yours is something else, the same principles apply.', 'Najviše radim za tri vrste djelatnosti. Ako se bavite nečim drugim, vrijede ista načela.')}</p>
+    <div class="process__content">
+      <h2 class="h2" id="process-title">${t('How your house gets its site', 'Kako vaša kuća dobiva stranicu')}</h2>
+      <p class="section-lead">${t('An example first, then a visit, then one offer. Nothing is paid before you have seen your own house on screen.', 'Prvo primjer, pa posjet, pa jedna ponuda. Ništa se ne plaća prije nego što vidite svoju kuću na ekranu.')}</p>
+      <ol class="steps">
+        ${STEPS.map((s, n) => `
+        <li class="step">
+          <div class="step__body">
+            <h3 class="step__title"><span class="step__num">${n + 1}</span>${ctx.pick(s.title)}</h3>
+            <p>${ctx.pick(s.text)}</p>
+            <p class="step__get"><span>${t('You get', 'Dobivate')}</span> ${ctx.pick(s.get)}</p>
+          </div>
+        </li>`).join('')}
+      </ol>
+      <p class="process__note">${t('Design guarantee: if the first design isn’t right for you, I make a second one at no charge. If neither fits, you get your deposit back.', 'Jamstvo za dizajn: ako vam prvi dizajn ne odgovara, radim drugi bez naplate. Ako ne odgovara ni drugi, vraćam predujam.')}</p>
     </div>
-    <div class="audiences__grid">
-      ${AUDIENCES.map((a) => `
-      <article class="audience">
-        ${glyph(a.glyph, { size: 56 })}
-        <p class="audience__who">${ctx.pick(a.who)}</p>
-        <h3 class="audience__promise">${ctx.pick(a.promise)}</h3>
-        <p class="audience__text">${ctx.pick(a.text)}</p>
-        <ul class="ticks ticks--small">${a.ticks.map((x) => `<li>${icon('check', { size: 16 })}<span>${ctx.pick(x)}</span></li>`).join('')}</ul>
-        ${more(ctx.url(a.key), ctx.pick(a.link))}
-      </article>`).join('')}
-    </div>
+  </div>
+</section>
 
+<section class="section why-me" aria-labelledby="why-me-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 class="h2" id="why-me-title">${t('What you get with me', 'Što dobivate kod mene')}</h2>
+      <div class="section-head__aside"><p class="section-lead">${t('With every house, with no small print.', 'Uz svaku kuću, bez sitnih slova.')}</p></div>
+    </div>
+    <ul class="features">
+      ${whyMe.map(([h, x]) => `<li class="feature"><h3 class="feature__title">${h}</h3><p>${x}</p></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 class="h2" id="pricing-title">${t('One offer, one fixed price', 'Jedna ponuda, jedna fiksna cijena')}</h2>
+      <div class="section-head__aside">
+        <p class="section-lead">${t('Villa Direct is everything a holiday home needs to be found and asked directly, with the first year of care included.', 'Villa Direct je sve što kući za odmor treba da je gosti pronađu i pitaju izravno, s uključenom prvom godinom brige.')}</p>
+      </div>
+    </div>
+    ${villaOffer(ctx)}
+    <div class="pricing__foot">
+      ${pricingFoot(ctx)}
+      ${more(ctx.url('services'), t('The full offer and questions', 'Cijela ponuda i pitanja'))}
+      ${more(ctx.url('services', ctx.lang, 'other'), t('A producer or a local business? See other kinds of business', 'Proizvođač ili lokalna tvrtka? Druge djelatnosti'))}
+    </div>
+  </div>
+</section>
+
+<section class="section founder" aria-labelledby="founder-title">
+  <div class="wrap founder__grid founder__grid--solo">
+    <div class="founder__copy">
+      <h2 class="h2" id="founder-title">${t('One person, from the first message to launch.', 'Jedna osoba, od prve poruke do objave.')}</h2>
+      <p class="founder__lead">${t(`Matelion is a one-developer studio in Pula. I design and build every site myself, come to the house for the visit and the handover, and answer on the channel you choose: WhatsApp or email.`, `Matelion je studio jednog developera iz Pule. Svaku stranicu dizajniram i izrađujem sam, dolazim u kuću na posjet i predaju, a odgovaram na kanalu koji vi odaberete: WhatsAppu ili e-pošti.`)}</p>
+      ${more(ctx.url('studio'), t('More about the studio', 'Više o studiju'))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist audiences" aria-labelledby="lang-title">
+  <div class="wrap">
     <div class="lang-demo" data-lang-demo>
       <div class="lang-demo__copy">
-        <h3 class="lang-demo__title">${t('Every guest, in their own language', 'Svaki gost na svom jeziku')}</h3>
-        <p>${t('A multilingual site is more than translated words. Dates, prices and currency follow each language’s own rules. Try it:', 'Višejezična stranica nije samo preveden tekst. Datumi, cijene i valuta prate pravila svakog jezika. Isprobajte:')}</p>
+        <h2 class="lang-demo__title h3" id="lang-title">${t('Every guest, in their own language', 'Svaki gost na svom jeziku')}</h2>
+        <p>${t('Croatian, English and German come with every site. More than translated words: dates, prices and currency follow each language’s own rules. Try it:', 'Hrvatski, engleski i njemački dolaze uz svaku stranicu. Nije to samo preveden tekst: datumi, cijene i valuta prate pravila svakog jezika. Isprobajte:')}</p>
         <div class="chips" role="group" aria-label="${t('Language of the example', 'Jezik primjera')}">
           ${['hr', 'en', 'de', 'it'].map((l) => `<button class="chip" type="button" data-demo-lang="${l}" aria-pressed="${l === ctx.lang}">${{ hr: 'Hrvatski', en: 'English', de: 'Deutsch', it: 'Italiano' }[l]}</button>`).join('')}
         </div>
@@ -165,85 +183,11 @@ export default function home(ctx) {
   </div>
 </section>
 
-<section class="section section--ink process process--compact" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="process__content">
-      <h2 class="h2" id="process-title">${t('How it works, in four steps', 'Kako radim, u četiri koraka')}</h2>
-      <p class="section-lead">${t('Every step comes in writing, and nothing moves on without your approval.', 'Svaki korak dobivate pisano i ništa ne ide dalje bez vašeg odobrenja.')}</p>
-      <ol class="steps">
-        ${steps.map((s) => `
-        <li class="step">
-          <div class="step__body">
-            <h3 class="step__title"><span class="step__num">${s.n}</span>${s.title}</h3>
-            <p>${s.text}</p>
-            <p class="step__get"><span>${s.getLabel || t('You get', 'Dobivate')}</span> ${s.get}</p>
-          </div>
-        </li>`).join('')}
-      </ol>
-      <p class="process__note">${t('You see the first version 7 days after I receive your texts and photos. Most sites launch within two weeks.', 'Prva verzija stiže 7 dana nakon što dobijem tekstove i fotografije. Većina stranica objavljena je za dva tjedna.')}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section why-me" aria-labelledby="why-me-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <h2 class="h2" id="why-me-title">${t('What you get with me', 'Što dobivate kod mene')}</h2>
-      <div class="section-head__aside"><p class="section-lead">${t('In every package, with no small print.', 'U svakom paketu, bez sitnih slova.')}</p></div>
-    </div>
-    <ul class="features">
-      ${whyMe.map(([h, x]) => `<li class="feature"><h3 class="feature__title">${h}</h3><p>${x}</p></li>`).join('')}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--mist pricing" aria-labelledby="pricing-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <h2 class="h2" id="pricing-title">${t('Fixed price, agreed in writing', 'Jasni paketi, fiksne cijene')}</h2>
-      <div class="section-head__aside">
-        <p class="section-lead">${t('Pick a starting point. After your enquiry and a few questions, you get one fixed price in writing, and it does not change.', 'Odaberite polazište. Nakon vašeg upita i nekoliko pitanja dobivate jednu fiksnu cijenu u pisanom obliku i ona se ne mijenja.')}</p>
-      </div>
-    </div>
-    ${packagesGrid(ctx)}
-    <div class="pricing__foot">
-      ${pricingFoot(ctx)}
-      ${more(ctx.url('services'), t('What each package includes', 'Usporedite pakete i tipične projekte'))}
-    </div>
-  </div>
-</section>
-
-<section class="section care-home" aria-labelledby="care-title">
-  <div class="wrap">${carePlans(ctx)}</div>
-</section>
-${ctx.lang === 'en' ? `${upfrontHome(ctx)}<section class="section why" aria-labelledby="why-title">
-  <div class="wrap why__grid">
-    <div class="care-en">
-      <h2 class="h3" id="why-title">Accessibility</h2>
-      <p>Every site is built and tested against WCAG 2.2 AA: contrast, keyboard use and screen readers.</p>
-    </div>
-    <div class="care-en">
-      <h2 class="h3">Why a studio in Croatia?</h2>
-      <p>You talk directly to the developer who builds your site. I am online during US mornings, the price is fixed before work starts, and the code and logins are yours.</p>
-    </div>
-  </div>
-</section>` : ''}
-
-<section class="section founder" aria-labelledby="founder-title">
-  <div class="wrap founder__grid founder__grid--solo">
-    <div class="founder__copy">
-      <h2 class="h2" id="founder-title">${t('One person, from the first message to launch.', 'Jedna osoba, od prve poruke do objave.')}</h2>
-      <p class="founder__lead">${t(`Matelion is a one-developer studio in Pula. I design and build every site myself, so nothing gets lost in a hand-off, and we agree everything in writing: by email, WhatsApp or Viber, whichever suits you.`, `Matelion je studio jednog developera iz Pule. Svaku stranicu dizajniram i izrađujem sam, pa se ništa ne izgubi u prijenosu, a sve dogovaramo pisano: e-poštom, WhatsAppom ili Viberom, kako vama odgovara.`)}</p>
-      ${more(ctx.url('studio'), t('More about the studio', 'Više o studiju'))}
-    </div>
-  </div>
-</section>
-
 ${ctaBand(ctx)}`;
 
   return {
-    title: t('Web design in Pula, Istria | Matelion Studio', 'Izrada web stranica u Puli i Istri | Matelion Studio'),
-    description: t('Fast, multilingual websites for holiday homes, producers and local businesses in Croatia and abroad. Designed and built in Pula, with fixed prices.', 'Brze, višejezične web stranice za kuće za odmor, proizvođače i lokalne tvrtke u Hrvatskoj i inozemstvu. Dizajn i izrada u Puli, uz fiksne cijene.'),
+    title: t('Websites for holiday homes around Pula | Matelion Studio', 'Web stranice za kuće za odmor oko Pule | Matelion Studio'),
+    description: t('Your holiday home’s own website in Croatian, English and German, on your own domain, looked after through the first season. A web developer from Pula who shows you an example of your house first.', 'Vlastita stranica vaše kuće za odmor na hrvatskom, engleskom i njemačkom, na vašoj domeni, uz brigu kroz prvu sezonu. Web developer iz Pule koji vam prvo pokaže primjer vaše kuće.'),
     body,
     bodyClass: 'page-home',
   };
