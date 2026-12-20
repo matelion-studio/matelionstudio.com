@@ -98,32 +98,6 @@ export default function home(ctx) {
   </div>
 </section>
 
-<section class="section audiences" aria-labelledby="lang-title">
-  <div class="wrap">
-    <div class="lang-demo" data-lang-demo>
-      <div class="lang-demo__copy">
-        <h2 class="lang-demo__title h3" id="lang-title">${t('Every guest, in their own language', 'Svaki gost na svom jeziku')}</h2>
-        <p>${t('Croatian, English and German come with every site. More than translated words: dates, prices and currency follow each language’s own rules. Try it:', 'Hrvatski, engleski i njemački dolaze uz svaku stranicu. Nije to samo preveden tekst: datumi, cijene i valuta prate pravila svakog jezika. Isprobajte:')}</p>
-        <div class="chips" role="group" aria-label="${t('Language of the example', 'Jezik primjera')}">
-          ${['hr', 'en', 'de', 'it'].map((l) => `<button class="chip" type="button" data-demo-lang="${l}" aria-pressed="${l === ctx.lang}">${{ hr: 'Hrvatski', en: 'English', de: 'Deutsch', it: 'Italiano' }[l]}</button>`).join('')}
-        </div>
-      </div>
-      <div class="demo-card" lang="${ctx.lang}" data-demo-card aria-live="polite">
-        <div class="demo-card__img" aria-hidden="true">
-          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#1C86D8"/><polygon points="0,150 0,96 70,64 128,108 186,74 320,118 320,150" fill="#1746B5"/><polygon points="70,64 128,108 96,150 0,150 0,96" fill="#0B1F45"/><circle cx="244" cy="42" r="18" fill="#22C4E6"/><polygon points="0,132 320,124 320,150 0,150" fill="#22C4E6" opacity=".55"/></svg>
-        </div>
-        <div class="demo-card__body">
-          <p class="demo-card__title" data-demo="title">${demo.title}</p>
-          <p class="demo-card__meta" data-demo="meta">${demo.meta}</p>
-          <div class="demo-card__row"><span data-demo="range">${demo.range}</span><span data-demo="nights">${demo.nights}</span></div>
-          <div class="demo-card__row demo-card__row--total"><span data-demo="total">${demo.total}</span><strong data-demo="price">${demo.price}</strong></div>
-          <span class="demo-card__btn" data-demo="cta">${demo.cta}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section section--ink process process--compact" aria-labelledby="process-title">
   <div class="wrap">
     <div class="process__content">
@@ -179,6 +153,32 @@ export default function home(ctx) {
       <h2 class="h2" id="founder-title">${t('One person, from the first message to launch.', 'Jedna osoba, od prve poruke do objave.')}</h2>
       <p class="founder__lead">${t(`Matelion is a one-developer studio in Pula. I design and build every site myself, come to the house for the visit and the handover, and answer on the channel you choose: WhatsApp or email.`, `Matelion je studio jednog developera iz Pule. Svaku stranicu dizajniram i izrađujem sam, dolazim u kuću na posjet i predaju, a odgovaram na kanalu koji vi odaberete: WhatsAppu ili e-pošti.`)}</p>
       ${more(ctx.url('studio'), t('More about the studio', 'Više o studiju'))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--mist audiences" aria-labelledby="lang-title">
+  <div class="wrap">
+    <div class="lang-demo" data-lang-demo>
+      <div class="lang-demo__copy">
+        <h2 class="lang-demo__title h3" id="lang-title">${t('Every guest, in their own language', 'Svaki gost na svom jeziku')}</h2>
+        <p>${t('Croatian, English and German come with every site. More than translated words: dates, prices and currency follow each language’s own rules. Try it:', 'Hrvatski, engleski i njemački dolaze uz svaku stranicu. Nije to samo preveden tekst: datumi, cijene i valuta prate pravila svakog jezika. Isprobajte:')}</p>
+        <div class="chips" role="group" aria-label="${t('Language of the example', 'Jezik primjera')}">
+          ${['hr', 'en', 'de', 'it'].map((l) => `<button class="chip" type="button" data-demo-lang="${l}" aria-pressed="${l === ctx.lang}">${{ hr: 'Hrvatski', en: 'English', de: 'Deutsch', it: 'Italiano' }[l]}</button>`).join('')}
+        </div>
+      </div>
+      <div class="demo-card" lang="${ctx.lang}" data-demo-card aria-live="polite">
+        <div class="demo-card__img" aria-hidden="true">
+          <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#1C86D8"/><polygon points="0,150 0,96 70,64 128,108 186,74 320,118 320,150" fill="#1746B5"/><polygon points="70,64 128,108 96,150 0,150 0,96" fill="#0B1F45"/><circle cx="244" cy="42" r="18" fill="#22C4E6"/><polygon points="0,132 320,124 320,150 0,150" fill="#22C4E6" opacity=".55"/></svg>
+        </div>
+        <div class="demo-card__body">
+          <p class="demo-card__title" data-demo="title">${demo.title}</p>
+          <p class="demo-card__meta" data-demo="meta">${demo.meta}</p>
+          <div class="demo-card__row"><span data-demo="range">${demo.range}</span><span data-demo="nights">${demo.nights}</span></div>
+          <div class="demo-card__row demo-card__row--total"><span data-demo="total">${demo.total}</span><strong data-demo="price">${demo.price}</strong></div>
+          <span class="demo-card__btn" data-demo="cta">${demo.cta}</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
