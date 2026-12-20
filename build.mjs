@@ -28,8 +28,8 @@ import usPage from './src/pages/us.mjs';
 import { US_PAGES } from './src/data/us-pages.mjs';
 import { PROJECTS } from './src/data/projects.mjs';
 import { AUDIENCES } from './src/data/audiences.mjs';
-import { PACKAGES, CARE, ADDONS, FAQ } from './src/data/offer.mjs';
-import { faqText } from './src/lib/sections.mjs';
+import { PACKAGES, FAQ, VILLA_DIRECT } from './src/data/offer.mjs';
+import { faqText, pilotActive, pilotDate } from './src/lib/sections.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -131,19 +131,18 @@ write('robots.txt', config.draft
   const tel = config.phone ? `\n- Phone: ${config.phone}` : '';
   write('llms.txt', `# Matelion Studio
 
-> Matelion Studio is an independent web design and development studio in Pula, Istria, Croatia, run by ${config.founder}. It builds fast, multilingual websites for holiday homes and villas, olive oil, wine and food producers, and local service businesses, in Croatia, the rest of the EU and the United States. Every site is custom-built (no page builders or templates), costs a fixed price agreed in writing, and belongs to the client: domain, hosting, code and content are in the client's name.
+> Matelion Studio is a one-developer web studio in Pula, Istria, Croatia, run by ${config.founder}. Its one product, Villa Direct, is a website for owners who run their own holiday house or villa (one to six units) around Pula: Croatian, English and German on the owner's own domain, prices and a calendar, a QR guest guide, a Google profile and the first year of care. The owner sees an example of their own house before paying anything. Domain, hosting and code are in the owner's name.
 
 ## Key facts
 
-- Location: Pula, Istria, Croatia. Works remotely with clients anywhere.
-- Languages: Croatian and English. Client websites can be in more languages (German, Italian and others).
-- Clients: holiday homes, villas and apartments; producers of olive oil, wine and food; local businesses such as restaurants, trades, clinics and barbers.
-- Prices in Croatia and the EU (euro, before any VAT; the studio is not VAT registered): ${PACKAGES.map((p) => `${p.name.en} from ${en.euro(config.prices[p.key])} (${p.kind.en.toLowerCase()})`).join('; ')}; custom projects such as web shops and web apps from ${en.euro(config.prices.customFrom)}.
-- Prices in US dollars (English site): ${PACKAGES.map((p) => `${p.name.en} from $${en.number(config.usd[p.key])}`).join('; ')}; custom projects from $${en.number(config.usd.customFrom)}. Care plans ${CARE.map((c) => `${c.name.en} $${config.careUsd[c.key]}`).join(', ')} a month.
-- Monthly care plans (optional): ${CARE.map((c) => `${c.name.en} ${en.euro(config.care[c.key])}`).join(', ')} a month. Paying yearly costs ten monthly prices.
-- Add-ons: ${ADDONS.map((a) => `${a.name.en} ${en.euro(config.addons[a.key])}`).join(', ')}.
-- Timeline: first version 7 days after texts and photos arrive; a one-page site in about a week, a business site in about two weeks, Premium in two to three.
-- Guarantee: if the first design draft is not right, a second one is free; if that is not right either, the deposit is refunded.
+- Location: Pula, Istria, Croatia. Works with houses in Pula, Medulin, Fažana, Vodnjan, Ližnjan and Marčana.
+- Languages: Croatian and English. Client websites are in Croatian, English and German.
+- Villa Direct: ${en.euro(config.villaDirect.list)} with the first year of care included.${pilotActive(config) ? ` Pilot price ${en.euro(config.villaDirect.pilot)} for deposits paid by ${pilotDate(en)}, at most ${config.villaDirect.pilotSpots} houses.` : ''} After the first year: full care ${en.euro(config.villaDirect.renewFull)} a year or lean care ${en.euro(config.villaDirect.renewLean)} a year, or a clean handover. A fourth language costs ${en.euro(config.villaDirect.extraLanguage)}. Prices in euro; the studio is not VAT registered.
+- Not included: ${VILLA_DIRECT.excluded.en.replace(/^Not included: /, '')}
+- Other kinds of business (producers, local businesses), when the schedule allows: ${PACKAGES.map((p) => `${p.name.en} from ${en.euro(config.prices[p.key])} (${p.kind.en.toLowerCase()})`).join('; ')}.
+- Timeline: first version within 10 working days of complete content; live within 30 days; handover at the house.
+- Payment: half before work starts, half before launch.
+- Guarantee: if the first design is not right, a second one is free; if that is not right either, the deposit is refunded.
 - No cookies and no trackers on the studio's own site.
 
 ## Contact
@@ -154,11 +153,11 @@ write('robots.txt', config.draft
 ${Object.values(config.social).some(Boolean) ? `\n## Profiles\n\n${Object.entries(config.social).filter(([, v]) => v).map(([k, v]) => `- ${{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', x: 'X' }[k]}: ${v}`).join('\n')}\n` : ''}
 ## Pages (English)
 
-${[['home', 'Home'], ['services', 'Services and prices'], ['work', 'Work and case studies'], ...AUDIENCES.map((a) => [a.key, en.pick(a.title)]), ['usHosts', 'Websites for US vacation rental hosts'], ['usLocal', 'Websites for US local businesses'], ['studio', 'About the studio'], ['contact', 'Contact']].filter(([k]) => ROUTES[k]).map(([k, l]) => link(en, k, l)).join('\n')}
+${[['home', 'Home'], ['services', 'Villa Direct: offer and prices'], ['work', 'Work and case studies'], ...AUDIENCES.map((a) => [a.key, en.pick(a.title)]), ['studio', 'About the studio'], ['contact', 'Contact']].filter(([k]) => ROUTES[k]).map(([k, l]) => link(en, k, l)).join('\n')}
 
 ## Stranice (hrvatski)
 
-${[['home', 'Početna'], ['services', 'Usluge i cijene'], ['work', 'Radovi'], ...AUDIENCES.map((a) => [a.key, hr.pick(a.title)]), ['studio', 'O studiju'], ['contact', 'Kontakt']].map(([k, l]) => link(hr, k, l)).join('\n')}
+${[['home', 'Početna'], ['services', 'Villa Direct: ponuda i cijene'], ['work', 'Radovi'], ...AUDIENCES.map((a) => [a.key, hr.pick(a.title)]), ['studio', 'O studiju'], ['contact', 'Kontakt']].map(([k, l]) => link(hr, k, l)).join('\n')}
 
 ## Work
 
@@ -169,6 +168,14 @@ ${PROJECTS.map((p) => `- [${p.name}](${en.abs(p.key)}): ${en.pick(p.type)}${p.co
 ${FAQ.map((q) => `### ${q.q.en}\n\n${faqText(en, q.a.en)}`).join('\n\n')}
 `);
 }
+
+// Parked US pages (playbook V2) send visitors to the matching page.
+write('_redirects', `/us/vacation-rental-websites ${publicPathOf('forHolidayHomes')} 301
+/us/vacation-rental-websites.html ${publicPathOf('forHolidayHomes')} 301
+/us/local-business-websites ${publicPathOf('forLocal')} 301
+/us/local-business-websites.html ${publicPathOf('forLocal')} 301
+`);
+function publicPathOf(k) { return '/' + publicPath(ROUTES[k].en, config.linkStyle); }
 
 // security.txt (RFC 9116): where to report a security problem.
 if (config.email) {

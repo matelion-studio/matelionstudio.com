@@ -91,7 +91,7 @@ function header(ctx) {
     </nav>
     <div class="site-header__actions">
       ${langSwitch(ctx, { className: 'lang-switch--bar' })}
-      <a class="btn btn--cyan btn--sm header-cta" href="${ctx.url('contact')}"><span>${ctx.t('Start a project', 'Pokrenite projekt')}</span></a>
+      <a class="btn btn--cyan btn--sm header-cta" href="${ctx.url('contact')}"><span>${ctx.t('Send an enquiry', 'Pošaljite upit')}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
         <span class="menu-btn__open">${icon('menu', { size: 22 })}</span><span class="menu-btn__close">${icon('close', { size: 22 })}</span>
         <span class="sr-only" data-label-open="${ctx.t('Open menu', 'Otvori izbornik')}" data-label-close="${ctx.t('Close menu', 'Zatvori izbornik')}">${ctx.t('Open menu', 'Otvori izbornik')}</span>
@@ -110,8 +110,7 @@ function footer(ctx) {
   const phone = config.phone ? `<li><a href="tel:${config.phone.replace(/\s+/g, '')}">${config.phone}</a></li>` : '';
   const wa = config.whatsapp ? `<li><a href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>` : '';
   const vb = config.viber ? `<li><a href="viber://chat?number=${encodeURIComponent(config.viber)}">Viber</a></li>` : '';
-  const forLinks = AUDIENCES.map((a) => `<li><a href="${ctx.url(a.key)}">${ctx.pick(a.footer || a.who)}</a></li>`).join('')
-    + (ctx.lang === 'en' ? `<li><a href="${ctx.url('usHosts')}">US vacation rental hosts</a></li><li><a href="${ctx.url('usLocal')}">US local businesses</a></li>` : '');
+  const forLinks = AUDIENCES.map((a) => `<li><a href="${ctx.url(a.key)}">${ctx.pick(a.footer || a.who)}</a></li>`).join('');
   return `<footer class="site-footer">
   <div class="site-footer__arena">${arena()}</div>
   <div class="site-footer__main wrap">

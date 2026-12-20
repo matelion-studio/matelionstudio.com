@@ -50,22 +50,22 @@ export default {
   // message ready, so no enquiry is lost.
   web3formsKey: '83f2a3d0-6fb2-40c2-bbc5-2275eb05940e',
 
-  // Prices from the playbook. The Croatian site shows the euro prices, the English
-  // site the same packages in US dollars. Both are "from" prices.
-  prices: { start: 590, business: 1190, premium: 1990, customFrom: 2900 },
-  usd: { start: 990, business: 1990, premium: 3490, customFrom: 5000 },
-  // English site only. Monthly price for the $0 upfront option (12-month minimum,
-  // hosting and website care included). Not shown on the Croatian site.
-  usdMonthly: { start: 149, business: 299, premium: 429 },
-  // Monthly care plans: euro (one price for the whole EU) and US dollars.
-  care: { basic: 29, growth: 59, partner: 119 },
-  careUsd: { basic: 59, growth: 129, partner: 249 },
-  // Add-ons: euro and US dollars.
-  addons: { language: 150, page: 80, copy: 50, gbp: 90 },
-  addonsUsd: { language: 250, page: 120, copy: 90, gbp: 150 },
-  // Founding offer: number of founding-price places still free (first five clients).
-  // Shown on the Croatian site only while it is a number. Keep it true: null hides it.
-  foundingSpotsLeft: null,
+  // Villa Direct, the one product (playbook V2, December 2026). Both languages show euros.
+  // pilotUntil: last day a pilot deposit can be paid. After that date, or when
+  // pilotSpotsLeft reaches 0, the build hides the pilot price and shows only the list price.
+  villaDirect: {
+    list: 1490,            // with the first year of care
+    pilot: 890,            // pilot price, first year of care included   >>> CONFIRM
+    pilotUntil: '2027-04-30',
+    pilotSpots: 5,
+    pilotSpotsLeft: 5,     // lower it by one after each pilot deposit
+    renewFull: 590,        // full care, per year, from the second year
+    renewLean: 290,        // lean care, per year
+    extraLanguage: 150,    // a fourth language, the only public extra
+  },
+  // Other kinds of business (inbound only, after the holiday-home builds).
+  // Shown on the producer and local business pages.
+  prices: { start: 590, business: 1190 },
   // Link to a booking page for the free 20-minute call (Cal.com, Calendly, Google
   // Calendar booking page...). Empty hides the "Book a time" links.
   bookingUrl: '',

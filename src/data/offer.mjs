@@ -1,114 +1,140 @@
-// Packages, care plans, add-ons, typical projects and FAQ (playbook, Nov 2026).
-// Prices come from site.config.mjs.
-// The Croatian site shows euro prices, the English site the same packages in US dollars.
+// The offer (playbook V2, December 2026): one product, Villa Direct, for owners who run
+// their own holiday house or villa around Pula. Prices come from site.config.mjs.
+// Both languages show euros.
 
+export const VILLA_DIRECT = {
+  name: 'Villa Direct',
+  kind: { en: 'Your holiday home’s own website', hr: 'Vlastita stranica vaše kuće za odmor' },
+  for: {
+    en: 'For owners who run their own holiday house or villa, one to six units, around Pula.',
+    hr: 'Za vlasnike koji sami vode kuću za odmor ili vilu, od jedne do šest jedinica, oko Pule.',
+  },
+  includes: [
+    { en: 'The site in Croatian, English and German: home, units, gallery, prices and availability, surroundings, contact',
+      hr: 'Stranica na hrvatskom, engleskom i njemačkom: početna, jedinice, galerija, cijene i dostupnost, okolica, kontakt' },
+    { en: 'Season prices and a calendar fed by Booking.com, Airbnb or your booking software',
+      hr: 'Sezonske cijene i kalendar povezan s Bookingom, Airbnbom ili vašim programom za rezervacije' },
+    { en: 'Three ways to ask: form, phone and WhatsApp on every page',
+      hr: 'Tri načina za upit: obrazac, telefon i WhatsApp na svakoj stranici' },
+    { en: 'A guest guide behind a QR code in each unit: house rules, check-in, Wi-Fi, local tips',
+      hr: 'Vodič za goste iza QR koda u svakoj jedinici: kućni red, prijava, Wi-Fi, lokalni savjeti' },
+    { en: 'Your Google profile set up and linked to the site', hr: 'Google profil postavljen i povezan sa stranicom' },
+    { en: 'Inquiries and guide scans counted, without cookies', hr: 'Brojanje upita i skeniranja vodiča, bez kolačića' },
+    { en: 'Domain, hosting and code in your name', hr: 'Domena, hosting i kod glase na vas' },
+    { en: 'The first year of care', hr: 'Prva godina brige o stranici' },
+  ],
+  excluded: {
+    en: 'Not included: photography, advertising, online payment built to order, custom features, and any promise of bookings or a place in search results.',
+    hr: 'Nije uključeno: fotografiranje, oglašavanje, online plaćanje izrađeno po mjeri, posebne funkcije i bilo kakvo obećanje rezervacija ili mjesta na tražilicama.',
+  },
+};
+
+// The first year of care, included in the price.
+export const CARE_YEAR = [
+  { when: { en: 'March', hr: 'Ožujak' },
+    what: { en: 'Season update: prices, calendar links, new photos.', hr: 'Priprema za sezonu: cijene, poveznice kalendara, nove fotografije.' } },
+  { when: { en: 'May to October', hr: 'Svibanj do listopada' },
+    what: { en: 'Every month a test inquiry, a calendar check and a two-line result: scans, inquiries, anything fixed.', hr: 'Svaki mjesec probni upit, provjera kalendara i kratka poruka: skeniranja, upiti, što je popravljeno.' } },
+  { when: { en: 'October', hr: 'Listopad' },
+    what: { en: 'A one-page season report with the counted numbers and one suggestion.', hr: 'Izvještaj o sezoni na jednoj stranici, s izbrojenim upitima i jednim prijedlogom.' } },
+  { when: { en: 'All year', hr: 'Cijele godine' },
+    what: { en: 'A reply the same working day, faults included.', hr: 'Odgovor isti radni dan, i kad nešto ne radi.' } },
+];
+
+// The way a house gets its site (playbook V2: example first, then a visit, then one offer).
+export const STEPS = [
+  { title: { en: 'A short conversation', hr: 'Kratak razgovor' },
+    text: { en: 'You tell me about your house and last season: who your guests are and how they find you.', hr: 'Kažete mi nešto o kući i prošloj sezoni: tko su vam gosti i kako vas pronalaze.' },
+    get: { en: 'An honest answer on whether your own site makes sense for you.', hr: 'Iskren odgovor ima li vlastita stranica smisla za vas.' } },
+  { title: { en: 'An example of your own house', hr: 'Primjer vaše kuće' },
+    text: { en: 'I make an example of how your own site would look, from your public listing. It is private, and I delete it if you are not interested.', hr: 'Napravim primjer kako bi izgledala vaša stranica, prema vašem javnom oglasu. Primjer je privatan i brišem ga ako vas ne zanima.' },
+    get: { en: 'Something concrete to look at, before any money.', hr: 'Nešto konkretno za pogledati, prije bilo kakvog plaćanja.' } },
+  { title: { en: 'A visit and one offer', hr: 'Posjet i jedna ponuda' },
+    text: { en: 'I come to the house, we go through the example and the commission sum with your own numbers, and you get one offer on one page.', hr: 'Dođem u kuću, prođemo primjer i izračun provizije s vašim brojkama i dobijete jednu ponudu na jednoj stranici.' },
+    get: { en: 'A fixed price, a date and the terms in writing.', hr: 'Fiksnu cijenu, datum i uvjete u pisanom obliku.' } },
+  { title: { en: 'Build and handover at the house', hr: 'Izrada i predaja u kući' },
+    text: { en: 'First version within 10 working days of complete content, live within 30 days. At handover I place the QR codes, link the Google profile and we send a test inquiry together.', hr: 'Prva verzija u 10 radnih dana od kompletnog sadržaja, objava unutar 30 dana. Na predaji postavim QR kodove, povežem Google profil i zajedno pošaljemo probni upit.' },
+    get: { en: 'A working site you have seen working, and the first year of care.', hr: 'Stranicu koju ste vidjeli kako radi i prvu godinu brige.' } },
+];
+
+// Other kinds of business: two fixed starting points, taken on when they fit the schedule.
 export const PACKAGES = [
   {
     key: 'start',
     name: { en: 'Start', hr: 'Start' },
     kind: { en: 'One-page website', hr: 'Jednostranični web' },
-    for: { en: 'For a trade, a single offer or one apartment.', hr: 'Za obrt, jednu ponudu ili jedan apartman.' },
+    for: { en: 'For a trade or a single offer.', hr: 'Za obrt ili jednu ponudu.' },
     includes: [
       { en: 'One long page, designed for phones first', hr: 'Jedna duga stranica, dizajnirana prvo za mobitel' },
       { en: 'One language', hr: 'Jedan jezik' },
       { en: 'Enquiry form and map', hr: 'Obrazac za upit i karta' },
       { en: 'Google Business Profile set up', hr: 'Postavljanje Google profila tvrtke' },
-      { en: 'Search basics: titles, descriptions, sitemap', hr: 'Osnove za tražilice: naslovi, opisi, sitemap' },
     ],
-    time: { en: 'About 7 days', hr: 'Oko 7 dana' },
-    line: { en: 'Start is a one-page site.', hr: 'Start je stranica na jednoj stranici.' },
   },
   {
     key: 'business',
-    featured: true,
     name: { en: 'Business', hr: 'Business' },
     kind: { en: 'Website up to 5 pages', hr: 'Web do 5 stranica' },
-    for: { en: 'For hosts with several units, producers and local businesses.', hr: 'Za iznajmljivače s više jedinica, proizvođače i lokalne tvrtke.' },
+    for: { en: 'For producers and local businesses.', hr: 'Za proizvođače i lokalne tvrtke.' },
     includes: [
       { en: 'Up to five pages', hr: 'Do pet stranica' },
       { en: 'Two languages', hr: 'Dva jezika' },
-      { en: 'Photo gallery', hr: 'Galerija fotografija' },
-      { en: 'Availability or a price list', hr: 'Prikaz zauzetosti ili cjenik' },
-      { en: 'An automatic reply to every enquiry', hr: 'Automatski odgovor na svaki upit' },
+      { en: 'Photo gallery and a price list', hr: 'Galerija fotografija i cjenik' },
       { en: 'Technical search setup', hr: 'Tehničke postavke za tražilice' },
     ],
-    time: { en: 'About 2 weeks', hr: 'Oko 2 tjedna' },
-    line: { en: 'Business has up to five pages, a gallery and an automatic reply to every inquiry.', hr: 'Business ima do pet stranica, galeriju i automatski odgovor na svaki upit.' },
   },
-  {
-    key: 'premium',
-    name: { en: 'Premium', hr: 'Premium' },
-    kind: { en: 'Website up to 8 pages', hr: 'Web do 8 stranica' },
-    for: { en: 'For villas and holiday homes with guests from several countries.', hr: 'Za vile i kuće za odmor s gostima iz više zemalja.' },
-    includes: [
-      { en: 'Up to eight pages', hr: 'Do osam stranica' },
-      { en: 'Up to four languages', hr: 'Do četiri jezika' },
-      // Booked dates come in from Booking and Airbnb through their iCal links (Cloudflare Worker).
-      { en: 'Availability calendar (can be linked to Booking and Airbnb on request), or an order form that adds up the total', hr: 'Kalendar dostupnosti (na upit povezan s Bookingom i Airbnbom) ili narudžba koja sama zbraja iznos' },
-      { en: 'I write the texts', hr: 'Tekstove pišem ja' },
-      { en: 'Structured data for Google', hr: 'Strukturirani podaci za Google' },
-    ],
-    time: { en: '2 to 3 weeks', hr: '2 do 3 tjedna' },
-    line: { en: 'Premium has up to eight pages, up to four languages, a calendar and copywriting.', hr: 'Premium ima do osam stranica, do četiri jezika, kalendar i tekstove.' },
-  },
-];
-
-// Monthly care plans (one price for the whole EU).
-export const CARE = [
-  {
-    key: 'basic',
-    name: { en: 'Basic', hr: 'Osnovno' },
-    includes: { en: 'Uptime monitoring, SSL and backups, one small edit a month', hr: 'Nadzor rada stranice, SSL i sigurnosne kopije, jedna sitna izmjena mjesečno' },
-  },
-  {
-    key: 'growth',
-    featured: true,
-    name: { en: 'Growth', hr: 'Rast' },
-    includes: { en: 'Everything in Basic, up to an hour of edits, Google Business Profile upkeep, a monthly report on visits and enquiries, new prices and dates before the season', hr: 'Sve iz Osnovnog, do sat vremena izmjena, održavanje Google profila tvrtke, mjesečni izvještaj o posjetima i upitima, nove cijene i datumi prije sezone' },
-  },
-  {
-    key: 'partner',
-    name: { en: 'Partner', hr: 'Partner' },
-    includes: { en: 'Everything in Growth, one new page or article a month, tracking of enquiries and reviews, a meeting every three months, priority in the queue', hr: 'Sve iz Rasta, jedna nova stranica ili članak mjesečno, praćenje upita i recenzija, sastanak svaka tri mjeseca, prednost u redu' },
-  },
-];
-
-export const ADDONS = [
-  { key: 'language', name: { en: 'Extra language with translation', hr: 'Dodatni jezik s prijevodom' } },
-  { key: 'page', name: { en: 'Extra page', hr: 'Dodatna stranica' } },
-  { key: 'copy', name: { en: 'Copywriting per page', hr: 'Tekst po stranici' } },
-  { key: 'gbp', name: { en: 'Google Business Profile set up', hr: 'Postavljanje Google profila tvrtke' } },
 ];
 
 export const INCLUDED = [
-  { icon: 'layers', en: 'A design made for your business, not a template', hr: 'Dizajn napravljen za vaš posao, ne predložak' },
+  { icon: 'eye', en: 'An example of your own site before you pay anything', hr: 'Primjer vaše stranice prije bilo kakvog plaćanja' },
   { icon: 'gauge', en: 'Pages that load fast, even on a phone signal', hr: 'Stranice koje se brzo učitavaju i na mobilnom signalu' },
   { icon: 'check', en: 'Built and tested against WCAG 2.2 AA: contrast, keyboard, screen readers', hr: 'Izrađeno i testirano prema WCAG 2.2 AA: kontrast, tipkovnica, čitači ekrana' },
-  { icon: 'website', en: 'Tested on phones, tablets and desktops, in every language', hr: 'Testirano na mobitelima, tabletima i računalima, na svakom jeziku' },
-  { icon: 'shield', en: 'No cookies or trackers, unless you ask for analytics', hr: 'Bez kolačića i praćenja, osim ako ne želite analitiku' },
-  { icon: 'key', en: 'The code, the domain and the content are yours', hr: 'Kod, domena i sadržaj su vaši' },
-];
-
-// price: package price plus add-ons, computed in services.mjs.
-export const EXAMPLES = [
-  { what: { en: 'A trade or one apartment, one page in one language', hr: 'Obrt ili jedan apartman, jedna stranica na jednom jeziku' }, pkg: 'start', addons: [] },
-  { what: { en: 'The same apartment in Croatian and German', hr: 'Isti apartman na hrvatskom i njemačkom' }, pkg: 'start', addons: ['language'] },
-  { what: { en: 'A family winery with a story, a price list and an enquiry form', hr: 'Obiteljska vinarija s pričom, cjenikom i obrascem za upit' }, pkg: 'business', addons: [] },
-  { what: { en: 'A house with four apartments, a calendar and three languages', hr: 'Kuća s četiri apartmana, kalendarom i tri jezika' }, pkg: 'premium', addons: [] },
+  { icon: 'website', en: 'Tested on phones and computers, in every language', hr: 'Testirano na mobitelima i računalima, na svakom jeziku' },
+  { icon: 'shield', en: 'No cookies or trackers', hr: 'Bez kolačića i praćenja' },
+  { icon: 'key', en: 'The domain, the code and the content are yours', hr: 'Domena, kod i sadržaj su vaši' },
 ];
 
 const GUARANTEE = {
-  en: 'If the first design draft isn’t right for you, I make a second one at no charge. If the second isn’t right either, I refund your deposit in full.',
-  hr: 'Ako vam prvi nacrt dizajna ne odgovara, radim drugi bez naplate. Ako ne odgovara ni drugi, vraćam cijeli avans.',
+  en: 'If the first design isn’t right for you, I make a second one at no charge. If the second isn’t right either, I refund your deposit in full.',
+  hr: 'Ako vam prvi dizajn ne odgovara, radim drugi bez naplate. Ako ne odgovara ni drugi, vraćam cijeli predujam.',
 };
 export { GUARANTEE };
 
+// {{LIST}}, {{PILOT}}, {{RENEW_FULL}}, {{RENEW_LEAN}}, {{LANG}} and {{PILOT_RULE}} are filled in by faqText() in sections.mjs.
 export const FAQ = [
   {
-    q: { en: 'How long does a website take?', hr: 'Koliko traje izrada stranice?' },
+    q: { en: 'What does it cost?', hr: 'Koliko košta?' },
     a: {
-      en: 'You see the first version 7 days after I receive your texts and photos. A one-page site launches in about a week, a business site in about two, and Premium in two to three. Most of the waiting is for texts and photos, so you get a short checklist on day one.',
-      hr: 'Prva verzija stiže 7 dana nakon što dobijem tekstove i fotografije. Jednostranični web objavljen je za oko tjedan dana, poslovna stranica za oko dva tjedna, a Premium za dva do tri. Najviše se čeka na tekstove i fotografije, pa prvi dan dobivate kratak popis što pripremiti.',
+      en: 'Villa Direct is {{LIST}}, with the first year of care included.{{PILOT_RULE}} A fourth language is {{LANG}}. Prices are final: the business is not VAT-registered.',
+      hr: 'Villa Direct stoji {{LIST}}, s uključenom prvom godinom brige.{{PILOT_RULE}} Četvrti jezik stoji {{LANG}}. Cijene su konačne jer obrt nije u sustavu PDV-a.',
+    },
+  },
+  {
+    q: { en: 'Can I see how it would look first?', hr: 'Mogu li prvo vidjeti kako bi izgledala?' },
+    a: {
+      en: 'Yes. Before any money, I make an example of your own house from your public listing. It is private, and I delete it if you are not interested.',
+      hr: 'Da. Prije bilo kakvog plaćanja napravim primjer vaše kuće prema vašem javnom oglasu. Primjer je privatan i brišem ga ako vas ne zanima.',
+    },
+  },
+  {
+    q: { en: 'Does it replace Booking.com or Airbnb?', hr: 'Zamjenjuje li stranica Booking ili Airbnb?' },
+    a: {
+      en: 'No. You keep the platforms. The site gives guests who search for your house by name, come back or were recommended a place to find you and ask you directly. I don’t promise bookings: we work out the commission sum together, with your own numbers.',
+      hr: 'Ne. Platforme zadržavate. Stranica gostima koji vas traže po imenu kuće, vraćaju se ili su dobili preporuku daje mjesto gdje vas pronađu i pitaju izravno. Rezervacije ne obećavam: izračun provizije radimo zajedno, s vašim brojkama.',
+    },
+  },
+  {
+    q: { en: 'How long does it take?', hr: 'Koliko traje izrada?' },
+    a: {
+      en: 'The first version is ready within 10 working days of complete content: photos, prices and calendar links. The site is live within 30 days, and I hand it over at the house.',
+      hr: 'Prva verzija gotova je u 10 radnih dana od kompletnog sadržaja: fotografija, cijena i poveznica kalendara. Stranica je uživo unutar 30 dana, a predajem je u vašoj kući.',
+    },
+  },
+  {
+    q: { en: 'What happens after the first year?', hr: 'Što nakon prve godine?' },
+    a: {
+      en: 'In October you get the season report and choose: full care at {{RENEW_FULL}} a year, lean care at {{RENEW_LEAN}} a year (the site keeps running, one price update a year, faults fixed), or a clean handover of every account. Nothing renews on its own.',
+      hr: 'U listopadu dobijete izvještaj o sezoni i birate: punu brigu za {{RENEW_FULL}} godišnje, osnovnu brigu za {{RENEW_LEAN}} godišnje (stranica radi, jedno ažuriranje cijena godišnje, kvarovi se popravljaju) ili urednu predaju svih računa. Ništa se ne produljuje samo.',
     },
   },
   {
@@ -116,129 +142,24 @@ export const FAQ = [
     a: GUARANTEE,
   },
   {
-    q: { en: 'What do I need to prepare?', hr: 'Što trebam pripremiti?' },
-    a: {
-      en: 'Your logo if you have one, your photos and a few sentences about your business. I can write and translate the texts. If the photos are not good enough, we plan new ones before the build starts.',
-      hr: 'Logo ako ga imate, fotografije i nekoliko rečenica o svom poslu. Tekstove mogu napisati i prevesti ja. Ako fotografije nisu dovoljno dobre, nove planiramo prije početka izrade.',
-    },
-  },
-  {
-    q: { en: 'Can I change prices and texts myself?', hr: 'Mogu li sam mijenjati cijene i tekstove?' },
-    a: {
-      en: 'You can: prices, dates and short texts sit in one clearly commented file, with a short guide. Most owners prefer to send me a message instead, and with the Growth plan I make the change for you.',
-      hr: 'Možete: cijene, datumi i kratki tekstovi nalaze se u jednoj datoteci s jasnim komentarima, uz kratke upute. Većina vlasnika radije pošalje poruku, a uz paket Rast izmjenu napravim ja.',
-    },
-  },
-  {
-    q: { en: 'Do you take care of hosting and the domain?', hr: 'Brinete li se o hostingu i domeni?' },
-    a: {
-      en: 'I set up the domain and hosting in your name, so you own both. A site built like this can be hosted for free, so you only pay for the domain. If you want me to look after the site, there is a monthly care plan.',
-      hr: 'Domenu i hosting postavljam na vaše ime, pa su oboje vaši. Stranica izrađena ovako može se besplatno hostati, pa plaćate samo domenu. Ako želite da o stranici brinem ja, postoji mjesečni paket od {{CARE_BASIC}}.',
-    },
-  },
-  {
-    q: { en: 'Why not WordPress?', hr: 'Zašto ne WordPress?' },
-    a: {
-      en: 'For most small businesses a custom-built site loads faster and needs no plugin updates. With pay once, there are no required monthly costs. The $0 upfront option is paid monthly for at least 12 months. If you publish news every day, I will tell you whether a content system suits you better.',
-      hr: 'Za većinu malih tvrtki stranica izrađena po mjeri brže se učitava, ne traži ažuriranje dodataka i nema obveznih mjesečnih troškova. Ako objavljujete vijesti svaki dan, reći ću vam odgovara li vam više sustav za upravljanje sadržajem.',
-    },
-  },
-  {
-    q: { en: 'Do you work with clients outside Croatia?', hr: 'Radite li s klijentima izvan Hrvatske?' },
-    a: {
-      en: 'Yes. I work in English and Croatian, over video calls and email, with clients anywhere, and I am online during US mornings.',
-      hr: 'Da. Radim na hrvatskom i engleskom, putem videopoziva i e-pošte, s klijentima bilo gdje.',
-    },
-  },
-  {
     q: { en: 'How does payment work?', hr: 'Kako se plaća?' },
     a: {
-      en: 'With pay once, you pay half before we start and half before launch. With $0 upfront, you pay a fixed monthly amount instead. The price is agreed in writing before any work begins, and it does not change unless you add something new.',
-      hr: 'Pola prije početka, pola prije objave. Cijena se dogovara u pisanom obliku prije početka rada i ne mijenja se, osim ako ne dodate nešto novo.',
+      en: 'Half before work starts, half before launch. The price is agreed in writing and does not change unless you add something new.',
+      hr: 'Pola prije početka rada, pola prije objave. Cijena se dogovara pisano i ne mijenja se, osim ako ne dodate nešto novo.',
     },
   },
   {
-    q: { en: 'What happens after launch?', hr: 'Što nakon objave?' },
+    q: { en: 'Can guests pay online?', hr: 'Mogu li gosti platiti online?' },
     a: {
-      en: 'Small fixes in the first 30 days are free. After that you choose: edits when you need them, or a monthly care plan with edits included.',
-      hr: 'Sitne ispravke u prvih 30 dana radim bez naplate. Nakon toga birate: izmjene po potrebi ili mjesečni paket u kojem su izmjene uključene.',
+      en: 'Guests ask by form, phone or WhatsApp, and you confirm and take payment the way you do now. If you use booking software with its own booking engine, I embed it.',
+      hr: 'Gosti pitaju obrascem, telefonom ili WhatsAppom, a vi potvrđujete i naplaćujete kao i dosad. Ako koristite program za rezervacije s vlastitim modulom za rezervaciju, ugradim ga.',
+    },
+  },
+  {
+    q: { en: 'Who owns the site?', hr: 'Čija je stranica?' },
+    a: {
+      en: 'You do. The domain, the hosting account and the code are in your name from the start.',
+      hr: 'Vaša. Domena, račun za hosting i kod glase na vas od prvog dana.',
     },
   },
 ];
-
-// English site only. The same three packages, paid monthly. Do not render this
-// on the Croatian site: those pages must stay unchanged.
-export const UPFRONT = {
-  title: 'Prefer $0 upfront?',
-  intro: 'The same three packages, paid monthly instead of upfront. Hosting and website care are included, with a 12-month minimum contract.',
-  cards: [
-    {
-      key: 'start',
-      name: 'Start',
-      kind: 'One-page website',
-      for: 'For a trade, a single offer or one apartment',
-      includes: [
-        'Everything in the Start package',
-        'Hosting included',
-        'Website care: Basic plan included',
-      ],
-      button: 'Ask about Start, $0 upfront',
-    },
-    {
-      key: 'business',
-      featured: true,
-      name: 'Business',
-      kind: 'Website up to 5 pages',
-      for: 'For hosts with several units, producers and local businesses',
-      includes: [
-        'Everything in the Business package',
-        'Hosting included',
-        'Website care: Growth plan included',
-      ],
-      button: 'Ask about Business, $0 upfront',
-    },
-    {
-      key: 'premium',
-      name: 'Premium',
-      kind: 'Website up to 8 pages',
-      for: 'For villas and holiday homes with guests from several countries',
-      includes: [
-        'Everything in the Premium package',
-        'Hosting included',
-        'Website care: Growth plan included',
-      ],
-      button: 'Ask about Premium, $0 upfront',
-    },
-  ],
-  comparisonTitle: 'Pay once or $0 upfront',
-  comparison: [
-    'With pay once, you pay a fixed price and the site is yours from launch. Care is optional.',
-    'With $0 upfront, you pay nothing upfront, then a monthly amount for at least 12 months, with hosting and care included. After 12 paid months, the site is yours.',
-  ],
-  howTitle: 'How it works',
-  how: [
-    '12-month minimum. The monthly price is fixed in writing before we start.',
-    'If you leave before month 12, you pay only the unpaid part of the build cost for the remaining months, not the care fees.',
-    'The domain is yours from day one.',
-    'After 12 paid months, the website is yours, with no buyout fee. You can then keep the care plan at the regular price or cancel it.',
-    'Prices are final. The business is not VAT-registered, so no VAT is added.',
-  ],
-  faq: [
-    {
-      q: 'What does $0 upfront mean?',
-      a: 'You pay nothing upfront, just a fixed monthly amount: $149 for Start, $299 for Business or $429 for Premium. Hosting and care are included, and the minimum term is 12 months.',
-    },
-    {
-      q: 'What happens if I cancel before 12 months?',
-      a: 'You pay only the unpaid part of the build cost for the remaining months, not the care fees. The exact terms are in your contract before we start.',
-    },
-    {
-      q: 'Who owns the domain and the website?',
-      a: 'The domain is yours from day one. After 12 paid months, the website, code and design are yours, with no buyout fee. You can then keep the care plan at the regular price or cancel it.',
-    },
-    {
-      q: 'Can I still pay once?',
-      a: 'Yes. Pay once (Start from $990, Business from $1,990, Premium from $3,490) and the site is yours from launch, with optional monthly care. Both options are available for every package.',
-    },
-  ],
-};
