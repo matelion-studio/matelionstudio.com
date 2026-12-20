@@ -166,7 +166,7 @@ export const AUDIENCES = [
       { q: { en: 'How quickly can a small site be online?', hr: 'Koliko brzo mala stranica može biti online?' },
         a: { en: 'A one-page site takes about two weeks. Most of that time is waiting for texts and photos.', hr: 'Jednostranični web traje oko dva tjedna. Većinu tog vremena čekaju se tekstovi i fotografije.' } },
       { q: { en: 'Can you update the site for me later?', hr: 'Možete li mi kasnije ažurirati stranicu?' },
-        a: { en: 'Yes. Small fixes in the first 30 days are free. After that you ask when you need a change, or we agree on a small monthly plan.', hr: 'Da. Sitni ispravci u prvih 30 dana su besplatni. Nakon toga izmjene tražite kad vam zatrebaju ili dogovorimo mali mjesečni paket održavanja.' } },
+        a: { en: 'Yes. Small fixes in the first 30 days are free. After that you ask when you need a change, at a price agreed before the work.', hr: 'Da. Sitni ispravci u prvih 30 dana su besplatni. Nakon toga izmjene tražite kad vam zatrebaju, uz cijenu dogovorenu prije rada.' } },
     ],
   },
 ];

@@ -32,7 +32,7 @@ ${pageHero(ctx, {
     </ul>
   </div>
 </section>
-${ctaBand(ctx, { title: t('Your project could be next.', 'Vaš projekt mogao bi biti sljedeći.') })}`;
+${ctaBand(ctx, { title: t('Your house could be next.', 'Vaša kuća mogla bi biti sljedeća.') })}`;
 
   return {
     title: t('Website portfolio and examples | Matelion Studio', 'Radovi i primjeri web stranica | Matelion Studio'),

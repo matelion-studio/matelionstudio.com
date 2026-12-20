@@ -18,7 +18,7 @@ export default function studio(ctx) {
   const body = `
 ${pageHero(ctx, {
     title: t('A web studio in Pula', 'Web studio iz Pule'),
-    lead: t('Matelion Studio designs and builds websites for businesses in Croatia and abroad. From the first message to launch, you work directly with the developer who builds your site.', 'Matelion Studio dizajnira i izrađuje web stranice za tvrtke u Hrvatskoj i inozemstvu. Od prve poruke do objave radite izravno s developerom koji gradi vašu stranicu.'),
+    lead: t('Matelion Studio designs and builds websites for holiday homes and villas around Pula. From the first message to the handover at the house, you work directly with the developer who builds your site.', 'Matelion Studio dizajnira i izrađuje web stranice za kuće za odmor i vile oko Pule. Od prve poruke do predaje u kući radite izravno s developerom koji gradi vašu stranicu.'),
   })}
 
 <section class="section founder founder--page" aria-labelledby="story-title">
@@ -30,7 +30,7 @@ ${pageHero(ctx, {
       <p>${t('I build every site to fit your business, with a focus on speed, your customers’ languages and good visibility on Google.', 'Svaku stranicu izrađujem po mjeri vašeg posla, s naglaskom na brzinu, jezike vaših kupaca i dobru vidljivost na Googleu.')}</p>
       <p>${t('For you, that means a few things. The same person runs your project from start to finish, so nothing gets lost in a hand-off. You get answers quickly, with no one in between. And you know the price up front, in writing.', 'Za vas to znači nekoliko stvari. Vaš projekt od početka do kraja vodi ista osoba, pa se ništa ne izgubi u prijenosu. Odgovor dobivate brzo i bez posrednika. Cijenu znate unaprijed, u pisanom obliku.')}</p>
       ${config.social.github ? `<p>${t(`The code of the Villa Istra Kamenjak site and of this website is public on <a href="${config.social.github}" target="_blank" rel="noopener">GitHub</a>, so you can see how I work before you write.`, `Kod stranice Villa Istra Kamenjak i ove stranice javno je dostupan na <a href="${config.social.github}" target="_blank" rel="noopener">GitHubu</a>, pa prije upita možete vidjeti kako radim.`)}</p>` : ''}
-      <p>${t('I work in English and Croatian. Happy to meet in person around Pula, and on a video call anywhere else.', 'Radim na hrvatskom i engleskom. Rado se nađem uživo u okolici Pule, a s ostalima na videopozivu.')}</p>
+      <p>${t('I work in Croatian and English. I come to your house for the visit and the handover, and in between we keep in touch on WhatsApp or by email, whichever you choose.', 'Radim na hrvatskom i engleskom. Dolazim u vašu kuću na posjet i predaju, a između toga se čujemo na WhatsAppu ili e-poštom, kako vi odaberete.')}</p>
     </div>
   </div>
 </section>

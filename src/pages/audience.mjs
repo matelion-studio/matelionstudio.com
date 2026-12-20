@@ -1,6 +1,6 @@
 // Landing page for one kind of business (see src/data/audiences.mjs).
 import { btn } from '../lib/components.mjs';
-import { pageHero, projectCard, packagesGrid, pricingFoot, villaOffer, villaPriceNumber, vatNote, callBtn, faqList, ctaBand, pkgPrice } from '../lib/sections.mjs';
+import { pageHero, projectCard, packagesGrid, pricingFoot, villaOffer, villaPriceNumber, vatNote, callBtn, faqList, ctaBand, ctaBandOther, pkgPrice } from '../lib/sections.mjs';
 import { audienceByKey } from '../data/audiences.mjs';
 import { projectByKey } from '../data/projects.mjs';
 import { PACKAGES, VILLA_DIRECT } from '../data/offer.mjs';
@@ -73,7 +73,7 @@ ${a.commission ? `<section class="section section--ink commission" aria-labelled
   </div>
 </section>
 
-${ctaBand(ctx)}`;
+${villa ? ctaBand(ctx) : ctaBandOther(ctx)}`;
 
     return {
       title: `${pick(a.title)} | Matelion Studio`,

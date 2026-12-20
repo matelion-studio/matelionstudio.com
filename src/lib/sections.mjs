@@ -18,6 +18,14 @@ export function ctaBand(ctx, { title, text } = {}) {
 </section>`;
 }
 
+// Closing call to action for other kinds of business (producers, local businesses, concepts).
+export function ctaBandOther(ctx, { title } = {}) {
+  return ctaBand(ctx, {
+    title: title || ctx.t('Have a project in mind?', 'Imate projekt na umu?'),
+    text: ctx.t('Send a few lines about your business. You get a written reply within one working day, with a few questions and the next steps.', 'Pošaljite nekoliko rečenica o svom poslu. Pisani odgovor stiže u roku od jednog radnog dana, s nekoliko pitanja i idućim koracima.'),
+  });
+}
+
 // Project card used on the home and work pages.
 export function projectCard(ctx, p, { size = 'small', headingLevel = 3 } = {}) {
   const h = `h${headingLevel}`;

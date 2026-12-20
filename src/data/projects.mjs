@@ -172,12 +172,12 @@ export const PROJECTS = [
     package: 'start',
     type: { en: 'Barbershop, Pittsburgh', hr: 'Brijačnica, Pittsburgh (SAD)' },
     short: {
-      en: 'The Start package, our smallest: one page with a clear price list, the opening hours and an appointment request in four steps.',
-      hr: 'Paket Start, naš najjeftiniji: jedna stranica s jasnim cjenikom, radnim vremenom i zahtjevom za termin u četiri koraka.',
+      en: 'One page with a clear price list, the opening hours and an appointment request in four steps.',
+      hr: 'Jedna stranica s jasnim cjenikom, radnim vremenom i zahtjevom za termin u četiri koraka.',
     },
     intro: {
-      en: 'A concept for a neighbourhood barbershop in the US, built in the scope of the Start package, our smallest: one page, one language, a request form and a map.',
-      hr: 'Koncept stranice za kvartovsku brijačnicu u SAD-u, izrađen u opsegu paketa Start, našeg najjeftinijeg: jedna stranica, jedan jezik, obrazac za upit i karta.',
+      en: 'A concept for a neighbourhood barbershop: one page in one language, with a price list, the opening hours, a request form and a map.',
+      hr: 'Koncept stranice za kvartovsku brijačnicu: jedna stranica na jednom jeziku, s cjenikom, radnim vremenom, obrascem za upit i kartom.',
     },
     conceptNote: {
       en: 'Concept project. The shop, the barbers, the prices, the ratings and the contact details are invented. Photos: Unsplash.',
@@ -225,7 +225,7 @@ export const PROJECTS = [
         caption: { en: 'Only times when the barber is in and the service fits before closing.', hr: 'Samo termini kad brijač radi i kad usluga stane prije zatvaranja.' } },
     ],
     metrics: [
-      { value: '1', label: { en: 'Page, in the Start package', hr: 'Stranica, u paketu Start' } },
+      { value: '1', label: { en: 'Page, in one language', hr: 'Stranica, na jednom jeziku' } },
       { value: '4', label: { en: 'Steps to request a time', hr: 'Koraka do zahtjeva za termin' } },
       { value: '0', label: { en: 'Cookies and trackers', hr: 'Kolačića i alata za praćenje' } },
     ],
