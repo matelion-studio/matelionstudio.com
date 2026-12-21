@@ -1,0 +1,85 @@
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/figtree-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/figtree-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/figtree-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(assets/fonts/figtree-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/marcellus-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/marcellus-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{color-scheme:dark;--deep:#073f49;--pool:#0d6f7c;--stone:#f1e3cf;--sun:#ffbe73;--ink:#062a31}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--stone);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:4px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#tour{height:1236vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#062a31}
+#film{position:absolute;inset:0;width:100%;height:100%;background:url(slike/prva.webp) center/cover}
+#bar{position:absolute;z-index:3;top:0;left:0;height:3px;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:opacity .6s}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(4 26 31/.82),rgb(4 26 31/.3) 32%,transparent 55%),linear-gradient(to bottom,rgb(4 26 31/.55),transparent 18%)}
+.over{position:absolute;z-index:2}
+.top{inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,48px)}
+.top b{font:400 22px/1 Marcellus,Georgia,serif}
+.top button{background:var(--sun);color:var(--ink)}
+.cap{left:clamp(16px,4vw,48px);right:16px;bottom:104px;max-width:560px;opacity:0;visibility:hidden;transition:opacity .35s}
+.cap.on{opacity:1;visibility:visible}
+.cap h1{font-size:clamp(40px,7vw,76px)}.cap h2{font-size:clamp(34px,5vw,54px)}
+.cap p{margin-top:12px;max-width:42ch;font-size:18px}
+nav{left:0;right:0;bottom:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 clamp(8px,3.4vw,40px) 18px}
+nav button{flex:1 0 auto;background:none;color:var(--stone);padding:0 8px;min-height:48px;font-weight:400;text-align:left;border-top:2px solid rgb(241 227 207/.35);border-radius:0}
+nav button[aria-current]{border-color:var(--sun);color:var(--sun);font-weight:600}
+
+#info{background:var(--deep);padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px)}
+.wrap{max-width:1240px;margin:auto;display:grid;gap:clamp(32px,6vw,88px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:end}
+#info h2{font-size:clamp(34px,4.6vw,52px)}
+#info .lead{margin:18px 0 28px;max-width:46ch}
+#info .book{background:var(--sun);color:var(--ink)}
+#note{margin-top:18px;max-width:46ch;color:var(--sun)}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid rgb(241 227 207/.25)}
+dd{margin:0;font:400 28px/1.1 Marcellus,Georgia,serif;text-align:right}
+footer{background:var(--ink);padding:26px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px}
+footer p{max-width:62ch}
